@@ -31,8 +31,10 @@ Before you consider a change done, `lint`, `typecheck` and `build` must all pass
 ## Project structure
 
 ```text
-src/app/                      Next.js App Router: routes, layouts, global styles
-public/                       Static assets
+src/app/                      Next.js App Router: routes, layout, design tokens (globals.css), icon
+src/components/               Shared UI (header, footer, layout primitives); books/ and home/ sections
+src/content/                  Typed prototype copy and sample data
+public/                       Static assets (created when real images are added)
 docs/                         Product, specs, architecture and design docs (start at docs/README.md)
 AGENTS.md                     Engineering guidance for contributors and AI agents
 CLAUDE.md                     Claude Code entry point (references AGENTS.md)
