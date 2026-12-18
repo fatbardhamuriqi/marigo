@@ -246,3 +246,4 @@ The Traces column maps each criterion to its sources:
   - The wordmark's link area no longer stretches across the header grid column.
   - D8 is pending.
 - 2026-12-18: **D8 approved. M002 (brand rename and homepage reconciliation) closed.** No code or visual changes. The verification record above is kept as the evidence (Node 22.6.0). Node 24 runtime verification stays pending (AC-27).
+- 2026-12-18 (owner decision X6, immersive exploration): `data-scroll-behavior="smooth"` added to `<html>` in the root layout. Next.js now skips smooth scrolling during route changes, which removes its console warning on client navigation. Smooth scrolling for same-page anchor links is unchanged. No visual change.

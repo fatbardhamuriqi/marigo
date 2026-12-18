@@ -28,7 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
+    // data-scroll-behavior: Next.js skips smooth scrolling during route changes (owner decision X6).
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-full bg-background font-sans text-foreground">
         <a
           href="#main"

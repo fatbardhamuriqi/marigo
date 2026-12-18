@@ -1,0 +1,200 @@
+# Immersive direction: exploration and prototypes
+
+- **Status:** **Direction approved** (owner, 2026-12-18; decisions X1–X6 below). The prototypes stay non-binding. The approved homepage (Spec 001) and Design System v0.1 are unchanged until Spec 002 is approved.
+- **Date:** 2026-12-18
+- **Scope:** Phases 1–3 of the "Immersive Bookstore Experience" brief: audit, research, three concepts, a recommendation and working prototypes. Phase 4 (spec and ADR) starts only after the owner chooses a direction.
+- **Research:** [references.md](references.md) covers 20 sites plus browser-support and bundle-size facts, with sources.
+
+## Experience it
+
+```bash
+npm run build && npx next start -p 3100   # morphs need production (prefetching is production-only)
+```
+
+| Route | What it proves |
+| ----- | -------------- |
+| `/lab` | Overview: three concepts, recommendation, decision labels |
+| `/lab/journey` | **Recommended direction** composed as a full homepage, with immersive navigation |
+| `/lab/book` | Physical book: poses, stack, turntable, 17-book catalogue, image-only cover |
+| `/lab/shelf` | The Marigo Shelf: spines, pull-out, curations, keyboard, drag and swipe |
+| `/lab/hero` | Hero B "Typeset" (recommended) vs hero A "Reading table" |
+| `/lab/discover` | Typographic category index: pointer-following fan on desktop, scroll focus on touch |
+| `/lab/editorial` | Ink-reveal story, journal mask reveals, letter newsletter, oversized footer |
+| `/lab/books/[slug]` | Book page; shelf, featured and related books morph into it |
+
+The lab is isolated in `src/app/lab/`, `src/lab/` and `public/lab/`. It is marked `noindex` and nothing links to it from the site. Deleting those three folders removes it completely.
+
+## 1. Audit (Confirmed)
+
+- **Stack:** Next.js 16.5 (App Router, Cache Components, Partial Prefetching), React 19.3, Tailwind 4 tokens, one Client Component (`MobileNav`, E-01).
+- **Reusable as-is:**
+  - colour and type tokens and the fonts;
+  - the owner copy in `src/content/home.ts`;
+  - the Section/Container rhythm.
+- **Constraints that shaped the work:**
+  - no new dependencies without an ADR;
+  - no commerce, data collection or invented biographies;
+  - server-first rendering;
+  - WCAG 2.2 AA.
+- **Discovered:** React 19.3 ships `<ViewTransition>` and Next 16 `<Link transitionTypes>`, so shared-element page transitions need **no library**. Scroll-driven CSS animations are Baseline across Chrome 115, Safari 26 and Firefox 159 (see references, Part 3).
+
+## 2. What the references teach (adapted, not copied)
+
+| Reference | Why it's memorable | Principle taken for Marigo |
+| --------- | ------------------ | -------------------------- |
+| Stripe Press | Books are objects you take off a shelf, with a plain-HTML twin for accessibility | Physical books everywhere, and **always a DOM and keyboard equivalent** |
+| Sternberg Press | A 3D book is just a textured box; the colour comes from the cover | No modelled 3D files: **generate the book from cover, spine and proportions** |
+| Aardvark | Handwriting, inertia and a scroll-revealed book give it personality | Personality comes from a few crafted moments, not effects everywhere |
+| Assouline | Merchandising through curated edits, not motion | Curations as the primary browsing unit (shelf tabs) |
+| UNESCO museum | A 3D overview resolves into an editorial 2D page | Shelf → book page as **one continuous object** (shared-element morph) |
+| Whole Earth Index, European Review of Books | Rigorous typographic indexes | The category and author **index as typography** |
+| Joyce Tower | A literary museum told through artefacts, with native View Transitions | Use the platform's transitions; progressive enhancement |
+
+## 3. Concepts and recommendation
+
+- **A, The Living Bookstore:** warm still lifes and objects to pick up.
+  - Strength: instantly tactile.
+  - Weakness: needs real photography to reach its ceiling.
+- **B, The Literary Gallery:** oversized serif and asymmetric editorial layouts.
+  - Strength: the most ownable, and it survives placeholder imagery.
+  - Weakness: sensitive to the final typeface.
+- **C, The Digital Literary World:** shelves, pull-outs and continuous transitions.
+  - Strength: the most memorable and shareable.
+  - Weakness: tiring if everything is Level 3.
+
+**Recommendation (Proposal): B as the frame, A as the material, C as the one big moment.**
+- Typography leads, books are physical everywhere, and the shelf is the only Level 3 experience on the homepage.
+- Homepage rhythm: loud hero → warm featured → signature shelf → expressive index (ink band) → quiet authors and story → editorial journal → intimate letter → closing footer.
+
+## 4. Technical evaluation
+
+| Option | Size (min+gz) | Verdict |
+| ------ | ------------- | ------- |
+| CSS 3D transforms | 0 | **Use.** Convincing books from data, composited, works everywhere |
+| CSS scroll-driven animations | 0 | **Use** for reveals and parallax. Static fallback via `@supports` |
+| React `<ViewTransition>` + `transitionTypes` | 0 (in React 19.3 / Next 16) | **Use** for the shelf → page morph and directional slides |
+| Motion (`motion/react`) | ~5 KB (`m` + LazyMotion) to ~33 KB | **Not needed now.** Revisit only for spring physics or gesture inertia on the shelf |
+| GSAP + ScrollTrigger | ~46 KB | **Not needed.** Native scroll timelines cover our cases. Free licence since 2025 |
+| Lenis | ~6 KB | **Reject.** Smooth-scroll hijacking conflicts with the "no scroll hijacking" requirement |
+| three + React Three Fiber (+ drei) | ~186 KB + ~58 KB + assets | **Reject for now.** CSS 3D already meets the bar; revisit only for page-turning or reading spreads |
+
+**Result:** the whole prototype adds **0 dependencies**. Measured client JS on `/lab/journey` is 151 KB transferred against 145 KB for the approved homepage, so +6 KB for every interactive island.
+
+## 5. Motion System v0.1 (Proposal)
+
+**Principles:**
+- Motion explains: something is arriving, being chosen or being continued.
+- Objects obey physics: books lift, cast shadows, settle.
+- Choreographed, not constant: nothing loops, and nothing animates offscreen.
+- Content is never gated: text is in the HTML and readable with motion off.
+
+| Token | Value | Use |
+| ----- | ----- | --- |
+| `--dur-1` | 180 ms | Level 1: hover, focus, buttons, links |
+| `--dur-2` | 700 ms | Level 2: reveals, masks, section entrances |
+| `--dur-3` | 900 ms | Level 3: book pull-out, page morph (~640 ms) |
+| `--stagger-1` / `--stagger-2` | 40 / 90 ms | Lists (spines, fans) / editorial lines |
+| `--ease-out` | `cubic-bezier(.22,1,.36,1)` | Arrivals |
+| `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` | State-to-state moves |
+| `--ease-book` | `cubic-bezier(.2,.9,.25,1.06)` | Physical objects: a slight settle |
+
+**Levels:**
+- **Level 1, microinteraction:** pointer tilt and lift, underline draws, arrow nudges.
+- **Level 2, editorial:** line rises, ink-reveal reading, image masks, letter rising from its envelope, footer mark.
+- **Level 3, signature:** the shelf, and the shelf → page morph. **Only one Level 3 experience per page.**
+
+**Reduced motion:**
+- All positional animation is off, and view transitions become instant.
+- Tilt and parallax are disabled; content renders at its final state.
+- Verified: zero running animations on `/lab/journey` with `prefers-reduced-motion: reduce`.
+
+## 6. Component architecture (Proposal)
+
+| Component | Kind | Contract |
+| --------- | ---- | -------- |
+| `Book3D` | Server-safe, no hooks | `book` + `width` (any CSS length). Pose through CSS variables (`--x --y --z --rx --ry --rz`, `--lift`). Resets inherited typography |
+| `Tilt` | Client island | Writes `--tilt-*`, `--tx/--ty` and `--lift` on pointer move or focus. Never sets React state per frame |
+| `Shelf` | Client island | Any list of curations. Native horizontal scroll plus mouse drag; roving focus; `aria-pressed` and a live region |
+| `Discover` | Client island | Any `{id,label,slugs}` list (categories **and** the author index use it). Pointer fan on hover devices, scroll focus on touch |
+| Hero, Featured, Story, Journal, Letter, Footer | Server | CSS-only motion. Journal layout is chosen per entry (`feature`, `standard`, `note`) |
+| `LabNav` | Client island | Hides on scroll down, frosted after the hero; native `<dialog>` full-screen menu |
+
+**Catalogue data the design needs:**
+- **Required:** title, title language, author.
+- **Optional:** cover image and spine image.
+- **Wanted:** trim size, page count, two cover colours (paper and ink).
+
+Cover colours could be extracted at ingest instead of supplied. Missing data degrades gracefully: without a spine image, the cover edge is stretched into a spine with text from data; without dimensions, stable generated proportions are used.
+
+## 7. Accessibility and performance: measured
+
+Production build (`next start`), headless Chrome, 2026-12-18, **Node 22.6.0** (the Node 24 runtime is still unverified, see Spec 001).
+
+| Check | Result |
+| ----- | ------ |
+| `/lab/journey` at 390px, CPU 4×, ~1.6 Mbps / 150 ms | LCP 1.60 s · CLS 0 · INP 32 ms (shelf tap) |
+| `/lab/journey` at 1440px, CPU 4× | LCP 1.51 s · CLS 0 · INP 24 ms |
+| `/lab/shelf` at 390px, CPU 4× | LCP 1.16 s · CLS 0 · INP 32 ms |
+| Approved `/` at 390px, CPU 4× (baseline) | LCP 0.76 s · CLS 0.0001 |
+| Horizontal overflow | None on 9 pages × 5 widths (360–1440) |
+| Shelf keyboard | Tabs (←/→), spines (←/→/Home/End), Enter selects, live announcement, visible focus |
+| Mobile menu | Modal `<dialog>`; Escape closes it; focus returns to the Menu button |
+| Shelf → book page morph | Observed frame by frame in production |
+| Console | No errors in production |
+
+- **Fixed during testing:** an early mobile index animated row height on scroll, which gave CLS 0.086. It now animates transform and opacity in reserved space.
+- **Not yet verified:**
+  - Safari and Firefox rendering;
+  - real touch devices and low-end Android;
+  - screen-reader passes (VoiceOver, NVDA);
+  - Lighthouse field data.
+
+## 8. Phased plan (after approval)
+
+1. **Spec 002** (homepage v2) and **ADR 003** (motion and 3D: native only, no libraries). The owner approves both.
+2. Promote the `Book3D`, `Tilt` and motion tokens into `src/components` and `globals.css`; update the design system to v0.2.
+3. Rebuild the homepage section by section behind the approved spec, verifying each section before integration: hero → featured → shelf → index → story → journal → letter → footer → navigation.
+4. Book page and the shelf → page transition once a catalogue data source exists (ADR 001 open question).
+5. Cross-browser, device and screen-reader verification; Node 24 verification.
+
+## 9. Draft acceptance criteria (for Spec 002)
+
+- **Core Web Vitals:** LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms at 390px with a 4× CPU throttle on the production build.
+- **No dependencies:** no new runtime dependency without an accepted ADR.
+- **Client islands:** client JS for the homepage stays within +15 KB of the v1 baseline, and only `Shelf`, `Tilt`, `Discover` and the navigation are Client Components.
+- **Content and access:**
+  - all text content is present in the server HTML;
+  - the page is fully usable with JS disabled, except the shelf's pull-out and the pointer effects;
+  - every interactive element works by keyboard with visible focus.
+- **Motion rules:**
+  - with reduced motion: no positional animation and no running animations;
+  - no scroll hijacking: wheel and touch scroll stay native;
+  - no layout-affecting animation.
+- **Shelf data:** the shelf renders any number of books from data; each curation is a tab; selection is announced.
+- **Placeholders:** generated covers and placeholders are labelled until licensed artwork exists.
+
+## 10. Owner decisions
+
+The owner accepted every recommendation on 2026-12-18.
+
+| # | Decision | Outcome |
+| - | -------- | ------- |
+| X1 | Direction | **Approved: hybrid, B-led.** Typography is the frame, physical books everywhere, the shelf is the single Level 3 experience |
+| X2 | Motion System v0.1 | **Approved** as the motion basis. It enters the design system (v0.2) through Spec 002, not before |
+| X3 | Ink band (foreground background) for the typographic index | **Approved**, at most one per page |
+| X4 | Search and Bag in the navigation | **Kept out** of v2 until commerce exists. R-HP-10 stands |
+| X5 | Real cover art and photography | **Approved, owner action:** to be commissioned or licensed. Generated covers remain labelled placeholders until then |
+| X6 | `scroll-behavior` warning from the root layout | **Fixed:** `data-scroll-behavior="smooth"` added to `<html>` in `src/app/layout.tsx`, as the Next.js docs specify |
+
+**Next step:** draft Spec 002 (homepage v2) and ADR 003 (native motion and 3D, no animation libraries) for approval.
+
+## Known limitations
+
+- **Duplicate morph names:** a book shown twice on one page (for example in featured and as the selected shelf book) gets a duplicate `view-transition-name`. The browser then skips the morph and navigates without animation. The fix is to name the element only on click.
+- **Root chrome hidden in the lab:** `/lab/journey` hides the root header and footer with `body:has(.immersive)`, a lab-only device. Production would give the homepage its own layout.
+- **Morph needs a prefetch:** the morph plays only when the destination was prefetched (production).
+
+## Changelog
+
+- 2026-12-18: Exploration, prototypes and measurements recorded. Status: Proposal.
+- 2026-12-18: Owner approved X1–X6. X6 applied to the root layout. Shelf controls fixed at 360px: they no longer wrap, and the page no longer overflows.

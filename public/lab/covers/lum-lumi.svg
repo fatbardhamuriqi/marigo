@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <!-- Generated artwork for the Marigo prototype lab (original, not a publisher cover). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173f4a"/>
+      <stop offset="0.55" stop-color="#1f5a63"/>
+      <stop offset="1" stop-color="#2f6f6c"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <rect width="34" height="900" fill="#0f2f37"/>
+  <g fill="none" stroke="#e7b9a0" stroke-width="5" stroke-linecap="round" opacity="0.9">
+    <path d="M60 470 C160 430 230 510 330 470 S500 430 560 470"/>
+    <path d="M60 520 C160 480 230 560 330 520 S500 480 560 520" opacity="0.75"/>
+    <path d="M60 570 C160 530 230 610 330 570 S500 530 560 570" opacity="0.55"/>
+    <path d="M60 620 C160 580 230 660 330 620 S500 580 560 620" opacity="0.35"/>
+  </g>
+  <circle cx="420" cy="250" r="70" fill="#f4e7c8" opacity="0.92"/>
+  <text x="70" y="140" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#f4f0ea" font-weight="700">ALI PODRIMJA</text>
+  <text x="66" y="800" font-family="Georgia, 'Times New Roman', serif" font-size="104" fill="#f4f0ea">Lum Lumi</text>
+  <rect width="600" height="900" filter="url(#grain)" fill="#000"/>
+</svg>
