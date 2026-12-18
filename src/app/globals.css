@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Margo design tokens — provisional (Design System v0.1).
+ * Marigo design tokens — provisional (Design System v0.1).
  * See docs/design/design-system.md. Token NAMES are the stable contract;
  * VALUES are placeholders until official brand assets arrive.
  * Components must use these semantic tokens, never raw colour values.
@@ -11,17 +11,18 @@
   /* Only the semantic palette is available; Tailwind's default colours are disabled. */
   --color-*: initial;
 
-  --color-background: #f4f0ea; /* Warm Ivory */
-  --color-surface: #eee8df; /* Soft Cream */
-  --color-accent: #8c2f39; /* Burgundy */
-  --color-accent-strong: #6f222c; /* Burgundy Dark */
-  --color-foreground: #1d1917; /* Deep Charcoal */
-  --color-muted: #6e655e; /* Warm Gray */
-  --color-border: #d8cec2; /* Soft Taupe */
-  --color-on-accent: #f4f0ea; /* Text on accent fills */
+  --color-background: #f4f0ea; /* Background */
+  --color-surface: #eee8df; /* Surface */
+  --color-surface-light: #faf8f4; /* Light surface */
+  --color-accent: #8c2f39; /* Primary accent */
+  --color-accent-strong: #6f222c; /* Primary hover */
+  --color-foreground: #1d1917; /* Foreground */
+  --color-muted: #6e655e; /* Muted foreground */
+  --color-border: #d8cec2; /* Decorative border */
+  --color-on-accent: #ffffff; /* On primary */
 
-  /* Type scale */
-  --text-display: clamp(3rem, 1.6rem + 4.4vw, 6.25rem);
+  /* Type scale — display: ~50px at 390px, ~93px at 1440px, capped at 96px */
+  --text-display: clamp(3rem, 2.2rem + 4vw, 6rem);
   --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.015em;
   --text-heading: clamp(2.25rem, 1.75rem + 1.6vw, 3.25rem);

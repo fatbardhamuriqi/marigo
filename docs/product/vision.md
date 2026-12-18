@@ -1,19 +1,19 @@
-# Margo — Product Vision
+# Marigo — Product Vision
 
 **Status:** Draft  
 **Stage:** Discovery & experimentation
 
 ## Identity
 
-Margo is an independent online Albanian bookstore based in New York City.
+Marigo is an independent online Albanian bookstore based in New York City.
 
-The name Margo originates from Marigona, an Albanian name, reflecting the brand's cultural roots while remaining accessible to an international audience.
+The name Marigo originates from Marigona, an Albanian name, reflecting the brand's cultural roots while remaining accessible to an international audience.
 
 ## Vision
 
 To make Albanian literature, language and culture accessible beyond geographical borders.
 
-Margo aims to become a destination where readers can discover Albanian stories, reconnect with their heritage and share their language with future generations.
+Marigo aims to become a destination where readers can discover Albanian stories, reconnect with their heritage and share their language with future generations.
 
 ## Problem
 
@@ -21,7 +21,7 @@ Albanians living abroad may face difficulties discovering and purchasing Albania
 
 Access to literature can be fragmented, with limited availability, inconvenient international shipping and few dedicated discovery experiences.
 
-Margo aims to explore and address these challenges.
+Marigo aims to explore and address these challenges.
 
 ## Target audience
 
@@ -33,7 +33,7 @@ Margo aims to explore and address these challenges.
 
 ## Product experience
 
-Margo should feel like an independent literary bookstore, rather than a generic e-commerce platform.
+Marigo should feel like an independent literary bookstore, rather than a generic e-commerce platform.
 
 The experience should be welcoming, culturally authentic, contemporary, intuitive and editorially curated.
 
@@ -88,3 +88,7 @@ Validate the product concept through a functional website prototype before commi
 - E-commerce platform selection.
 - Business operating costs.
 - Market demand.
+
+## Changelog
+
+- 2026-12-16: Brand renamed from **Margo** to **Marigo**, decided by the project owner. The name still comes from Marigona. Positioning, audience and scope are unchanged. Historical records keep the old name where it was accurate at the time: git history and ADR 001 (Accepted).

@@ -49,7 +49,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         id={panelId}
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-20 border-b border-border bg-surface"
+        className="absolute inset-x-0 top-full z-20 border-b border-border bg-background"
       >
         <ul className="px-4 py-4 sm:px-6">
           {items.map((item) => (

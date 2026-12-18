@@ -6,8 +6,8 @@ import { HeroMedia } from "./HeroMedia";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="bg-surface">
-      <Container className="grid gap-12 pt-12 pb-section lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-14">
+    <section aria-labelledby="hero-heading" className="bg-background">
+      <Container className="grid gap-12 pt-12 pb-section lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:pt-14">
         <div>
           <Eyebrow>{hero.eyebrow}</Eyebrow>
           <h1 id="hero-heading" className="mt-7 font-serif text-display font-medium">

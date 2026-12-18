@@ -8,7 +8,7 @@ const coverTones: CoverTone[] = ["accent", "ink", "paper"];
 
 export function FeaturedBooks() {
   return (
-    <Section id={sectionIds.featuredBooks} labelledBy="featured-books-heading">
+    <Section id={sectionIds.featuredBooks} labelledBy="featured-books-heading" tone="light">
       <SectionHeading
         id="featured-books-heading"
         eyebrow={featuredBooks.eyebrow}

@@ -16,9 +16,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# Margo — engineering guide
+# Marigo — engineering guide
 
-Margo is an independent online Albanian bookstore based in New York City. The project is in its **discovery and experimentation phase**. The current goal is a working prototype, not a production commerce platform.
+Marigo is an independent online Albanian bookstore based in New York City. The project is in its **discovery and experimentation phase**. The current goal is a working prototype, not a production commerce platform.
 
 This file holds shared guidance for every contributor, human or AI. It points to the details and does not repeat them. Tool-specific files (for example `CLAUDE.md`) reference this file instead of copying it.
 

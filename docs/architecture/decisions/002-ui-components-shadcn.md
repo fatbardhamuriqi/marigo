@@ -30,7 +30,7 @@ Adopt shadcn/ui as the source of accessible interactive primitives, under these 
 
 1. **Add components only as needed.** Add a component only when an approved spec needs it. Do not bulk-add the catalog.
 2. **Brand first.** Theme tokens (colour, radius, typography) come from `docs/design/design-system.md`. Replace the default shadcn theme. Do not ship it as-is.
-3. **Keep the scope narrow.** Use it for interactive primitives (dialog, sheet, dropdown menu, popover, select, tabs, form inputs, and so on). Build editorial and layout components (book cards, hero sections, collection grids) with plain Tailwind, in Margo's own style.
+3. **Keep the scope narrow.** Use it for interactive primitives (dialog, sheet, dropdown menu, popover, select, tabs, form inputs, and so on). Build editorial and layout components (book cards, hero sections, collection grids) with plain Tailwind, in Marigo's own style.
 4. **Treat the code as owned.** Generated files under `src/components/ui/` are project code. They follow the lint, typecheck and accessibility expectations of every other file in the repo.
 5. **Wait for the design system.** Run `shadcn init` only after the design system defines the core tokens and a spec needs an interactive component.
 

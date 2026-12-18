@@ -9,7 +9,7 @@ import { Wordmark } from "./Wordmark";
  */
 export function SiteHeader() {
   return (
-    <header className="relative border-b border-border bg-surface">
+    <header className="relative border-b border-border bg-background">
       <Container
         width="wide"
         className="flex h-18 items-center justify-between lg:grid lg:h-22 lg:grid-cols-[1fr_auto_1fr]"

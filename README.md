@@ -1,6 +1,6 @@
-# Margo
+# Marigo
 
-Margo is an independent online Albanian bookstore based in New York City.
+Marigo is an independent online Albanian bookstore based in New York City.
 
 **Status:** discovery and experimentation. This repository holds an early website prototype. It has no commerce, accounts or real catalog yet.
 

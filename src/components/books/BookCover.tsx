@@ -23,7 +23,7 @@ type BookCoverProps = {
  * The placeholder is decorative: the card shows title and author as real text.
  */
 export function BookCover({ title, titleLang, author, tone = "accent", image }: BookCoverProps) {
-  const frame = "relative aspect-[2/3] w-full overflow-hidden rounded-cover shadow-xl shadow-foreground/15";
+  const frame = "relative aspect-[2/3] w-full overflow-hidden rounded-cover shadow-lg shadow-foreground/10";
 
   if (image) {
     return (

@@ -1,4 +1,4 @@
-# Margo documentation
+# Marigo documentation
 
 This is the entry point for project documentation. It defines each document type: what it covers, how much authority it has, and how it changes over time. For day-to-day engineering guidance, see [`AGENTS.md`](../AGENTS.md).
 
@@ -6,7 +6,7 @@ This is the entry point for project documentation. It defines each document type
 
 | Type | Location | Responsibility | Authority | Lifecycle |
 | ---- | -------- | -------------- | --------- | --------- |
-| Product vision | `product/vision.md` | Why Margo exists, who it serves, phase scope | Sets product direction. The project owner owns it | Updated by the owner as discovery progresses |
+| Product vision | `product/vision.md` | Why Marigo exists, who it serves, phase scope | Sets product direction. The project owner owns it | Updated by the owner as discovery progresses |
 | Requirements | `product/requirements.md` | Product-level requirements for the current phase | Binding once approved | *Not yet written* |
 | Specifications | `specs/NNN-name.md` | Behaviour and acceptance criteria for one feature or change | Binding for implementation once `Approved` | `Draft` → `Approved` → `Implemented` (→ `Superseded`) |
 | Architecture decision records (ADRs) | `architecture/decisions/NNN-name.md` | One significant architectural decision: context, choice, alternatives, consequences | Binding once `Accepted` | See [Decision statuses](#decision-statuses) |

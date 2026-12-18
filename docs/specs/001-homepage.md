@@ -1,41 +1,39 @@
 # Spec 001: Homepage (prototype v1)
 
-- **Status:** Implemented (2026-12-16). The scope was authorized by the M002 assignment. Copy and imagery are pending owner review.
-- **Date:** 2026-12-16
-- **Scope:** Replaces the scaffold page at `/`. Implements R-HP-01 to R-HP-18 from [requirements](../product/requirements.md). This is not approval of a production architecture or the final brand identity.
+- **Status:** Implemented. M002 closed 2026-12-18. Owner decisions D1–D8 are resolved. **Node.js 24 runtime verification is pending.** The scope was authorized by M002. This is not approval of a production architecture or the final brand identity.
+- **Date:** 2026-12-16 (final M002 reconciliation, brand renamed to Marigo)
+- **Implements:** R-HP-01 to R-HP-20 and exception E-01 from [requirements](../product/requirements.md)
 - **Depends on:** [Design system v0.1](../design/design-system.md) · [ADR 001](../architecture/decisions/001-tech-stack.md)
 - **Does not depend on:** ADR 002 (shadcn/ui, Proposed)
 
-## Objective
+This spec is the **single authoritative source** for homepage acceptance criteria and exclusions.
 
-A polished, responsive, editorial homepage that introduces Margo, presents sample books, collections, authors and a journal note, and is honest that the store is a prototype. It is built with the existing stack, with no commerce and no data collection.
+## Objective and scope
+
+A polished, responsive, editorial homepage that introduces Marigo, presents sample books, collections, authors and a journal note, and is honest that the store is a prototype. It is built with the existing stack, with no commerce, no data collection and no new routes or dependencies.
 
 ## Content and section structure
 
-Copy comes from `src/content/home.ts`.
-
-**Specified** strings come from the M002 assignment: navigation labels, hero eyebrow, heading and actions, book titles and authors, metadata.
-
-**Placeholder** strings are prototype copy based on the vision. The "supplied homepage copy" was not received.
+All copy lives in `src/content/home.ts`. It is owner-supplied provisional copy, with D1 changes applied. Items marked *functional* are notices, labels and captions the owner approved under D5.
 
 | # | Section | Anchor | Content | Band |
 |---|---------|--------|---------|------|
-| 1 | Header | n/a | Wordmark "MARGO" (→ `/`). Navigation: Shop, Authors, Journal, About | `surface`, hairline divider |
-| 2 | Hero | n/a | **Specified:** eyebrow "Independent Albanian Bookstore · New York", H1 "Stories worth bringing home.", "Explore the collection" (primary), "Our story" (secondary). **Placeholder:** supporting paragraph. Media: labelled placeholder ("Prototype placeholder · Photography to come") | `surface` |
-| 3 | Featured books | `#featured-books` | **Specified:** *Pallati i ëndrrave* (Ismail Kadare), *Vargjet e lira* (Migjeni), *Kronikë në gur* (Ismail Kadare), each with its literary form (Novel / Poetry). **Placeholder:** heading "Where to begin", intro, and the notice "Sample titles for our prototype — not yet available to order." | `background` |
-| 4 | About Margo | `#about` | **Placeholder:** heading "A small bookstore with a long memory." and three paragraphs (the Marigona name origin, the audience, hand-picked curation), based on the vision | `surface` |
-| 5 | Collections | `#collections` | **Placeholder:** six illustrative categories, each with an English title, Albanian title (`lang="sq"`) and one line: Albanian Classics, Contemporary Fiction, Poetry, Children & Young Readers, History & Culture, In Translation. Notice: "Illustrative categories — collections are not yet browsable." | `background` |
-| 6 | Featured authors | `#authors` | Ismail Kadare and Migjeni, each with an initials monogram (decorative) and "On our shelf" listing their sample titles. Notice: "Author profiles are coming soon." No biographies, dates or portraits | `surface` |
-| 7 | Journal | `#journal` | **Placeholder:** heading "Notes from the reading table", intro, and one complete reading note, "On reading *Kronikë në gur* slowly" (two short paragraphs). No "read more" link | `background` |
-| 8 | Newsletter | `#newsletter` | **Placeholder:** heading "Letters from Margo" and a description. Status: "Newsletter sign-up is coming soon." No form or input | `accent-strong` |
-| 9 | Footer | n/a | Wordmark, positioning ("An independent online Albanian bookstore, imagined in New York."), the same navigation, "© 2026 Margo", "Prototype — not yet open for orders." | `background`, hairline divider |
+| 1 | Header | n/a | Wordmark "MARIGO" (→ `/`). Navigation: Shop, Authors, Journal, About. Mobile: "Menu" / "Close" toggle *(functional)* | `background`, hairline divider |
+| 2 | Hero | n/a | Eyebrow "Independent Albanian Bookstore · New York". H1 "Stories worth bringing home." Description as supplied. Buttons "Explore the collection" and "Our story". Media placeholder captioned "Prototype placeholder · Photography to come" *(functional)* | `background` |
+| 3 | Featured books | `#featured-books` | Eyebrow "From our bookshelves". H2 "Stories to discover." Description as supplied. Three cards: *Pallati i ëndrrave* (Ismail Kadare, Novel), *Vargjet e lira* (Migjeni, Poetry), *Kronikë në gur* (Ismail Kadare, Novel). Notice: "Sample titles for our prototype — not yet available to order." *(functional)* | `surface-light` |
+| 4 | About | `#about` | Eyebrow "The story behind Marigo". H2 "Home is sometimes found between the pages." Four supplied paragraphs (the name comes from Marigona); the first is shown as a serif lede | `background` |
+| 5 | Collections | `#collections` | Eyebrow "Find your next story". H2 "A shelf for every reader." Six tiles with English labels and descriptions: Fiction, Poetry, Little readers, Albanian voices, History & culture, Translated literature. Not links. Notice: "Illustrative categories — collections are not yet browsable." *(functional)* | `surface-light` |
+| 6 | Featured authors | `#authors` | Eyebrow "The voices behind the stories". H2 "Meet the voices on our shelves." Description as supplied. Cards for Ismail Kadare and Migjeni: decorative initials, "On our shelf" *(functional)* and their sample titles. Notice: "Author profiles are coming soon." *(functional)* | `background` |
+| 7 | Journal | `#journal` | Eyebrow "The Marigo journal". H2 "On books, belonging and everything in between." Description as supplied. Note labelled "Reading note" *(functional)*: H3 "Reading as a way of coming home." plus the supplied paragraph | `surface-light` |
+| 8 | Newsletter | `#newsletter` | H2 "Good stories travel far." Description as supplied. Supporting text "Be part of Marigo's next chapter." Status: "Newsletter coming soon." No form | `accent-strong` |
+| 9 | Footer | n/a | Wordmark. Tagline "Rooted in Albanian stories. Open to the world." Positioning "Independent Albanian Bookstore · New York". Navigation. "© 2026 Marigo" *(functional)*. "Prototype — not yet open for orders." *(functional)* | `background`, hairline divider |
 
 ## Navigation destinations
 
 | Control | Destination |
 |---------|-------------|
 | Wordmark (header, footer) | `/` |
-| Shop | `#featured-books` |
+| Shop (D3) | `#featured-books` |
 | Authors | `#authors` |
 | Journal | `#journal` |
 | About | `#about` |
@@ -43,80 +41,124 @@ Copy comes from `src/content/home.ts`.
 | Our story | `#about` |
 | Skip to content | `#main` |
 
-There are no other links. Collections, authors and books are not linked.
+There are no other links. Books, collections and authors are not linked.
 
 ## Responsive behaviour
 
 | Width | Behaviour |
 |-------|-----------|
-| < 768px | Header: wordmark and a "Menu" toggle. Hero: one column, text then media (4:3). Books: 1 column (2 from 640px). Collections: 1 column (2 from 640px). Authors: stacked |
-| 768–1023px | Header: wordmark on the left, inline navigation on the right. Hero: still stacked. Books: 2 columns. Authors: 2 columns |
-| ≥ 1024px | Header: three columns (wordmark, centred navigation, empty). Hero: two columns at about 5:7, media 1:1. Books: 3 columns. Collections: 3 columns. About and Journal: 5:7 two-column layouts |
-
-Verified with no horizontal overflow at 390, 768 and 1440px wide (see verification below).
+| < 768px | Header: wordmark and menu toggle. Hero: text, then 4:3 media. Headline about 48–56px. Books and collections: 1 column (2 from 640px). Authors: stacked |
+| 768–1023px | Header: inline navigation on the right. Hero: stacked. Books: 2 columns. Authors: 2 columns |
+| ≥ 1024px | Header: wordmark, centred navigation, empty right column. Hero: 40/60 (`2fr`/`3fr`) with 1:1 media. Headline scales fluidly to about 80–96px at large desktop widths (about 93px at 1440). It is not forced to 80px at intermediate widths (D7). Books and collections: 3 columns. About and Journal: two columns |
 
 ## Component behaviour
 
-- **`SiteHeader`** (Server Component): static header. Not sticky.
-- **`MobileNav`** (the only Client Component), below `md`:
+- **Server-first.** `page.tsx` only composes the sections. Header and footer are rendered in `layout.tsx`.
+- **`MobileNav` (exception E-01, Accepted, the only Client Component):**
   - a `button` with `aria-expanded` and `aria-controls`, labelled "Menu" or "Close"
-  - opens a panel below the header with large serif links
+  - the panel opens below the header
   - Escape closes it and returns focus to the button
   - choosing a link closes it
-- **`ButtonLink`**: an `<a>` styled as a pill. There are no `<button>` actions, because every action in v1 navigates.
-- **`BookCard` / `BookCover`**:
-  - the cover is a typographic placeholder in a fixed 2:3 frame (tone by position: accent, ink, paper)
-  - it is `aria-hidden`, because the title and author appear as real text below
-  - an optional `image` renders licensed artwork with `object-contain`, keeping its natural proportions
-- **`HeroMedia`**: `hero.image` set to `null` renders the labelled placeholder (`<figure>` + `<figcaption>`). Setting `{ src, alt }` renders `next/image` (`object-cover`, `priority`) in the same frame.
-- **Sections:** each `<section>` has an `id` and `aria-labelledby` pointing at its heading. `scroll-margin-top` keeps headings visible after a jump.
+- **`Wordmark`**: a text link to `/`, sized to its content (it does not stretch inside the header grid).
+- **`ButtonLink`**: an `<a>` styled as a pill. Every v1 action navigates.
+- **`BookCover` / `BookCard`**:
+  - fixed 2:3 frame
+  - the typographic placeholder is `aria-hidden`, because the title and author appear as text
+  - optional `image` renders licensed artwork with `object-contain`
+- **`HeroMedia`**: `hero.image` set to `null` renders the labelled placeholder (`<figure>` + `<figcaption>`). `{ src, alt }` renders `next/image` (`object-cover`) in the same frame.
+- **Sections:** each has an `id` and `aria-labelledby`. `scroll-margin-top` keeps the heading visible after a jump.
+- **Data:** homepage-local typed static data (R-HP-19). It is not a catalog or commerce model. Real titles and author names are illustrative samples (D4).
 
 ## Accessibility requirements
 
-- One `<h1>`, then `<h2>` per section and `<h3>` for items. No skipped levels.
-- Landmarks: `<header>`, `<nav aria-label="Main">`, `<main id="main">`, `<nav aria-label="Footer">`, `<footer>`. A "Skip to content" link is the first focusable element.
+- One `<h1>`, `<h2>` per section, `<h3>` for items. No skipped levels.
+- Landmarks: `<header>`, `<nav aria-label="Main">`, `<main id="main">`, `<nav aria-label="Footer">`, `<footer>`.
+- A "Skip to content" link is the first focusable element.
 - Every interactive element can be reached by keyboard and shows a 2px accent `:focus-visible` outline.
-- Only AA-or-better colour pairings (see the design system).
-- Decorative graphics (spine composition, cover placeholders, monograms, status dot) are `aria-hidden`. The placeholder caption is real text.
-- Albanian strings are wrapped in `lang="sq"`. The page is `lang="en"`.
-- Smooth scrolling only when the user hasn't asked for reduced motion.
+- Text and background pairings are AA or better.
+- Decorative graphics are `aria-hidden`; placeholder captions are real text.
+- Albanian titles are wrapped in `lang="sq"`; the page is `lang="en"`.
+- Smooth scrolling is off under `prefers-reduced-motion`.
 
-## Implementation notes
+## Acceptance criteria (authoritative)
 
-| Path | Responsibility |
-|------|----------------|
-| `src/app/layout.tsx` | Fonts, metadata, skip link, header, `<main>`, footer |
-| `src/app/page.tsx` | Composition of homepage sections only |
-| `src/app/globals.css` | Design tokens (`@theme`) and base styles |
-| `src/app/icon.svg` | Provisional favicon (burgundy "M" monogram) |
-| `src/content/home.ts` | Typed homepage copy and sample data. Homepage-local, **not** a catalog or commerce model |
-| `src/components/` | Shared: `Container`, `Section`, `SectionHeading`, `Eyebrow`, `ButtonLink`, `Wordmark`, `SiteHeader`, `MobileNav`, `SiteFooter` |
-| `src/components/books/` | `BookCover`, `BookCard` (reusable for future catalog pages) |
-| `src/components/home/` | `Hero`, `HeroMedia`, `FeaturedBooks`, `About`, `Collections`, `FeaturedAuthors`, `Journal`, `Newsletter` |
+The Traces column maps each criterion to its sources:
 
-Removed: the scaffold page, `favicon.ico`, template SVGs in `public/`, the dark-mode block and the `body` Arial override. No dependencies were added.
+- **O-n:** the original 23 criteria in the pre-M002 draft
+- **R-n:** the 15 criteria in the first M002 implementation report
 
-## Acceptance criteria
+### Content and brand
 
-| ID | Criterion |
-|----|-----------|
-| AC-01 | The homepage no longer contains visible Next.js scaffold branding. |
-| AC-02 | The Margo wordmark and provisional design system are applied consistently. |
-| AC-03 | The homepage implements all specified sections. |
-| AC-04 | The desktop hero follows the editorial two-column design direction. |
-| AC-05 | The mobile hero uses a readable single-column layout. |
-| AC-06 | No horizontal overflow at representative mobile, tablet and desktop widths. |
-| AC-07 | All active navigation links and calls to action lead to valid implemented destinations. |
-| AC-08 | Shared components use centralized semantic design tokens. |
-| AC-09 | Book titles and Albanian characters render correctly. |
-| AC-10 | Book imagery preserves its natural proportions. |
-| AC-11 | Interactive elements support keyboard navigation and visible focus states. |
-| AC-12 | Meaningful metadata, semantic landmarks and logical heading structure. |
-| AC-13 | No unapproved dependencies or commerce infrastructure. |
-| AC-14 | Lint, typecheck and production build pass. |
-| AC-15 | Documentation reflects the implemented behaviour, and unresolved assumptions remain explicitly identified. |
+| ID | Criterion | Traces |
+|----|-----------|--------|
+| AC-01 | No visible Next.js scaffold branding, and no remaining "Margo" in page text or metadata. | R-1, O-7 |
+| AC-02 | The text wordmark "MARIGO" (uppercase, burgundy, tracked) appears in header and footer and links to `/`. Design system v0.1 is applied consistently. | R-2, O-1 |
+| AC-03 | All nine sections are present in order, with the copy listed in this spec. | R-3, O-3/4/5 |
+| AC-04 | Exactly the three sample books with authors, labelled as samples. No prices, availability or purchase controls. | O-3, R-HP-03, D4 |
+| AC-05 | Visible prototype honesty: a "not yet open for orders" notice in the footer, and sample notices for books and collections. | O-2 (amended), D3, D6 |
+| AC-06 | Collections: six English-labelled tiles that are not links. Authors: no biographies or portraits. Newsletter: no form or input, with a "coming soon" status. | R-HP-04/05/06 |
+| AC-07 | Albanian characters render correctly in the intended typeface. Albanian titles carry `lang="sq"`; the page is `lang="en"`. | R-9, O-6 |
+| AC-08 | **Original content (R-HP-20):** none of the reference template's distinctive text (headlines, section headings, taglines, body copy), name, logo, photography or artwork is reproduced directly. All imagery is original, generated or licensed. Tone, layout and hierarchy may draw on the reference. | O-7, R-1, D1 |
 
-Results are recorded in the M002 implementation report.
+### Navigation
+
+| ID | Criterion | Traces |
+|----|-----------|--------|
+| AC-09 | Every link and call to action goes to `/` or an existing on-page anchor, as in the destinations table. No 404s or external links. | R-7, O-8 |
+| AC-10 | After an anchor jump, the target section heading is visible in the viewport. | O-9 |
+| AC-11 | Mobile menu behaves as specified: toggle state, Escape closes and returns focus, link selection closes it. | component behaviour |
+
+### Visual and responsive
+
+| ID | Criterion | Traces |
+|----|-----------|--------|
+| AC-12 | Components use semantic token utilities only. A search for raw colour values in `src/components`, `page.tsx` and `layout.tsx` finds nothing. | R-8, O-11 |
+| AC-13 | Changing a token value in `globals.css` changes every usage without editing components. | O-12, R-HP-15 |
+| AC-14 | Desktop hero: two columns at about 40/60, headline 80–96px at 1440px, with fluid sizing between breakpoints (D7). | R-4, R-HP-13 |
+| AC-15 | Mobile hero: one column, text before media, headline 48–56px at 360–390px. | R-5, R-HP-13 |
+| AC-16 | No horizontal overflow at 360, 390, 768, 1024 and 1440px. Layouts match the responsive table. | R-6, O-13 |
+| AC-17 | Serif for headings, titles and names. Sans for body, navigation, eyebrows, wordmark and buttons. No serif text below 1.25rem. Pill buttons. | O-14 |
+| AC-18 | Book imagery keeps its natural 2:3 proportions. | R-10 |
+| AC-19 | The structure follows the visual reference: header with divider and centred navigation, split hero, lighter band with a 3-up book grid. | O-10 |
+
+### Accessibility
+
+| ID | Criterion | Traces |
+|----|-----------|--------|
+| AC-20 | One `<h1>`, no skipped heading levels, the specified landmarks, and the skip link as first focusable element. | R-12, O-15/16 |
+| AC-21 | Keyboard operable, with a visible focus outline on every interactive element. | R-11, O-17 |
+| AC-22 | Decorative graphics are `aria-hidden`. Titles and authors are present as text. | O-18 |
+| AC-23 | All rendered text meets AA contrast. | O-19 |
+
+### Technical
+
+| ID | Criterion | Traces |
+|----|-----------|--------|
+| AC-24 | Marigo title and description metadata, plus a provisional favicon. | R-12 |
+| AC-25 | `/` is prerendered as static. `MobileNav` (E-01) is the only Client Component. | O-20 (amended), R-HP-16, D2 |
+| AC-26 | No new dependencies, routes, backend, API, database, authentication, commerce, CMS or internationalization library. | R-13, O-21 |
+| AC-27 | `lint`, `typecheck` and `build` pass, the Node.js version used is reported, and the checks run under the declared runtime (Node 24.x). | R-14, O-22 |
+| AC-28 | No browser console errors or warnings under `next start` or `next dev`. | O-23 |
+| AC-29 | Documentation matches the implementation, and unresolved assumptions are listed. | R-15 |
+
+### What changed from the earlier criteria
+
+- **Dropped as obsolete** (superseded by owner instructions):
+  - O-2's top preview bar (D6). The honesty requirement is kept as AC-05.
+  - O-3/O-4 counts (4 books → 3; 3 collections → 6).
+- **Omitted from the 15-item report and restored:**
+  - O-9 → AC-10
+  - O-12 → AC-13
+  - O-14 → AC-17
+  - O-18 → AC-22
+  - O-19 → AC-23
+  - O-23 → AC-28
+  - O-13's 360px and 1024px widths → AC-16
+  - O-10 → AC-19
+  - O-7 → AC-08
+- **Amended:**
+  - O-20's "no Client Components" is replaced by AC-25 and E-01 (Accepted).
+  - The earlier AC-08a/08b split is merged into AC-08. It now separates original, inspired-by copy (allowed) from direct reproduction of distinctive reference text (prohibited), per D1.
 
 ## Explicitly excluded
 
@@ -124,29 +166,83 @@ Results are recorded in the M002 implementation report.
 - Prices, availability, purchase actions, inventory claims
 - Catalog, book, author, collection or journal routes
 - Newsletter form, email collection, any data sent from the page
-- Backend, API, database, authentication, Shopify or Stripe, CMS, internationalization library
+- Backend, API, database, authentication, Shopify or Stripe, CMS, internationalization library, shadcn/ui or other new dependencies
 - Invented author biographies, portraits, social profiles, addresses or contact details
-- Real cover artwork, photography, reuse of the reference's assets
+- Real cover artwork, photography, reproduction of the reference's text, branding or assets
+- Dark mode, analytics
 
-## Unresolved assumptions and open questions
+## Owner decisions
 
-1. **Placeholder copy:** all non-specified copy (listed above) awaits the owner's supplied text.
-2. **Albanian review:** collection titles ("Klasikët", "Letërsi bashkëkohore", "Poezi", "Për fëmijë", "Histori dhe kulturë", "Në përkthim") need a native-speaker check.
-3. **"Shop" label:** acceptable while nothing is for sale? (Requirements A4)
-4. **Real titles as samples:** acceptable? (Requirements A2)
-5. **Hero photography and cover artwork:** see the required assets below.
-6. **Node 24:** verification so far ran on Node 22.6.0 (see current-state and the M002 report).
+| ID | Decision | Resolution (2026-12-16) |
+|----|----------|-------------------------|
+| D1 | Reference wording | **Resolved.** "The current shelf" → "From our bookshelves". "Books to begin with." → "Stories to discover." "Stories worth bringing home." retained. Original-content rule clarified (R-HP-20, AC-08) |
+| D2 | Client Component exception | **Accepted:** E-01 (`MobileNav`). Architecture stays server-first |
+| D3 | "Shop" label | **Retained** for the prototype, linking to `#featured-books`, with not-open-for-orders notices kept |
+| D4 | Real titles as sample data | **Approved** as illustrative samples, with no availability, price or inventory claims |
+| D5 | Functional notices, accessibility labels, placeholder captions | **Approved** as implemented |
+| D6 | Top preview bar | **Removal approved.** Section and footer notices retained |
+| D7 | Intermediate-width headline sizing | **Current fluid sizing approved.** No forced 80px minimum where it would hurt wrapping or layout |
+| D8 | Visual details (section background order, type scale, corner radii, softened book-cover shadow, burgundy newsletter section) | **Approved (2026-12-18)** as part of provisional design system v0.1. Subject to revision when official brand assets arrive |
 
 ### Required assets
 
 | Asset | Where it goes | Dimensions / format |
 |-------|---------------|---------------------|
-| Hero photograph (bookshop or reading interior, warm natural light) | `public/images/`, referenced from `hero.image` | Square master at least 2000 × 2000 px (shown 1:1 on desktop, centre-cropped to 4:3 on mobile). JPEG or WebP, under about 400 KB after export |
-| Cover art × 3 (rights-cleared) | `public/images/covers/`, passed to `BookCover` `image` | 2:3 portrait, at least 800 × 1200 px. JPEG or WebP |
+| Hero photograph | `public/images/`, referenced from `hero.image` | Square master at least 2000 × 2000 px (1:1 on desktop, centre-cropped to 4:3 on mobile). JPEG or WebP, under about 400 KB |
+| Cover art × 3 (rights-cleared) | `public/images/covers/`, passed to the `BookCover` `image` prop | 2:3, at least 800 × 1200 px |
 | Brand icon | `src/app/icon.svg` (+ `apple-icon.png`) | Square SVG. PNG at 180 × 180 px |
-| Logo / wordmark | `Wordmark` component | SVG, horizontal lockup, legible at 18–24px tall |
+| Logo | `Wordmark` | SVG lockup, legible at 18–24px tall |
+
+## Verification record: 2026-12-16 (after the brand rename)
+
+**Runtime:** Node v22.6.0 / npm 10.8.2. **Node 24 runtime verification is pending.** Node 24 is not installed on the development machine.
+
+**Browser checks:** headless Chrome via a scratchpad script using the DevTools protocol, with no dependencies installed:
+
+- the production server (`next start`) at 360, 390, 768, 1024 and 1440px
+- the console check repeated under the owner's running `next dev` server, with page loads only
+- not covered: a real screen reader and real devices
+
+| AC | Result | Evidence |
+|----|--------|----------|
+| 01 | PASS | Page text has no scaffold terms, no "Margo", no reference headings; title "Marigo — Independent Albanian Bookstore" |
+| 02 | PASS | Wordmark renders "MARIGO" in header and footer; screenshots |
+| 03 | PASS | All 9 sections; H2s match the copy table |
+| 04 | PASS | 3 cards; sample notice; no prices or buttons |
+| 05 | PASS | Footer, book and collection notices |
+| 06 | PASS | 6 non-link tiles; 0 `form` or `input` elements |
+| 07 | PASS | 9 `lang="sq"` elements; platform font Cormorant Garamond |
+| 08 | PASS | D1 headings replaced; only token-drawn placeholders; no external images |
+| 09 | PASS | 17 links, 0 invalid, at every width |
+| 10 | PASS | All 6 anchors show their heading in view, at 5 widths (reduced motion) |
+| 11 | PASS | Enter opens; Escape closes and returns focus; link closes it and lands on `#journal` |
+| 12 | PASS | Search finds no raw colour values |
+| 13 | PASS | A runtime `--color-accent` override changed the wordmark, eyebrow and primary button |
+| 14 | PASS | 1440px: 429px / 643px (40/60); headline 92.8px. 1024px: 76.2px, within the D7 allowance |
+| 15 | PASS | 49.6px at 360, 50.8px at 390; stacked |
+| 16 | PASS | Page width equals viewport width at all 5 widths |
+| 17 | PASS | 0 serif text nodes under 20px; pill buttons |
+| 18 | PASS | Cover aspect 0.667 at every width |
+| 19 | PASS (visual judgement) | Screenshots |
+| 20 | PASS | 1 `<h1>`; heading order h1 → h2 → h3; landmarks present; skip link first |
+| 21 | PASS | 2px solid outline on every tab stop sampled. The wordmark's focus area now fits the word |
+| 22 | PASS (code inspection) | `aria-hidden` on spines, covers, monograms and dot |
+| 23 | PASS | Minimum ratio 4.68 across all rendered text |
+| 24 | PASS | Title and description as specified; `/icon.svg` |
+| 25 | PASS | Build: `/` static (○); only `MobileNav.tsx` has `"use client"` |
+| 26 | PASS | Package renamed to `marigo` only; dependencies unchanged; routes: `/`, `/_not-found`, `/icon.svg` |
+| 27 | PASS on Node 22.6.0. **Node 24: NOT VERIFIED** | lint, typecheck and build all exit 0 |
+| 28 | PASS | 0 console errors or warnings under `next start` and `next dev` |
+| 29 | PASS | Requirements, design system, spec, vision, README and AGENTS updated |
 
 ## Changelog
 
 - 2026-12-16: Drafted, then aligned with the visual reference.
-- 2026-12-16: Rewritten for M002 (navigation, sections, copy, DM Sans), then implemented.
+- 2026-12-16 (M002): Rewritten for the M002 sections and navigation, then implemented.
+- 2026-12-16 (M002 review): Supplied copy and palette applied. 29 acceptance criteria consolidated, with traceability. E-01 recorded.
+- 2026-12-16 (brand rename and final reconciliation):
+  - **Margo → Marigo** throughout.
+  - D1–D7 resolved: featured-books eyebrow and heading replaced, AC-08 restated, E-01 accepted.
+  - The wordmark's link area no longer stretches across the header grid column.
+  - D8 is pending.
+- 2026-12-18: **D8 approved. M002 (brand rename and homepage reconciliation) closed.** No code or visual changes. The verification record above is kept as the evidence (Node 22.6.0). Node 24 runtime verification stays pending (AC-27).

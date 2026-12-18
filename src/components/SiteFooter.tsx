@@ -1,4 +1,4 @@
-import { brand, footer, navigation } from "@/content/home";
+import { footer, navigation } from "@/content/home";
 import { Container } from "./Container";
 import { Wordmark } from "./Wordmark";
 
@@ -9,7 +9,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <Wordmark />
-            <p className="mt-5 text-muted">{brand.positioning}</p>
+            <p className="mt-5 font-serif text-xl">{footer.tagline}</p>
+            <p className="mt-3 text-sm text-muted">{footer.positioning}</p>
           </div>
 
           <nav aria-label="Footer">

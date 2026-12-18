@@ -4,6 +4,7 @@ import { Container } from "./Container";
 const tones = {
   background: "bg-background text-foreground",
   surface: "bg-surface text-foreground",
+  light: "bg-surface-light text-foreground",
   accent: "bg-accent-strong text-on-accent",
 } as const;
 

@@ -5,7 +5,7 @@ import { SectionHeading } from "../SectionHeading";
 /** Illustrative categories only: tiles are deliberately not links (no catalog routes yet). */
 export function Collections() {
   return (
-    <Section id={sectionIds.collections} labelledBy="collections-heading">
+    <Section id={sectionIds.collections} labelledBy="collections-heading" tone="light">
       <SectionHeading id="collections-heading" eyebrow={collections.eyebrow} title={collections.heading} />
       <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {collections.items.map((item, index) => (
@@ -14,10 +14,7 @@ export function Collections() {
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-8 font-serif text-title font-medium">{item.title}</h3>
-            <p lang="sq" className="mt-1 font-serif text-lg text-muted italic">
-              {item.albanianTitle}
-            </p>
-            <p className="mt-4 text-muted">{item.description}</p>
+            <p className="mt-3 text-muted">{item.description}</p>
           </li>
         ))}
       </ul>

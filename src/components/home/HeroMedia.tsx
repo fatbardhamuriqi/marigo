@@ -57,7 +57,7 @@ export function HeroMedia({ image }: { image?: HeroImage | null }) {
         {/* Shelf plank */}
         <div className="absolute inset-x-[5%] bottom-[23%] h-[4%] rounded-[1px] bg-muted" />
       </div>
-      <figcaption className="absolute bottom-4 left-4 rounded-full bg-background px-3 py-1.5 text-xs font-medium text-muted">
+      <figcaption className="absolute bottom-4 left-4 rounded-full bg-surface-light px-3 py-1.5 text-xs font-medium text-muted">
         Prototype placeholder · Photography to come
       </figcaption>
     </figure>

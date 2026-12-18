@@ -21,9 +21,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Margo — Independent Albanian Bookstore",
+  title: "Marigo — Independent Albanian Bookstore",
   description:
-    "Discover Albanian literature, culture and stories that bring you closer to home. Margo is an independent online bookstore imagined in New York.",
+    "Discover Albanian literature, culture and stories that bring you closer to home. Marigo is an independent online bookstore imagined in New York.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
