@@ -1,6 +1,6 @@
 # Immersive direction: exploration and prototypes
 
-- **Status:** **Direction approved** (owner, 2026-12-18; decisions X1–X6 below). The prototypes stay non-binding. The approved homepage (Spec 001) and Design System v0.1 are unchanged until Spec 002 is approved.
+- **Status:** **Direction approved** (owner, 2026-12-18; decisions X1–X6 below). The prototypes stay non-binding. Spec 002 is now approved; the live homepage (Spec 001) and Design System v0.1 stay as they are until M003 implements it.
 - **Date:** 2026-12-18
 - **Scope:** Phases 1–3 of the "Immersive Bookstore Experience" brief: audit, research, three concepts, a recommendation and working prototypes. Phase 4 (spec and ADR) starts only after the owner chooses a direction.
 - **Research:** [references.md](references.md) covers 20 sites plus browser-support and bundle-size facts, with sources.
@@ -186,7 +186,20 @@ The owner accepted every recommendation on 2026-12-18.
 | X5 | Real cover art and photography | **Approved, owner action:** to be commissioned or licensed. Generated covers remain labelled placeholders until then |
 | X6 | `scroll-behavior` warning from the root layout | **Fixed:** `data-scroll-behavior="smooth"` added to `<html>` in `src/app/layout.tsx`, as the Next.js docs specify |
 
-**Next step:** draft Spec 002 (homepage v2) and ADR 003 (native motion and 3D, no animation libraries) for approval.
+**Next step:** [Spec 002](../../specs/002-homepage-v2.md) and [ADR 003](../../architecture/decisions/003-motion-and-3d.md) drafted and approved 2026-12-18 (D9–D15). Implementation is milestone M003.
+
+## 11. Exploration backlog (owner-requested, 2026-12-18)
+
+The owner asked to keep exploring in the lab in parallel with Spec 002. These are lab-only prototypes with no commitment to ship.
+
+| # | Exploration | Question it answers | Likely technique |
+|---|-------------|---------------------|------------------|
+| E1 | **Open the book:** a book that opens to a two-page spread, with pages you can turn | Can "look inside" feel physical without WebGL, and where does CSS 3D stop? (ADR 003 revisit trigger) | CSS 3D page leaves; compare a WebGL spike only if CSS falls short |
+| E2 | **An author as a horizontal long-read:** one writer's works and context told sideways | Does horizontal storytelling work for authors without hijacking scroll? | Sticky container plus native horizontal scroll, or a scroll-driven translate |
+| E3 | **The ë and ç moment:** a typographic piece about Albanian letters | Can the language itself become a signature visual? | Variable-font axes if the final typeface has them; SVG or CSS letterforms |
+| E4 | **Print grain and halftone:** a printed-paper treatment for imagery | Does a print texture add warmth to generated or stock imagery without hurting performance? | SVG filters or CSS blend; measure the paint cost |
+
+Content rules still apply: no invented biographies, quotations or cultural claims. E2 uses only verifiable facts supplied or approved by the owner.
 
 ## Known limitations
 
@@ -198,3 +211,5 @@ The owner accepted every recommendation on 2026-12-18.
 
 - 2026-12-18: Exploration, prototypes and measurements recorded. Status: Proposal.
 - 2026-12-18: Owner approved X1–X6. X6 applied to the root layout. Shelf controls fixed at 360px: they no longer wrap, and the page no longer overflows.
+- 2026-12-18: Spec 002 and ADR 003 drafted. Exploration backlog E1–E4 recorded at the owner's request.
+- 2026-12-18: Spec 002 approved and ADR 003 accepted (D9–D15).

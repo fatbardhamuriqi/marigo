@@ -62,6 +62,22 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | -- | --------- | ------ |
 | E-01 | `MobileNav` is a Client Component, because toggling the menu, handling Escape and closing it after link selection need state. It is the only Client Component on the homepage. Everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16) |
 
+## Approved amendments (take effect with M003)
+
+The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/002-homepage-v2.md#requirement-amendments-approved-d9), D9). They describe homepage v2. Each requirement row above is rewritten when the M003 step that implements it lands, so this document never describes a homepage that does not exist yet.
+
+| ID | Amends | Change |
+| -- | ------ | ------ |
+| RA-1 | R-HP-02 | The ten sections and order in Spec 002 |
+| RA-2 | R-HP-13 | The Typeset hero replaces the 40/60 split and media panel |
+| RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes |
+| RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page |
+| RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits |
+| RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged |
+| RA-7 | R-HP-19 | `src/content/catalog.ts`, a typed static sample catalogue; still not the final catalog model |
+| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` |
+| RA-9 | New R-HP-21 | Motion System v0.1, reduced-motion behaviour, no scroll hijacking, and Spec 002's performance budget |
+
 ## Out of scope
 
 See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-excluded). In short: commerce, accounts, search, other routes, data collection, a language selector, real artwork or photography, dark mode, analytics.
@@ -75,6 +91,7 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 
 - **A2 → D4:** Real Albanian titles and author names are approved as illustrative sample data, with no availability, price or inventory claims.
 - **A4 → D3:** The "Shop" label is kept for the prototype and links to featured books. The not-open-for-orders notices remain.
+- **D3 → D12 (2026-12-18):** From homepage v2, "Shop" links to the shelf instead of featured books ([Spec 002](../specs/002-homepage-v2.md)).
 
 ## Open questions
 
@@ -92,3 +109,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
   - A2 and A4 resolved
   - R-HP-13 now allows fluid headline sizing at intermediate widths
 - 2026-12-18: D8 resolved (visual details accepted into provisional design system v0.1). All homepage owner decisions D1–D8 are now resolved.
+- 2026-12-18: Amendments RA-1 to RA-9 approved for homepage v2 (Spec 002, D9) and recorded above; they take effect with M003. D12 recorded.
