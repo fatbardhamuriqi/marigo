@@ -196,10 +196,39 @@ The owner asked to keep exploring in the lab in parallel with Spec 002. These ar
 |---|-------------|---------------------|------------------|
 | E1 | **Open the book:** a book that opens to a two-page spread, with pages you can turn. **Prototyped** (see below) | Can "look inside" feel physical without WebGL, and where does CSS 3D stop? (ADR 003 revisit trigger) | CSS 3D page leaves; compare a WebGL spike only if CSS falls short |
 | E2 | **An author as a horizontal long-read:** one writer's works and context told sideways | Does horizontal storytelling work for authors without hijacking scroll? | Sticky container plus native horizontal scroll, or a scroll-driven translate |
-| E3 | **The ë and ç moment:** a typographic piece about Albanian letters | Can the language itself become a signature visual? | Variable-font axes if the final typeface has them; SVG or CSS letterforms |
+| E3 | **The ë and ç moment:** a typographic piece about Albanian letters. **Prototyped** (see below) | Can the language itself become a signature visual? | Variable-font axes if the final typeface has them; SVG or CSS letterforms |
 | E4 | **Print grain and halftone:** a printed-paper treatment for imagery | Does a print texture add warmth to generated or stock imagery without hurting performance? | SVG filters or CSS blend; measure the paint cost |
 
 Content rules still apply: no invented biographies, quotations or cultural claims. E2 uses only verifiable facts supplied or approved by the owner.
+
+### E3 result: Two dots and a tail (`/lab/letters`, 2026-12-19)
+
+**Status:** prototyped. Lab only, no commitment to ship.
+
+- **What it does:** giant ë and ç whose dots and cedilla move apart from their letters. The dots lean toward the pointer and jump on a tap; the cedilla swings. Below them sit the alphabet as 36 tiles (ë and ç in accent), the sample titles with every ë and ç highlighted (counts derived from the catalogue: 6 of 17 titles; ë 12 times; no ç yet), and a type tester with ë, Ë, ç and Ç insert buttons (nothing typed leaves the page).
+- **Technique:** each letter is the real glyph drawn twice with `clip-path`. One copy keeps the body; the other keeps only the diacritic, above 0.38em for ë and below 0.835em for ç at `line-height: 1`. These values were measured for Cormorant Garamond with a calibration page. The diacritic copy moves with transforms (pointer through CSS variables, taps through keyframes); the clip itself is never animated.
+- **Limits:**
+  - the split values are font-specific and must be re-measured for the final typeface;
+  - capitals need their own split values (not done);
+  - the alphabet list is general knowledge but should be checked by the owner before production use.
+- **Added the same day, the nine digraphs** (dh, gj, ll, nj, rr, sh, th, xh, zh: one letter written with two characters):
+  - *Nine letters written with two:* a tile per digraph with an everyday word and gloss (to be checked by the owner). As a tile scrolls into view, the two halves close up and a tie draws under them (CSS scroll-driven, transform and opacity only; joined and still without support or with reduced motion);
+  - *Browse by letter:* the Albanian titles filed under all 36 letters, sorted with `Intl.Collator("sq")`, so Gjenerali files under Gj and Shkëlqimi under Sh, not under G and S. Letters without titles stay in place, disabled;
+  - the type tester counts letters the Albanian way ("Pallati i ëndrrave": 16 characters, 14 letters) and ties each digraph in the preview;
+  - letters are found greedily (a matching pair is one letter). Right for almost every word; a pair meeting inside a compound would be miscounted. Albanian sorting relies on the browser's collation data; here it runs at build time, so only Node's is tested.
+- **Where to use it, in order of value:**
+  1. Search, when it exists: the ë/ç insert buttons, plus matching that treats e as ë and c as ç ("endrrave" still finds *Pallati i ëndrrave*);
+  2. A browse-by-letter index on a future catalogue or authors page, filed the Albanian way;
+  3. Book pages (Spec 003): on a title with ë, the dots drop once as the page opens;
+  4. A 404 or empty result, with the hero pair as its picture.
+
+  Kept rare on purpose: a signature that appears everywhere stops being one.
+- **404 prototype (`/lab/lost`, 2026-12-19):** the owner liked the search, browse-by-letter and the moving marks, and asked to see the 404 idea.
+  - The ë's dots and the ç's tail fall off as the page opens and lie on the floor. A tap puts each back (a second tap makes it jump or swing). With reduced motion they simply lie there and return instantly.
+  - Under it, a working search over the 17 sample titles, in the browser only: every word must appear in the title, author or form; accents are ignored, so "endrrave" finds *Pallati i ëndrrave* and "malcis" finds *Lahuta e Malcís*. It has the ë/ç insert buttons and three suggestions to try.
+  - Links: "Browse the shelf" (`/#shelf`) and "Back to the homepage".
+  - It is a normal lab page that looks like a 404; the real one would be `src/app/not-found.tsx`, a production change that needs the owner's approval (and a spec line, since Spec 002 does not cover it). Copy is proposed.
+  - Fixed on the way: the ë/ç buttons inserted at the end even when the caret was elsewhere (a button click takes focus first in Chrome). The caret is now remembered as the user types and on blur.
 
 ### E1 result: Open the book (`/lab/open`, 2026-12-18)
 
@@ -248,3 +277,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-18: Spec 002 approved and ADR 003 accepted (D9–D15).
 - 2026-12-18: E1 (open the book) prototyped at `/lab/open`, measured, and the findings recorded.
 - 2026-12-19: M003 complete; the approved direction is live on the homepage. The lab is kept (D21).
+- 2026-12-19: E3 (two dots and a tail) prototyped at `/lab/letters`; digraphs, browse by letter and Albanian letter counting added; uses ranked; 404 prototype with search at `/lab/lost`.

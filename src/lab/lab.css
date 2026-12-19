@@ -2464,3 +2464,583 @@ body:has(.immersive) .lab-bar {
 body:has(.lab-bar) .site-nav {
   position: relative;
 }
+
+/* ───────────── E3 · Two dots and a tail (exploration) ─────────────
+ * Split glyphs: the same character twice, clipped at a font-specific line.
+ * Cormorant Garamond at line-height 1: ë's dots sit above 0.38em; ç's cedilla
+ * below 0.835em. Re-measure when the final typeface arrives. */
+.e3-hero {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 0.5rem + 2.5vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+@media (min-width: 1024px) {
+  .e3-hero {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  }
+}
+.e3-pair {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 5rem);
+  font-size: clamp(9rem, 30vw, 26rem);
+  /* Trim the empty ascender space above lowercase letters, and the space under the cedilla. */
+  margin-block: -0.22em -0.08em;
+}
+.e3-key {
+  border-radius: 0.05em;
+  outline-offset: -0.05em;
+  cursor: pointer;
+}
+
+.e3-letter {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-foreground);
+}
+.e3-letter__body {
+  display: block;
+}
+.e3-letter__mark {
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+}
+.e3-letter--dots .e3-letter__body {
+  clip-path: inset(38% 0 0 0);
+}
+.e3-letter--dots .e3-letter__mark {
+  clip-path: inset(0 0 62% 0);
+  /* The dots lean toward the pointer and lift a little. */
+  transform: translate(calc(var(--px) * 0.06em), calc(var(--py) * 0.04em - 0.02em));
+  transition: transform var(--dur-settle) var(--ease-book);
+}
+.e3-letter--tail .e3-letter__body {
+  clip-path: inset(0 0 16.5% 0);
+}
+.e3-letter--tail .e3-letter__mark {
+  clip-path: inset(83.5% 0 0 0);
+  transform-origin: 50% 83.5%;
+  /* The cedilla swings from where it joins the c. */
+  transform: rotate(calc(var(--px) * -14deg));
+  transition: transform var(--dur-settle) var(--ease-book);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .e3-letter--dots .e3-letter__mark {
+    animation: e3-drop var(--dur-3) var(--ease-book) 200ms backwards;
+  }
+  .e3-letter--dots .e3-letter__mark[data-bump] {
+    animation: e3-jump var(--dur-3) var(--ease-out);
+  }
+  .e3-letter--tail .e3-letter__mark {
+    animation: e3-swing-in var(--dur-3) var(--ease-book) 300ms backwards;
+  }
+  .e3-letter--tail .e3-letter__mark[data-bump] {
+    animation: e3-swing var(--dur-3) var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e3-letter:not([data-lost]) .e3-letter__mark {
+    transform: none !important;
+  }
+  .e3-letter__mark {
+    transition: none !important;
+  }
+}
+@keyframes e3-drop {
+  from {
+    transform: translateY(-0.6em);
+    opacity: 0;
+  }
+}
+@keyframes e3-jump {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-0.32em) rotate(-6deg);
+  }
+  60% {
+    transform: translateY(0.02em);
+  }
+  80% {
+    transform: translateY(-0.05em);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes e3-swing-in {
+  from {
+    transform: rotate(40deg);
+    opacity: 0;
+  }
+}
+@keyframes e3-swing {
+  0% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-28deg);
+  }
+  55% {
+    transform: rotate(16deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+/* The alphabet */
+.e3-grid {
+  display: grid;
+  /* 4, 6 or 12 columns: each divides 36, so the grid closes without empty cells. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-border);
+}
+@media (min-width: 640px) {
+  .e3-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .e3-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.e3-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--color-surface-light);
+  transition: background-color var(--dur-1) ease;
+}
+.e3-tile:hover {
+  background: var(--color-background);
+}
+.e3-tile[data-mark] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.e3-tile__n {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.6rem;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.e3-tile__l {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.e3-tile__lower {
+  margin-left: 0.1em;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Titles on the shelf */
+.e3-titles {
+  display: grid;
+  margin-top: 2.5rem;
+}
+.e3-titles li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.e3-titles__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.1;
+}
+.e3-titles__a {
+  color: var(--color-muted);
+}
+.e3-hl {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
+/* Type tester */
+.e3-tester {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+.e3-tester__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.e3-tester__input {
+  flex: 1 1 16rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  font-size: 1.0625rem;
+}
+.e3-tester__keys {
+  display: flex;
+  gap: 0.5rem;
+}
+.e3-tester__key {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-foreground);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  transition: background-color var(--dur-1) ease, color var(--dur-1) ease;
+}
+.e3-tester__key:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.e3-tester__preview {
+  min-height: 1.2em;
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1rem + 6vw, 6rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+/* E3 · Digraphs: a tie under the two characters that make one letter. */
+.e3-dg {
+  position: relative;
+  white-space: nowrap;
+}
+.e3-dg::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -0.06em;
+  height: 0.14em;
+  border: 0.035em solid var(--color-accent);
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
+}
+
+/* Nine letters written with two: 3 columns on phones, 9 on wide screens. */
+.e3-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-border);
+}
+@media (min-width: 1100px) {
+  .e3-pairs {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+.e3-pair-tile {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1.75rem 0.5rem 1.25rem;
+  background: var(--color-background);
+  text-align: center;
+}
+.e3-di {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  line-height: 1;
+}
+/* The tie, drawn under the pair. */
+.e3-di::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -0.08em;
+  height: 0.16em;
+  border: 2px solid var(--color-accent);
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.e3-di__b {
+  font-style: italic;
+  color: var(--color-accent);
+}
+.e3-pair-tile__word {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+}
+.e3-pair-tile__gloss {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* Browse by letter */
+.e3-index {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.e3-index__strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+@media (min-width: 640px) {
+  .e3-index__strip {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .e3-index__strip {
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+  }
+}
+.e3-index__key {
+  min-height: 2.75rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+.e3-index__key:hover:not(:disabled) {
+  background: var(--color-surface-light);
+}
+.e3-index__key[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+/* Greyed letters: disabled controls are exempt from contrast minimums, but these stay readable. */
+.e3-index__key:disabled {
+  color: color-mix(in oklab, var(--color-foreground) 45%, var(--color-background));
+  cursor: default;
+}
+.e3-index__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+  border-top: 1px solid var(--color-foreground);
+  padding-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .e3-index__panel {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+.e3-index__letter {
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 3rem + 6vw, 9rem);
+  line-height: 0.85;
+  color: var(--color-accent);
+}
+.e3-index__list {
+  display: grid;
+}
+.e3-index__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.e3-index__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .e3-index__letter {
+    animation: e3-letter-in var(--dur-2) var(--ease-out);
+  }
+  /* Scroll-driven: the halves close up and the tie draws as a tile enters view.
+     Without support (or with reduced motion) the pair simply sits joined. */
+  @supports (animation-timeline: view()) {
+    .e3-di__a,
+    .e3-di__b,
+    .e3-di::after {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+    .e3-di__a {
+      animation-name: e3-close-a;
+    }
+    .e3-di__b {
+      animation-name: e3-close-b;
+    }
+    .e3-di::after {
+      animation-name: e3-tie;
+    }
+  }
+}
+@keyframes e3-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.15em);
+  }
+}
+@keyframes e3-close-a {
+  from {
+    transform: translateX(-0.22em);
+  }
+}
+@keyframes e3-close-b {
+  from {
+    transform: translateX(0.22em) rotate(8deg);
+  }
+}
+@keyframes e3-tie {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+/* E3 · The 404 page: the marks have fallen off and lie on the floor. */
+.e3-lost {
+  --px: 0;
+  --py: 0;
+  /* Room on the floor for the fallen dots, between the two letters. */
+  gap: 0.62em;
+}
+.e3-lost .e3-letter__mark {
+  transition: transform var(--dur-3) var(--ease-book);
+}
+.e3-letter--dots[data-lost] .e3-letter__mark {
+  --lost: translate(0.5em, 0.47em) rotate(-12deg);
+  transform: var(--lost);
+}
+.e3-letter--tail[data-lost] .e3-letter__mark {
+  --lost: translate(0.34em, -0.06em) rotate(-84deg);
+  transform: var(--lost);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .e3-lost .e3-letter .e3-letter__mark {
+    animation: none;
+  }
+  .e3-lost .e3-letter[data-lost] .e3-letter__mark {
+    animation: e3-fall var(--dur-3) var(--ease-in-out) 500ms backwards;
+  }
+  .e3-lost .e3-letter--tail[data-lost] .e3-letter__mark {
+    animation-delay: 750ms;
+  }
+  .e3-lost .e3-letter--dots .e3-letter__mark[data-bump] {
+    animation: e3-jump var(--dur-3) var(--ease-out);
+  }
+  .e3-lost .e3-letter--tail .e3-letter__mark[data-bump] {
+    animation: e3-swing var(--dur-3) var(--ease-out);
+  }
+}
+/* From in place to the floor, with one small bounce. */
+@keyframes e3-fall {
+  0%,
+  20% {
+    transform: none;
+  }
+  72% {
+    transform: var(--lost);
+  }
+  84% {
+    transform: var(--lost) translateY(-0.05em);
+  }
+  100% {
+    transform: var(--lost);
+  }
+}
+
+/* Search */
+.e3-search {
+  display: grid;
+  gap: 0.75rem;
+}
+.e3-search__try {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+.e3-search__chip {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+.e3-search__chip:hover {
+  color: var(--color-accent);
+}
+.e3-search__none {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+.e3-search__results {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.e3-search__results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.e3-search__results li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+@media (min-width: 768px) {
+  .e3-search__results li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto;
+    align-items: baseline;
+  }
+}
+.e3-search__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.e3-search__form {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
