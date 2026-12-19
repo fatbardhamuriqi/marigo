@@ -22,7 +22,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | -- | ----------- |
 | R-HP-01 | The homepage presents the brand as **Marigo**, with a text-only, uppercase, burgundy wordmark. |
 | R-HP-02 | It includes these sections, in order: header, hero, featured books, about, collections, featured authors, journal, newsletter, footer. It uses the owner-supplied provisional copy. |
-| R-HP-03 | Featured books shows the three supplied sample titles from typed static data, labelled as samples. It shows no prices, availability or purchase controls. |
+| R-HP-03 | Featured books shows the three supplied sample titles from typed static data, as 3D books with form, title and author as text, labelled as samples. Further sample titles may appear in the shelf and indexes. It shows no prices, availability or purchase controls. *(Amended by RA-3, M003 step 4.)* |
 | R-HP-04 | Collections shows six illustrative categories with English labels. They are not links. |
 | R-HP-05 | Featured authors introduces the authors of the sample books, with no invented biographies or portraits. |
 | R-HP-06 | The newsletter section says it is coming soon and collects, sends or stores nothing. |
@@ -71,7 +71,7 @@ The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/00
 | -- | ------ | ------ |
 | RA-1 | R-HP-02 | The ten sections and order in Spec 002 |
 | RA-2 | R-HP-13 | The Typeset hero replaces the 40/60 split and media panel. **Applied** (step 3) |
-| RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes |
+| RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes. **Applied** (step 4) |
 | RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page |
 | RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits |
 | RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged. **Applied** (step 2) |
@@ -114,3 +114,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (M003 step 2): RA-6 applied to R-HP-07 (new footer) and RA-8 applied to E-01 (`SiteNav` replaces `MobileNav`).
 - 2026-12-19 (M003 step 3): RA-2 applied to R-HP-13 (Typeset hero); exception E-02 (`Tilt`) recorded.
 - 2026-12-19 (D16): E-01 wording updated; the header stays visible while scrolling.
+- 2026-12-19 (M003 step 4): RA-3 applied to R-HP-03 (featured books as 3D objects).

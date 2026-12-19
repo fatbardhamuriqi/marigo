@@ -111,7 +111,6 @@ Rules:
 | Hero | The Typeset hero (v0.2, M003 step 3) replaced the 40/60 grid; see [v0.2 components](#components-1) |
 | `rounded-full` | Pill buttons |
 | `rounded-media` / `rounded-cover` | Panels and media / book covers |
-| `shadow-lg shadow-foreground/10` | Book covers only (subtle) |
 
 ## Components
 
@@ -122,7 +121,7 @@ Rules:
 | `Eyebrow` | Uppercase accent label, balanced wrapping. `inverse` variant for accent bands |
 | `SectionHeading` | Optional eyebrow + serif H2 + optional intro |
 | `Section` / `Container` | Band (`background`, `surface`, `light` or `accent`) with shared rhythm and gutters |
-| `BookCover` / `BookCard` | 2:3 cover (typographic placeholder, or real artwork with `object-contain`) on a 4:5 `surface` panel, then title, author and form |
+| `BookCover` / `BookCard` | Replaced by `Book3D` in M003 step 4 and removed |
 | `SiteNav` | Replaced `MobileNav` in M003 step 2; see [v0.2 components](#components-1) |
 | Focus | 2px `accent` outline with 3px offset on `:focus-visible` |
 
@@ -177,6 +176,7 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 | `SiteNav` (`src/components`) | Client island (exception E-01, amended). Sticky header with wordmark, links centred from 900px, and a "Menu" button below that. Always visible while scrolling (D16). Transparent at the top; a frosted `surface-light` (92%) background with a hairline fades in over the first 6rem of scroll, linked to the scroll position (fallback: a `--dur-2` fade after 40px; instant under reduced motion). It never moves or resizes. The menu is a full-screen `accent-strong` modal `<dialog>` with large serif links; links rise in with `--stagger-2`. Transform and opacity only |
 | `SiteFooter` | The `accent` band: serif tagline, grouped navigation ("Explore", "Marigo"), an oversized decorative "MARIGO" mark (`aria-hidden`, ≈21.5vw, capped at 19.5rem), then positioning, prototype notice and copyright. No customer-care or contact content |
 | Typeset hero (`src/components/home/Hero`) | `surface-light`, tucked under the transparent header. Serif headline at `clamp(3rem, 0.4rem + 10.6vw, 10.5rem)` (16.5vw in four lines below 640px), line height 0.9, tracking −0.025em; "bringing" in italic `accent`; middle line indented 1.15em; last line right-aligned from 1024px. *Pallati i ëndrrave* stands after "Stories" (0.74em wide) and two books lie stacked before "home." (0.92em). Entrance ≤ 1.2s: lines rise over `--dur-2`, books drop with `--ease-book`; books drift on scroll where supported. Pointer tilt through `Tilt`. The visual headline is `aria-hidden`; a visually hidden copy carries the text |
+| Featured books (`src/components/home/FeaturedBooks`) | `background` band. Large serif heading (`clamp(2.75rem, 1.6rem + 4.4vw, 6rem)`), then the three supplied books as `Book3D` with tilt. Phones: one book per row beside its form, title and author. From 768px: three columns at three heights (0, 7rem and 2.5rem down), each book standing above its left-aligned label. Hovering a book washes the whole band with 16% of its cover colour (`--dur-2`). Content reveals with scroll where supported. Books are not links (D13) |
 | `Shelf`, `BookIndex`, ink band and letter | *Later steps* |
 
 ## Updating the system
@@ -202,3 +202,4 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 - 2026-12-19 (M003 step 2): `SiteNav` and the accent footer added; `MobileNav` removed. Shade and glint tokens added; the book's styles now use tokens only. Keyframes `menu-in` and `rise` added to `@theme`.
 - 2026-12-19 (M003 step 3): Typeset hero added; `HeroMedia` and the 40/60 hero grid removed. Spine-text minimums now scale with small books.
 - 2026-12-19 (D16): the header stays visible while scrolling; scroll-linked frosted fade replaces hide-on-scroll.
+- 2026-12-19 (M003 step 4): featured books rebuilt with `Book3D`; `BookCover`, `BookCard` and the cover shadow convention removed.

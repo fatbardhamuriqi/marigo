@@ -1,0 +1,111 @@
+/*
+ * Featured books (Spec 002, section 3): three books at three heights on the
+ * `background` band. Hovering a book washes the whole band in its cover colour.
+ * Motion: entrance reveal linked to scroll (Level 2, static without support),
+ * pointer tilt (Level 1). Transform and opacity only.
+ */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.title {
+  font-size: clamp(2.75rem, 1.6rem + 4.4vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.list {
+  display: grid;
+  gap: 3.5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Three heights: the composition reads as books placed by hand, not a grid of cards. */
+  .item:nth-child(2) {
+    margin-top: 7rem;
+  }
+  .item:nth-child(3) {
+    margin-top: 2.5rem;
+  }
+}
+
+/* The wash is positioned against the section (items are not positioned), so it fills
+   the whole band. Nothing between the item and the section may create a containing block. */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--cover) 16%, var(--color-background));
+  opacity: 0;
+  pointer-events: none;
+}
+.item:hover .wash {
+  opacity: 1;
+}
+
+/* Phones: one book per row, the book beside its label, so three books fit in about a screen. */
+.body {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+.stage {
+  display: grid;
+  place-items: end center;
+  height: 12.5rem;
+  perspective: 1100px;
+}
+.meta {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+/* From 768px: three columns, each book standing above its label and aligned with it. */
+@media (min-width: 768px) {
+  .body {
+    display: block;
+  }
+  .stage {
+    justify-items: start;
+    height: clamp(18rem, 30vw, 27rem);
+    padding-left: 6%;
+    perspective: 1300px;
+  }
+  .meta {
+    margin-top: 1.5rem;
+  }
+}
+.bookTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  line-height: 1.05;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wash {
+    transition: opacity var(--dur-2) var(--ease-in-out);
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: featured-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+  }
+}
+
+@keyframes featured-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}

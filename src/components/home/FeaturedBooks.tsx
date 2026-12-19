@@ -1,28 +1,56 @@
-import { books, featuredBooks, sectionIds } from "@/content/home";
-import { BookCard } from "../books/BookCard";
-import type { CoverTone } from "../books/BookCover";
-import { Section } from "../Section";
-import { SectionHeading } from "../SectionHeading";
+import type { CSSProperties } from "react";
+import { getBook, type CatalogBook } from "@/content/catalog";
+import { books as suppliedBooks, featuredBooks, sectionIds } from "@/content/home";
+import { Book3D } from "../books/Book3D";
+import { Tilt } from "../books/Tilt";
+import { Container } from "../Container";
+import { Eyebrow } from "../Eyebrow";
+import styles from "./FeaturedBooks.module.css";
 
-const coverTones: CoverTone[] = ["accent", "ink", "paper"];
+/** Each book stands at its own angle. */
+const poses = ["-22deg", "-12deg", "-26deg"];
 
+/**
+ * Featured books (Spec 002, section 3; AC2-02). Exactly the three owner-supplied
+ * sample books, as 3D objects with form, title and author as real text. Books are
+ * not links in v2 (D13). "Browse the shelf →" arrives with the shelf (step 5).
+ */
 export function FeaturedBooks() {
+  const featured = suppliedBooks.map((b) => getBook(b.id)).filter((b): b is CatalogBook => !!b);
+
   return (
-    <Section id={sectionIds.featuredBooks} labelledBy="featured-books-heading" tone="light">
-      <SectionHeading
-        id="featured-books-heading"
-        eyebrow={featuredBooks.eyebrow}
-        title={featuredBooks.heading}
-        intro={featuredBooks.intro}
-      />
-      <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {books.map((book, index) => (
-          <li key={book.id}>
-            <BookCard book={book} coverTone={coverTones[index % coverTones.length]} />
-          </li>
-        ))}
-      </ul>
-      <p className="mt-12 text-sm text-muted">{featuredBooks.sampleNotice}</p>
-    </Section>
+    <section id={sectionIds.featuredBooks} aria-labelledby="featured-books-heading" className={`py-section ${styles.section}`}>
+      <Container width="wide">
+        <div className="max-w-3xl">
+          <Eyebrow>{featuredBooks.eyebrow}</Eyebrow>
+          <h2 id="featured-books-heading" className={`mt-4 font-serif font-medium text-balance ${styles.title} ${styles.reveal}`}>
+            {featuredBooks.heading}
+          </h2>
+          <p className={`mt-6 max-w-2xl text-lead text-muted ${styles.reveal}`}>{featuredBooks.intro}</p>
+        </div>
+
+        <ul className={styles.list}>
+          {featured.map((book, i) => (
+            <li key={book.slug} className={styles.item}>
+              <span aria-hidden="true" className={styles.wash} style={{ "--cover": book.cover.paper } as CSSProperties} />
+              <div className={`${styles.body} ${styles.reveal}`}>
+                <Tilt max={12} className={styles.stage} style={{ "--ry": poses[i % poses.length], "--lift-z": "34px" } as CSSProperties}>
+                  <Book3D book={book} width="clamp(112px, 1.5rem + 13vw, 210px)" />
+                </Tilt>
+                <p className={styles.meta}>
+                  <span className="text-eyebrow font-semibold text-accent uppercase">{book.form}</span>
+                  <span lang={book.titleLang} className={styles.bookTitle}>
+                    {book.title}
+                  </span>
+                  <span className="text-muted">{book.author}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-14 text-sm text-muted">{featuredBooks.sampleNotice}</p>
+      </Container>
+    </section>
   );
 }
