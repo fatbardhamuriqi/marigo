@@ -34,6 +34,7 @@ export type Collection = {
 /** Section anchors — the only navigation destinations in this milestone. */
 export const sectionIds = {
   featuredBooks: "featured-books",
+  shelf: "shelf",
   about: "about",
   collections: "collections",
   authors: "authors",
@@ -42,9 +43,8 @@ export const sectionIds = {
 } as const;
 
 export const navigation: NavItem[] = [
-  // Spec 002 (D12) sends Shop to the shelf. Until the shelf lands (M003 step 5) it
-  // keeps its Spec 001 destination, so no link points at a missing section.
-  { label: "Shop", href: `#${sectionIds.featuredBooks}` },
+  // Shop opens the shelf, where browsing happens (Spec 002, D12).
+  { label: "Shop", href: `#${sectionIds.shelf}` },
   { label: "Authors", href: `#${sectionIds.authors}` },
   { label: "Journal", href: `#${sectionIds.journal}` },
   { label: "About", href: `#${sectionIds.about}` },
@@ -54,8 +54,7 @@ export const hero = {
   eyebrow: "Independent Albanian Bookstore · New York",
   heading: "Stories worth bringing home.",
   body: "A carefully curated collection of Albanian literature, stories and voices that bring us closer to our language, our roots and each other.",
-  // Spec 002 sends this to the shelf; it keeps its Spec 001 destination until the shelf lands (step 5).
-  primaryAction: { label: "Explore the collection", href: `#${sectionIds.featuredBooks}` },
+  primaryAction: { label: "Explore the collection", href: `#${sectionIds.shelf}` },
   secondaryAction: { label: "Our story", href: `#${sectionIds.about}` },
 };
 
@@ -90,6 +89,22 @@ export const featuredBooks = {
     "From timeless classics to unforgettable voices, discover stories that deserve a place on your bookshelf.",
   /** Retained functional notice: books are samples, not inventory. */
   sampleNotice: "Sample titles for our prototype — not yet available to order.",
+  /** Proposed copy (Spec 002, D11). */
+  browseShelf: { label: "Browse the shelf", href: `#${sectionIds.shelf}` },
+};
+
+/**
+ * The Marigo Shelf (Spec 002, section 4). Eyebrow, heading, intro, the list toggle
+ * and the notice are proposed copy, approved provisionally (D11, O-2). Curation
+ * labels and notes live with the curations in src/content/catalog.ts.
+ */
+export const shelf = {
+  eyebrow: "The Marigo Shelf",
+  heading: "Browse by spine.",
+  intro: "Swipe, drag or use the arrow keys. Choose a spine to take the book down.",
+  viewAsList: "View as list",
+  /** Sample notice; also labels the generated covers (D14). */
+  sampleNotice: "Sample titles with covers generated for our prototype — not yet available to order.",
 };
 
 export const about = {
@@ -172,7 +187,7 @@ export const footer = {
    * header items, so both always point at the same anchors.
    */
   groups: [
-    { label: "Explore", hrefs: [`#${sectionIds.featuredBooks}`, `#${sectionIds.authors}`, `#${sectionIds.journal}`] },
+    { label: "Explore", hrefs: [`#${sectionIds.shelf}`, `#${sectionIds.authors}`, `#${sectionIds.journal}`] },
     { label: "Marigo", hrefs: [`#${sectionIds.about}`] },
   ] as { label: string; hrefs: NavItem["href"][] }[],
 };

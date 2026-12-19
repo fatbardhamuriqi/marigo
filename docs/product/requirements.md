@@ -62,6 +62,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | -- | --------- | ------ |
 | E-01 | `SiteNav` is a Client Component: it frosts the always-visible header on scroll where scroll-driven CSS is unsupported (D16), and opens the small-screen menu as a modal dialog. *(Amended by RA-8, M003 step 2: `SiteNav` replaces `MobileNav`.)* Spec 002 adds E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` as their steps land; everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16; amended D9, 2026-12-18) |
 | E-02 | `Tilt` is a Client Component: on pointer move (mouse and pen only) or focus within, it writes CSS variables that tilt the books. It never sets React state per frame and does nothing under reduced motion. First used by the hero. *(Added by RA-8, M003 step 3.)* | **Accepted** (owner, D9, 2026-12-18) |
+| E-03 | `Shelf` is a Client Component: curation tabs, spine selection with roving focus, mouse drag scrolling, centring the chosen book and the "View as list" toggle need state. It never captures vertical scrolling, and without JavaScript the server HTML still shows the spines and the first book. *(Added by RA-8, M003 step 5.)* | **Accepted** (owner, D9, 2026-12-18) |
 
 ## Approved amendments (take effect with M003)
 
@@ -76,7 +77,7 @@ The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/00
 | RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits |
 | RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged. **Applied** (step 2) |
 | RA-7 | R-HP-19 | `src/content/catalog.ts`, a typed static sample catalogue; still not the final catalog model |
-| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex`. E-01 **applied** (step 2), E-02 **applied** (step 3) |
+| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex`. E-01 **applied** (step 2), E-02 **applied** (step 3), E-03 **applied** (step 5) |
 | RA-9 | New R-HP-21 | Motion System v0.1, reduced-motion behaviour, no scroll hijacking, and Spec 002's performance budget |
 
 ## Out of scope
@@ -115,3 +116,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (M003 step 3): RA-2 applied to R-HP-13 (Typeset hero); exception E-02 (`Tilt`) recorded.
 - 2026-12-19 (D16): E-01 wording updated; the header stays visible while scrolling.
 - 2026-12-19 (M003 step 4): RA-3 applied to R-HP-03 (featured books as 3D objects).
+- 2026-12-19 (M003 step 5): exception E-03 (`Shelf`) recorded. D12 is now live: Shop and "Explore the collection" lead to the shelf.

@@ -28,6 +28,11 @@
   text-transform: none;
   white-space: normal;
   color: var(--cover-ink);
+  /* Decorative, so never a hit target: the host element (a spine button, a tilt
+     region) receives the pointer. The flat root is as wide as the whole book even
+     when it stands spine-out in a narrow slot, so on a shelf it would otherwise
+     cover the neighbouring spines and steal their clicks. */
+  pointer-events: none;
 }
 
 .body,
@@ -134,7 +139,7 @@
      smaller books (the hero) shrink their text with the object instead of clipping. */
   font-size: clamp(min(8px, calc(var(--bw) * 0.066)), calc(min(52cqw, 8.5cqh) * var(--spine-fit, 1)), 20px);
   flex: none;
-  line-height: 1;
+  line-height: 1.15; /* room for glyph overhang, so letters are never clipped */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -211,7 +216,8 @@
   border-radius: 6px;
   background: color-mix(in srgb, var(--color-foreground) 24%, transparent);
   filter: blur(calc(var(--bw) * 0.06));
-  opacity: calc(1 - var(--lift, 0) * 0.4);
+  /* --book-shadow (0–1) lets a host fade the shadow, e.g. for spines standing on a shelf. */
+  opacity: calc((1 - var(--lift, 0) * 0.4) * var(--book-shadow, 1));
 }
 
 /* Inside a pointer region the book follows the hand quickly, then settles. */

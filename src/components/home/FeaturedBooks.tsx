@@ -13,7 +13,7 @@ const poses = ["-22deg", "-12deg", "-26deg"];
 /**
  * Featured books (Spec 002, section 3; AC2-02). Exactly the three owner-supplied
  * sample books, as 3D objects with form, title and author as real text. Books are
- * not links in v2 (D13). "Browse the shelf →" arrives with the shelf (step 5).
+ * not links in v2 (D13). "Browse the shelf →" leads to the shelf (#shelf).
  */
 export function FeaturedBooks() {
   const featured = suppliedBooks.map((b) => getBook(b.id)).filter((b): b is CatalogBook => !!b);
@@ -49,7 +49,18 @@ export function FeaturedBooks() {
           ))}
         </ul>
 
-        <p className="mt-14 text-sm text-muted">{featuredBooks.sampleNotice}</p>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <p className="text-sm text-muted">{featuredBooks.sampleNotice}</p>
+          <a
+            href={featuredBooks.browseShelf.href}
+            className="group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-1 underline-offset-[6px] hover:text-accent"
+          >
+            {featuredBooks.browseShelf.label}
+            <span aria-hidden="true" className="transition-transform duration-(--dur-1) group-hover:translate-x-1 motion-reduce:transition-none">
+              →
+            </span>
+          </a>
+        </div>
       </Container>
     </section>
   );

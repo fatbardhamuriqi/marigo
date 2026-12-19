@@ -4,7 +4,8 @@ import { Tilt as LabTilt } from "@/lab/components/Tilt";
 import { getBook as getLabBook } from "@/lab/catalog";
 import { Book3D } from "@/components/books/Book3D";
 import { Tilt } from "@/components/books/Tilt";
-import { getBook } from "@/content/catalog";
+import { catalog, getBook } from "@/content/catalog";
+import { Shelf } from "@/components/shelf/Shelf";
 
 export const metadata = { title: "M003 parity" };
 
@@ -43,6 +44,15 @@ export default function Parity() {
           ))}
         </section>
       ))}
+
+      {/* AC2-17: the production shelf with all 17 sample books. */}
+      <section className="mt-16 border-t border-border pt-8" aria-label="Shelf with 17 books">
+        <Shelf
+          curations={[{ id: "all", label: "All samples", short: "All", note: "Every sample title (lab test, AC2-17).", slugs: catalog.map((b) => b.slug) }]}
+          labels={{ viewAsList: "View as list", sampleNotice: "Lab test." }}
+          header={<h2 className="mx-auto max-w-page px-8 font-serif text-title">Shelf with 17 books</h2>}
+        />
+      </section>
     </div>
   );
 }

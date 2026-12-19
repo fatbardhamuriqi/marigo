@@ -161,7 +161,7 @@ Tokens are plain custom properties in `globals.css` (`:root`), not `@theme`, so 
 | ----- | ----- | --- |
 | `--paper-edge` | `#f6f1e7` | Page edges of the physical book |
 | `--paper-line` | `#e2d8c6` | Page lines on those edges |
-| `--book-shade` / `--book-glint` | `#000` / `#fff` | Light on physical objects, always used translucent through `color-mix`, so components hold no raw colour values (AC2-26) |
+| `--book-shade` / `--book-glint` | `#000` / `#fff` | Light on physical objects (hosts can also fade a book's shadow with `--book-shadow`, 0–1), always used translucent through `color-mix`, so components hold no raw colour values (AC2-26) |
 
 **Anchors:** `html` has `scroll-padding-top: 4.5rem`, so a jump to a section clears the sticky header.
 
@@ -177,7 +177,8 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 | `SiteFooter` | The `accent` band: serif tagline, grouped navigation ("Explore", "Marigo"), an oversized decorative "MARIGO" mark (`aria-hidden`, ≈21.5vw, capped at 19.5rem), then positioning, prototype notice and copyright. No customer-care or contact content |
 | Typeset hero (`src/components/home/Hero`) | `surface-light`, tucked under the transparent header. Serif headline at `clamp(3rem, 0.4rem + 10.6vw, 10.5rem)` (16.5vw in four lines below 640px), line height 0.9, tracking −0.025em; "bringing" in italic `accent`; middle line indented 1.15em; last line right-aligned from 1024px. *Pallati i ëndrrave* stands after "Stories" (0.74em wide) and two books lie stacked before "home." (0.92em). Entrance ≤ 1.2s: lines rise over `--dur-2`, books drop with `--ease-book`; books drift on scroll where supported. Pointer tilt through `Tilt`. The visual headline is `aria-hidden`; a visually hidden copy carries the text |
 | Featured books (`src/components/home/FeaturedBooks`) | `background` band. Large serif heading (`clamp(2.75rem, 1.6rem + 4.4vw, 6rem)`), then the three supplied books as `Book3D` with tilt. Phones: one book per row beside its form, title and author. From 768px: three columns at three heights (0, 7rem and 2.5rem down), each book standing above its left-aligned label. Hovering a book washes the whole band with 16% of its cover colour (`--dur-2`). Content reveals with scroll where supported. Books are not links (D13) |
-| `Shelf`, `BookIndex`, ink band and letter | *Later steps* |
+| `Shelf` (`src/components/shelf`) | Client island (E-03), the page's one Level 3 experience. A `surface-light` band that tints toward the chosen cover (10% `color-mix`, cross-faded opacity layers over `--dur-3`). Curation tabs with counts (2px `accent` underline), a "View as list" pill toggle, then books standing spine-out on a plank (`clamp(132px, 13vw, 184px)` wide, 3px apart). The chosen book comes forward, turns 16° to show its cover and lifts, with its shadow; neighbours part with `translateX`; all poses use `--dur-3` and `--ease-book`. Below: form · origin · curation, the serif title and the author in a polite live region, a counter (hidden below 400px) and 48px round arrows. The list view shows title (serif), author and form in rows divided by `border` hairlines. Spines enter with `--stagger-1` |
+| `BookIndex`, ink band and letter | *Later steps* |
 
 ## Updating the system
 
@@ -203,3 +204,4 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 - 2026-12-19 (M003 step 3): Typeset hero added; `HeroMedia` and the 40/60 hero grid removed. Spine-text minimums now scale with small books.
 - 2026-12-19 (D16): the header stays visible while scrolling; scroll-linked frosted fade replaces hide-on-scroll.
 - 2026-12-19 (M003 step 4): featured books rebuilt with `Book3D`; `BookCover`, `BookCard` and the cover shadow convention removed.
+- 2026-12-19 (M003 step 5): `Shelf` added. Spine titles get a 1.15 line height so glyphs never clip.

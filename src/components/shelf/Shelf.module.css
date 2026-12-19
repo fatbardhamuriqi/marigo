@@ -1,0 +1,358 @@
+/*
+ * The Marigo Shelf (Spec 002, "The Marigo Shelf"). Level 3: book poses use --dur-3
+ * and --ease-book. Transform and opacity only (ADR 003): neighbours part with
+ * translateX, and the cover-colour tint cross-fades opacity layers.
+ */
+
+.shelf {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-surface-light);
+  padding-block: var(--spacing-section) clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.tints {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.tint {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--tint) 10%, var(--color-surface-light));
+  opacity: 0;
+}
+.tint[data-on] {
+  opacity: 1;
+}
+
+/* Tabs and the list toggle */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--container-page);
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .bar {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .bar {
+    padding-inline: 2rem;
+  }
+}
+.tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Room for the focus outline inside the scrolling row. */
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  position: relative;
+  flex: none;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color var(--dur-1) ease;
+}
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--color-foreground);
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+.count {
+  margin-left: 0.3em;
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--color-accent);
+}
+.listToggle {
+  flex: none;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+.listToggle:hover,
+.listToggle[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+/* The shelf */
+.viewport {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+.viewport[data-dragging] {
+  cursor: grabbing;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: max-content;
+  min-width: 100%; /* the plank always spans the band, even for a short curation */
+  /* Half a viewport either side, so the first and last books can be centred. */
+  padding: 3rem calc(50vw - 4rem) 1.25rem;
+  transform-style: preserve-3d;
+}
+/* The plank: a lit top edge and a front lip, spanning the whole collection. */
+.row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.25rem;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-border) 70%, var(--book-glint)) 0 3px,
+    var(--color-border) 3px 6px,
+    color-mix(in oklab, var(--color-border) 80%, var(--color-foreground)) 100%
+  );
+  box-shadow: 0 18px 30px -12px color-mix(in srgb, var(--color-foreground) 35%, transparent);
+}
+.slot,
+.spine {
+  transform-style: preserve-3d;
+}
+/* Only the spine buttons take the pointer. A chosen book's neighbours move with
+   translateX while their slots stay put, so a slot would otherwise sit over a
+   shifted spine and swallow its click. (Book3D is never a hit target either.) */
+.slot {
+  pointer-events: none;
+}
+.spine {
+  pointer-events: auto;
+}
+.spine {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: var(--slot-w, 28px);
+  cursor: pointer;
+}
+.spine:focus-visible {
+  outline-offset: 6px;
+}
+.slot[data-side="before"] .spine {
+  transform: translateX(calc(var(--open) * -0.5));
+}
+.slot[data-side="after"] .spine {
+  transform: translateX(calc(var(--open) * 0.5));
+}
+
+/* Poses, set on the book's root (where --bw is defined). */
+.spine .book {
+  --ry: 90deg;
+  --z: calc(var(--bw) / -2);
+  --lift-z: 0px;
+  --book-shadow: 0;
+}
+.spine:hover .book,
+.spine:focus-visible .book {
+  --y: -0.9rem;
+  --z: calc(var(--bw) / -2 + 1.25rem);
+}
+.spine[aria-pressed="true"] .book {
+  --ry: 16deg;
+  --rx: 3deg;
+  --y: -1.6rem;
+  --z: calc(var(--bw) * 0.28);
+  --lift-z: 22px;
+  --book-shadow: 1;
+}
+
+/* Details of the chosen book and the controls */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  max-width: var(--container-page);
+  margin: 2.25rem auto 0;
+  padding-inline: 1rem;
+}
+.notes,
+.list {
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .meta,
+  .notes,
+  .list {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .meta,
+  .notes,
+  .list {
+    padding-inline: 2rem;
+  }
+}
+.info {
+  min-height: 7.5rem;
+}
+.title {
+  margin-top: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.counter {
+  margin-right: 0.5rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+@media (max-width: 399px) {
+  .counter {
+    display: none; /* the arrows and the live title already convey position */
+  }
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+.arrow:hover:not(:disabled) {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.arrow:disabled {
+  opacity: 0.35;
+}
+
+.notes {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* View as list */
+.list {
+  display: grid;
+  margin-top: 2.5rem;
+}
+.listItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.listItem:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+@media (min-width: 768px) {
+  .listItem {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto;
+    align-items: baseline;
+  }
+}
+.listTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.listForm {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tint {
+    transition: opacity var(--dur-3) var(--ease-in-out);
+  }
+  .tab::after {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .spine {
+    transition: transform var(--dur-3) var(--ease-book);
+  }
+  .slot {
+    animation: shelf-in var(--dur-2) var(--ease-out) both;
+    animation-delay: calc(var(--i) * var(--stagger-1));
+  }
+  .info {
+    animation: shelf-fade-up var(--dur-2) var(--ease-out) both;
+  }
+}
+
+@keyframes shelf-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes shelf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
