@@ -1,0 +1,55 @@
+/*
+ * Header that stays visible while the page scrolls (owner decision D16).
+ * It never moves or resizes. Only its frosted background changes, on a
+ * pseudo-element, using opacity (ADR 003): transparent over the hero, then
+ * frosted surface-light with a hairline.
+ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  isolation: isolate;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in oklab, var(--color-surface-light) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--color-border);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Fallback (no scroll-driven animation): fade in once the page has scrolled 40px. */
+.header[data-solid]::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header::before {
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+
+  /* Preferred: the background follows the scroll position over the first 6rem, so it
+     fades in and out exactly as fast as the reader scrolls. */
+  @supports (animation-timeline: scroll()) {
+    .header::before {
+      transition: none;
+      animation: nav-frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
+    }
+  }
+}
+
+@keyframes nav-frost {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

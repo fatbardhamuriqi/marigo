@@ -60,7 +60,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 
 | ID | Exception | Status |
 | -- | --------- | ------ |
-| E-01 | `SiteNav` is a Client Component: it hides and frosts the header on scroll, and opens the small-screen menu as a modal dialog. *(Amended by RA-8, M003 step 2: `SiteNav` replaces `MobileNav`.)* Spec 002 adds E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` as their steps land; everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16; amended D9, 2026-12-18) |
+| E-01 | `SiteNav` is a Client Component: it frosts the always-visible header on scroll where scroll-driven CSS is unsupported (D16), and opens the small-screen menu as a modal dialog. *(Amended by RA-8, M003 step 2: `SiteNav` replaces `MobileNav`.)* Spec 002 adds E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` as their steps land; everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16; amended D9, 2026-12-18) |
 | E-02 | `Tilt` is a Client Component: on pointer move (mouse and pen only) or focus within, it writes CSS variables that tilt the books. It never sets React state per frame and does nothing under reduced motion. First used by the hero. *(Added by RA-8, M003 step 3.)* | **Accepted** (owner, D9, 2026-12-18) |
 
 ## Approved amendments (take effect with M003)
@@ -113,3 +113,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-18: Amendments RA-1 to RA-9 approved for homepage v2 (Spec 002, D9) and recorded above; they take effect with M003. D12 recorded.
 - 2026-12-19 (M003 step 2): RA-6 applied to R-HP-07 (new footer) and RA-8 applied to E-01 (`SiteNav` replaces `MobileNav`).
 - 2026-12-19 (M003 step 3): RA-2 applied to R-HP-13 (Typeset hero); exception E-02 (`Tilt`) recorded.
+- 2026-12-19 (D16): E-01 wording updated; the header stays visible while scrolling.

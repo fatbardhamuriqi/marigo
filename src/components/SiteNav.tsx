@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { NavItem } from "@/content/home";
+import styles from "./SiteNav.module.css";
 
 /**
  * Site navigation (Spec 002, exception E-01 amended; replaces MobileNav).
  *
- * - Hides after 400px of downward scroll; returns on any upward scroll or when
- *   focus moves inside it. Frosted after 40px. State is written to data
- *   attributes on the DOM, so scrolling never re-renders React.
+ * - Always visible: the header stays at the top while the page scrolls (owner
+ *   decision D16, 2026-12-19). Its frosted background fades in over the first
+ *   6rem of scroll, linked to the scroll position (CSS scroll-driven animation in
+ *   SiteNav.module.css). Without that support, this island sets data-solid after
+ *   40px and the background fades in over --dur-2. Scrolling never re-renders React.
  * - Below 900px the links live in a full-screen native modal <dialog>: focus
  *   moves into it, Escape and "Close" close it, choosing a link closes it, and
  *   focus returns to "Menu".
@@ -21,17 +24,13 @@ export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: Re
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
+  // Fallback only: browsers with scroll-driven animation ignore data-solid (see the CSS module).
   useEffect(() => {
     const el = header.current;
     if (!el) return;
-    let last = window.scrollY;
     let ticking = false;
     const update = () => {
-      const y = window.scrollY;
-      el.toggleAttribute("data-solid", y > 40);
-      if (y > 400 && y > last + 4) el.setAttribute("data-hidden", "");
-      else if (y < last - 4 || y <= 400) el.removeAttribute("data-hidden");
-      last = y;
+      el.toggleAttribute("data-solid", window.scrollY > 40);
       ticking = false;
     };
     const onScroll = () => {
@@ -48,11 +47,7 @@ export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: Re
 
   return (
     <>
-      <header
-        ref={header}
-        onFocusCapture={() => header.current?.removeAttribute("data-hidden")}
-        className="site-nav sticky top-0 z-40 transition-[translate,background-color,box-shadow] duration-(--dur-2) ease-(--ease-out) data-hidden:-translate-y-full data-solid:bg-surface-light/88 data-solid:shadow-[0_1px_0_var(--color-border)] data-solid:backdrop-blur-md motion-reduce:transition-none"
-      >
+      <header ref={header} className={`site-nav ${styles.header}`}>
         <div className="mx-auto grid h-18 w-full max-w-wide grid-cols-[1fr_auto] items-center px-4 sm:px-6 lg:px-8 min-[900px]:grid-cols-[1fr_auto_1fr]">
           {brand}
 

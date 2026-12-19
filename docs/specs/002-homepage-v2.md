@@ -100,7 +100,7 @@ There are no other links. Books and authors are not linked in v2 (D13). Search a
 | `Tilt` | Client, E-02 | On pointer move (mouse and pen only, never touch) or focus within, writes `--tilt-x`, `--tilt-y`, `--tx`, `--ty` and `--lift` as CSS variables. Never sets React state per frame. Does nothing under reduced motion |
 | `Shelf` | Client, E-03 | See [The Marigo Shelf](#the-marigo-shelf) |
 | `BookIndex` | Client, E-04 | Used for categories and authors. Pointer fan on hover-capable devices; scroll emphasis on touch via CSS. Category rows are links. Author rows are not interactive |
-| `SiteNav` | Client, E-01 amended | Replaces `MobileNav`. Hides after 400px of downward scroll and returns on any upward scroll or on focus inside it. Frosted after 40px. The mobile menu is a native modal `<dialog>`: focus moves into it, Escape and "Close" close it, choosing a link closes it, and focus returns to the "Menu" button |
+| `SiteNav` | Client, E-01 amended | Replaces `MobileNav`. Stays visible while the page scrolls (D16); its frosted background fades in over the first 6rem of scroll. The mobile menu is a native modal `<dialog>`: focus moves into it, Escape and "Close" close it, choosing a link closes it, and focus returns to the "Menu" button |
 | Hero, Featured, Story, Journal, Letter, Footer | Server | CSS-only motion |
 
 ### Physical book
@@ -215,7 +215,7 @@ Traces: R-HP-n (requirements, amended by RA-n), X-n (owner decisions), B§n (bri
 |----|-----------|--------|
 | AC2-10 | Every link goes to `/` or an anchor in the destinations table. No 404s and no external links | R-HP-09, S1 AC-09 |
 | AC2-11 | Choosing a category scrolls to `#shelf` and selects the matching curation. Without JavaScript it scrolls to `#shelf` | RA-4 |
-| AC2-12 | The header hides when scrolling down past 400px, returns on upward scroll and on focus, and is frosted after 40px | B§6.1 |
+| AC2-12 | The header stays visible at the top while the page scrolls, in both directions. Its frosted background fades in with scroll over the first 6rem (scroll-linked where supported; otherwise a `--dur-2` fade after 40px; instant under reduced motion). It never moves or resizes | D16 (amends B§6.1) |
 | AC2-13 | The mobile menu is a modal dialog: focus inside, Escape and Close close it, a chosen link closes it, and focus returns to "Menu" | B§6.1, S1 AC-11 |
 
 ### Physical book and shelf
@@ -353,6 +353,7 @@ The owner accepted all recommendations on 2026-12-18, noting that these are deci
 | D13 | Defer book pages and the shelf → page transition to Spec 003; no book links in v2 | **Approved** |
 | D14 | Ship v2 with generated covers, labelled as sample covers, until commissioned art arrives (X5) | **Approved**; revisit when X5 art is delivered (O-3) |
 | D15 | Accept ADR 003 (native motion and 3D, no animation libraries) | **Accepted** |
+| D16 | (2026-12-19, owner request) The header stays visible while scrolling instead of hiding on downward scroll; the frosted background fades in with scroll | **Approved**: amends AC2-12 and the `SiteNav` behaviour |
 
 ### Open items to revisit
 
@@ -369,3 +370,4 @@ The owner accepted all recommendations on 2026-12-18, noting that these are deci
 - 2026-12-18: M003 step 1 (foundation) done: motion and book-paper tokens in `globals.css`, `Book3D` and `Tilt` in `src/components/books`, `src/content/catalog.ts`, generated covers in `public/covers`, design system v0.2 draft. The live homepage is unchanged. New proposed copy: the "Fiction" curation note (needed because every category must map to a curation), under D11 and O-2.
 - 2026-12-19: M003 step 2 (chrome) done: `SiteNav` replaces `MobileNav`, and the accent footer is in place. "Shop" keeps pointing to `#featured-books` until the shelf exists (step 5), so no link targets a missing section; it switches to `#shelf` (D12) in step 5. The lab's menu `clip-path` reveal and wordmark `letter-spacing` entrance were not carried over (transform and opacity only, ADR 003). New proposed copy: footer group labels "Explore" and "Marigo" (D11, O-2).
 - 2026-12-19: M003 step 3 (hero) done: the Typeset hero replaces the 40/60 hero and `HeroMedia`. The entrance was shortened from the lab's ≈2s to ≤1.15s to meet the 1.2s rule. The stack holds the two books this spec names (the lab used three). "Explore the collection" keeps `#featured-books` until the shelf lands (step 5).
+- 2026-12-19: D16 (owner): the header no longer hides on downward scroll; it stays visible, and its frosted background fades in with scroll (scroll-driven CSS, with a fallback). AC2-12 and the `SiteNav` row amended.
