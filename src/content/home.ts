@@ -9,9 +9,6 @@
 
 export type NavItem = { label: string; href: `#${string}` };
 
-/** A licensed photograph for the hero. `null` renders the labelled placeholder. */
-export type HeroImage = { src: string; alt: string };
-
 export type SampleBook = {
   id: string;
   title: string;
@@ -57,10 +54,9 @@ export const hero = {
   eyebrow: "Independent Albanian Bookstore · New York",
   heading: "Stories worth bringing home.",
   body: "A carefully curated collection of Albanian literature, stories and voices that bring us closer to our language, our roots and each other.",
+  // Spec 002 sends this to the shelf; it keeps its Spec 001 destination until the shelf lands (step 5).
   primaryAction: { label: "Explore the collection", href: `#${sectionIds.featuredBooks}` },
   secondaryAction: { label: "Our story", href: `#${sectionIds.about}` },
-  /** Replace with e.g. { src: "/images/hero-bookshop.jpg", alt: "…" } once photography exists. */
-  image: null as HeroImage | null,
 };
 
 export const books: SampleBook[] = [

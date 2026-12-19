@@ -108,7 +108,7 @@ Rules:
 | `max-w-page` (via `Container`) | Content width, with 16 / 24 / 32px gutters |
 | `max-w-wide` (via `Container width="wide"`) | Header |
 | `py-section` (via `Section`) | Vertical rhythm between bands |
-| Hero grid | `2fr / 3fr` columns from `lg` (1024px), which is 40% / 60% |
+| Hero | The Typeset hero (v0.2, M003 step 3) replaced the 40/60 grid; see [v0.2 components](#components-1) |
 | `rounded-full` | Pill buttons |
 | `rounded-media` / `rounded-cover` | Panels and media / book covers |
 | `shadow-lg shadow-foreground/10` | Book covers only (subtle) |
@@ -123,7 +123,6 @@ Rules:
 | `SectionHeading` | Optional eyebrow + serif H2 + optional intro |
 | `Section` / `Container` | Band (`background`, `surface`, `light` or `accent`) with shared rhythm and gutters |
 | `BookCover` / `BookCard` | 2:3 cover (typographic placeholder, or real artwork with `object-contain`) on a 4:5 `surface` panel, then title, author and form |
-| `HeroMedia` | 4:3 on mobile, 1:1 from `lg`. A photograph, or a labelled bookshelf placeholder |
 | `SiteNav` | Replaced `MobileNav` in M003 step 2; see [v0.2 components](#components-1) |
 | Focus | 2px `accent` outline with 3px offset on `:focus-visible` |
 
@@ -173,17 +172,18 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 
 | Component | Behaviour |
 | --------- | --------- |
-| `Book3D` (`src/components/books`) | A physical book from catalogue data: six faces in CSS 3D, a generated or image cover, a spine with the surname and a fitted title, a hinge crease, a pointer sheen and a soft shadow. Pose is set with CSS variables. It is decorative (`aria-hidden`) and server-safe. Styles are in a CSS Module |
+| `Book3D` (`src/components/books`) | A physical book from catalogue data: six faces in CSS 3D, a generated or image cover, a spine with the surname and a fitted title (minimum sizes scale with books narrower than the shelf's), a hinge crease, a pointer sheen and a soft shadow. Pose is set with CSS variables. It is decorative (`aria-hidden`) and server-safe. Styles are in a CSS Module |
 | `Tilt` (`src/components/books`) | Client island (exception E-02). Pointer and focus write `--tilt-x`, `--tilt-y`, `--tx`, `--ty` and `--lift`. Mouse and pen only, never touch; off under reduced motion |
 | `SiteNav` (`src/components`) | Client island (exception E-01, amended). Sticky header with wordmark, links centred from 900px, and a "Menu" button below that. Transparent at the top, frosted `surface-light` with a hairline after 40px, hidden after 400px of downward scroll, back on any upward scroll or focus. The menu is a full-screen `accent-strong` modal `<dialog>` with large serif links; links rise in with `--stagger-2`. Transform and opacity only |
 | `SiteFooter` | The `accent` band: serif tagline, grouped navigation ("Explore", "Marigo"), an oversized decorative "MARIGO" mark (`aria-hidden`, ≈21.5vw, capped at 19.5rem), then positioning, prototype notice and copyright. No customer-care or contact content |
-| `Shelf`, `BookIndex`, Typeset hero, ink band and letter | *Later steps* |
+| Typeset hero (`src/components/home/Hero`) | `surface-light`, tucked under the transparent header. Serif headline at `clamp(3rem, 0.4rem + 10.6vw, 10.5rem)` (16.5vw in four lines below 640px), line height 0.9, tracking −0.025em; "bringing" in italic `accent`; middle line indented 1.15em; last line right-aligned from 1024px. *Pallati i ëndrrave* stands after "Stories" (0.74em wide) and two books lie stacked before "home." (0.92em). Entrance ≤ 1.2s: lines rise over `--dur-2`, books drop with `--ease-book`; books drift on scroll where supported. Pointer tilt through `Tilt`. The visual headline is `aria-hidden`; a visually hidden copy carries the text |
+| `Shelf`, `BookIndex`, ink band and letter | *Later steps* |
 
 ## Updating the system
 
 1. Change token values in `globals.css`, and fonts in `layout.tsx`.
 2. Replace the `Wordmark` contents and `src/app/icon.svg` with the official assets.
-3. Set `hero.image` in `src/content/home.ts`, and pass `image` to `BookCover`.
+3. Pass licensed cover art as `coverImage` in `src/content/catalog.ts` (the hero has no photograph since v0.2).
 4. Update this document and its changelog.
 
 ## Changelog
@@ -200,3 +200,4 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 - 2026-12-18 (immersive exploration): the owner approved a B-led direction, Motion System v0.1 and one ink band per page (X1–X3, see [explorations/immersive-direction.md](explorations/immersive-direction.md)). These join this document as v0.2 through Spec 002; no values change yet.
 - 2026-12-18 (M003 step 1): v0.2 draft started. Motion tokens and book-paper tokens added to `globals.css`; `Book3D` and `Tilt` added. The live homepage still uses v0.1 only.
 - 2026-12-19 (M003 step 2): `SiteNav` and the accent footer added; `MobileNav` removed. Shade and glint tokens added; the book's styles now use tokens only. Keyframes `menu-in` and `rise` added to `@theme`.
+- 2026-12-19 (M003 step 3): Typeset hero added; `HeroMedia` and the 40/60 hero grid removed. Spine-text minimums now scale with small books.

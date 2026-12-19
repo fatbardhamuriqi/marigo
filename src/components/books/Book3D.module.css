@@ -130,7 +130,9 @@
   font-weight: 600;
   /* Physical units on purpose: in vertical text, cqi/cqb would swap axes.
      Fits both the spine's thickness (cqw) and its length (cqh). */
-  font-size: clamp(8px, calc(min(52cqw, 8.5cqh) * var(--spine-fit, 1)), 20px);
+  /* The floor scales with the book: from a 132px layout width (the shelf, after the per-book scale of at least 0.92) it is the full size;
+     smaller books (the hero) shrink their text with the object instead of clipping. */
+  font-size: clamp(min(8px, calc(var(--bw) * 0.066)), calc(min(52cqw, 8.5cqh) * var(--spine-fit, 1)), 20px);
   flex: none;
   line-height: 1;
   white-space: nowrap;
@@ -141,7 +143,7 @@
 .spineAuthor {
   writing-mode: vertical-rl;
   font-family: var(--font-sans);
-  font-size: clamp(7px, min(28cqw, 4.6cqh), 10px);
+  font-size: clamp(min(7px, calc(var(--bw) * 0.058)), min(28cqw, 4.6cqh), 10px);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
