@@ -1,0 +1,249 @@
+/*
+ * Typographic index (Spec 002, sections 5 and 6). Two tones: `ink` (the page's one
+ * ink band, X3) and `paper`. Dimmed rows keep large-text contrast of at least 3:1
+ * (AC2-33): 0.42 on ink, 0.55 on paper. Transform and opacity only.
+ */
+
+.index {
+  position: relative;
+  overflow: clip;
+}
+.ink {
+  --line: color-mix(in oklab, var(--color-background) 16%, transparent);
+  --quiet: color-mix(in oklab, var(--color-background) 62%, transparent);
+  --on: color-mix(in oklab, var(--color-accent) 45%, var(--color-background));
+  --dim: 0.42;
+  color: var(--color-background);
+}
+.paper {
+  --line: var(--color-border);
+  --quiet: var(--color-muted);
+  --on: var(--color-accent);
+  --dim: 0.55;
+  color: var(--color-foreground);
+}
+
+.list {
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .list {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .list {
+    padding-inline: 2rem;
+  }
+}
+
+.row {
+  border-top: 1px solid var(--line);
+}
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  padding-block: clamp(0.5rem, 1.2vw, 1rem);
+}
+.link:focus-visible {
+  outline-color: var(--on);
+  outline-offset: 4px;
+}
+
+.num {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.label {
+  font-family: var(--font-serif);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.ink .label {
+  font-size: clamp(3rem, 1rem + 7.2vw, 8.5rem);
+}
+.paper .label {
+  font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem);
+}
+.count {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+/* An author's sample titles: always visible text, under the name. */
+.titles {
+  grid-column: 2 / -1;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+/* Phones: the count moves under the label, so long labels ("Contemporary") stay whole. */
+@media (max-width: 639px) {
+  .link {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .count {
+    grid-column: 2;
+    margin-top: 0.4rem;
+  }
+}
+/* Wide screens: an author's titles sit in their own column, so the index stays compact. */
+@media (min-width: 1024px) {
+  .paper .link {
+    grid-template-columns: 2rem minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  }
+  .paper .titles {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+
+/* Desktop hover and focus: one row speaks, the rest step back. */
+.list[data-active] .link {
+  opacity: var(--dim);
+}
+.list[data-active] .row[data-on] .link {
+  opacity: 1;
+}
+.row[data-on] .label {
+  translate: 0.25em 0;
+  font-style: italic;
+  color: var(--on);
+}
+
+/* The fan that follows the pointer */
+.preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 240px;
+  pointer-events: none;
+  opacity: 0;
+  perspective: 1200px;
+}
+.preview[data-visible] {
+  opacity: 1;
+}
+.fan {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.fanItem {
+  --ry: -18deg;
+  --rz: calc((var(--j) - 1) * 7deg);
+  --y: calc(var(--j) * 10px);
+  position: absolute;
+  top: 20px;
+  left: calc(var(--j) * 64px);
+  transform-style: preserve-3d;
+}
+
+/* Inline books: hidden where the fan is used. */
+.inline {
+  display: none;
+}
+.inlineBook {
+  --ry: -20deg;
+}
+
+/* Touch devices and screens below 1024px: no hover to imitate. */
+@media (hover: none), (max-width: 1023px) {
+  .preview {
+    display: none;
+  }
+  /* Space is always reserved, so the scroll effect never shifts layout. */
+  .inline {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    height: 7.25rem;
+    padding: 0 0 1rem 3rem;
+    perspective: 800px;
+  }
+  /* Authors: a small set of books beside the name instead of a row beneath it. */
+  .paper .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+  .paper .inline {
+    height: 4.75rem;
+    padding: 0;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+  .label {
+    transition: translate var(--dur-2) var(--ease-out);
+  }
+  .preview {
+    transition: opacity 260ms var(--ease-out);
+  }
+  .fanItem {
+    animation: index-fan-in 520ms var(--ease-book) both;
+    animation-delay: calc(var(--j) * var(--stagger-1));
+  }
+  @media (hover: none), (max-width: 1023px) {
+    @supports (animation-timeline: view()) {
+      .link,
+      .inline {
+        animation: index-row-focus linear both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 70%;
+      }
+      .inline {
+        animation-name: index-row-books;
+      }
+    }
+  }
+}
+
+@keyframes index-fan-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+/* Opacity floors match --dim, so faded rows keep 3:1 as large text. */
+@keyframes index-row-focus {
+  0%,
+  100% {
+    opacity: var(--dim);
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+}
+@keyframes index-row-books {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0.75rem) scale(0.9);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+}

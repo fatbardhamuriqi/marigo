@@ -1,47 +1,32 @@
-import { authors, books, sectionIds } from "@/content/home";
-import { Section } from "../Section";
+import { authorIndex, booksFor } from "@/content/catalog";
+import { authors, sectionIds } from "@/content/home";
+import { BookIndex } from "../index/BookIndex";
 import { SectionHeading } from "../SectionHeading";
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2);
-}
+const plural = (n: number, unit: { one: string; other: string }) => `${n} ${n === 1 ? unit.one : unit.other}`;
 
-/** Authors of the sample books. No biographies or portraits until verified content exists. */
+/**
+ * Authors (Spec 002, section 6; RA-5): an index generated from the sample
+ * catalogue. Each name shows its book count and sample titles as visible text.
+ * No biographies or portraits (R-HP-05). Rows are not interactive.
+ */
 export function FeaturedAuthors() {
+  const items = authorIndex.map((a) => ({
+    id: a.id,
+    label: a.label,
+    count: plural(a.slugs.length, authors.unit),
+    slugs: a.slugs,
+    titles: booksFor(a.slugs).map((b) => ({ text: b.title, lang: b.titleLang })),
+  }));
   return (
-    <Section id={sectionIds.authors} labelledBy="authors-heading">
-      <SectionHeading id="authors-heading" eyebrow={authors.eyebrow} title={authors.heading} intro={authors.intro} />
-      <ul className="mt-14 grid gap-6 md:grid-cols-2">
-        {authors.items.map((author) => {
-          const authorBooks = books.filter((book) => author.bookIds.includes(book.id));
-          return (
-            <li key={author.id} className="flex gap-6 rounded-media bg-surface-light p-7 lg:p-10">
-              <span
-                aria-hidden="true"
-                className="flex size-16 shrink-0 items-center justify-center rounded-full border border-border font-serif text-2xl text-accent"
-              >
-                {initials(author.name)}
-              </span>
-              <div>
-                <h3 className="font-serif text-title font-medium">{author.name}</h3>
-                <p className="mt-4 text-sm font-medium text-muted">{authors.shelfLabel}</p>
-                <ul className="mt-2 space-y-1">
-                  {authorBooks.map((book) => (
-                    <li key={book.id} lang={book.titleLang} className="font-serif text-xl italic">
-                      {book.title}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-10 text-sm text-muted">{authors.profileNotice}</p>
-    </Section>
+    <section id={sectionIds.authors} aria-labelledby="authors-heading" className="bg-surface-light py-section">
+      <div className="mx-auto max-w-wide px-4 sm:px-6 lg:px-8">
+        <SectionHeading id="authors-heading" eyebrow={authors.eyebrow} title={authors.heading} intro={authors.intro} />
+      </div>
+      <div className="mt-[clamp(2rem,4vw,3.5rem)]">
+        <BookIndex items={items} tone="paper" />
+      </div>
+      <p className="mx-auto mt-8 max-w-wide px-4 text-sm text-muted sm:px-6 lg:px-8">{authors.profileNotice}</p>
+    </section>
   );
 }

@@ -18,13 +18,6 @@ export type SampleBook = {
   form: string;
 };
 
-export type FeaturedAuthor = {
-  id: string;
-  name: string;
-  /** IDs of sample books by this author. */
-  bookIds: string[];
-};
-
 export type Collection = {
   id: string;
   title: string;
@@ -121,9 +114,18 @@ export const about = {
 export const collections = {
   eyebrow: "Find your next story",
   heading: "A shelf for every reader.",
-  /** Retained functional notice: categories are illustrative, not routes. */
-  notice: "Illustrative categories — collections are not yet browsable.",
-  items: [
+  /** Proposed copy (Spec 002, D11): the index rows open the matching shelf curation. */
+  notice: "Categories open the matching shelf.",
+  /** Count unit for the index, e.g. "10 titles". */
+  unit: { one: "title", other: "titles" },
+  /**
+   * The owner-supplied categories and descriptions (Spec 001). Retained, but NOT
+   * shown in v2: the index lists the shelf curations instead, because every row
+   * must open a curation with books (owner decision D17, 2026-12-19). Three of
+   * these have no sample books yet (Little readers, History & culture, Translated
+   * literature). Revisit when the catalogue grows.
+   */
+  supplied: [
     { id: "fiction", title: "Fiction", description: "Stories that stay with us long after the final page." },
     { id: "poetry", title: "Poetry", description: "Words for the things we cannot always say." },
     { id: "little-readers", title: "Little readers", description: "A world of stories for the next generation." },
@@ -145,13 +147,10 @@ export const authors = {
   eyebrow: "The voices behind the stories",
   heading: "Meet the voices on our shelves.",
   intro: "Discover the writers behind our featured books, beginning with Ismail Kadare and Migjeni.",
-  /** Retained functional labels: no biographies are shown until verified content exists. */
-  shelfLabel: "On our shelf",
+  /** Retained functional label: no biographies are shown until verified content exists. */
   profileNotice: "Author profiles are coming soon.",
-  items: [
-    { id: "ismail-kadare", name: "Ismail Kadare", bookIds: ["pallati-i-endrrave", "kronike-ne-gur"] },
-    { id: "migjeni", name: "Migjeni", bookIds: ["vargjet-e-lira"] },
-  ] satisfies FeaturedAuthor[],
+  /** Count unit; the index itself is generated from the sample catalogue (RA-5). */
+  unit: { one: "book", other: "books" },
 };
 
 export const journal = {

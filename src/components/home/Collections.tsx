@@ -1,24 +1,29 @@
+import { curations } from "@/content/catalog";
 import { collections, sectionIds } from "@/content/home";
-import { Section } from "../Section";
-import { SectionHeading } from "../SectionHeading";
+import { Eyebrow } from "../Eyebrow";
+import { BookIndex } from "../index/BookIndex";
 
-/** Illustrative categories only: tiles are deliberately not links (no catalog routes yet). */
+const plural = (n: number, unit: { one: string; other: string }) => `${n} ${n === 1 ? unit.one : unit.other}`;
+
+/**
+ * Explore literature (Spec 002, section 5; RA-4): the page's one ink band (X3).
+ * The index lists the shelf curations (D17); each row opens its curation on the
+ * shelf (AC2-11).
+ */
 export function Collections() {
+  const items = curations.map((c) => ({ id: c.id, label: c.short, count: plural(c.slugs.length, collections.unit), slugs: c.slugs }));
   return (
-    <Section id={sectionIds.collections} labelledBy="collections-heading" tone="light">
-      <SectionHeading id="collections-heading" eyebrow={collections.eyebrow} title={collections.heading} />
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {collections.items.map((item, index) => (
-          <li key={item.id} className="flex flex-col rounded-media border border-border bg-surface p-7 lg:p-8">
-            <span aria-hidden="true" className="text-sm font-medium text-accent">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-8 font-serif text-title font-medium">{item.title}</h3>
-            <p className="mt-3 text-muted">{item.description}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-10 text-sm text-muted">{collections.notice}</p>
-    </Section>
+    <section id={sectionIds.collections} aria-labelledby="collections-heading" className="bg-foreground py-section text-background">
+      <div className="mx-auto max-w-wide px-4 sm:px-6 lg:px-8">
+        <Eyebrow ink>{collections.eyebrow}</Eyebrow>
+        <h2 id="collections-heading" className="mt-4 max-w-3xl font-serif text-heading font-medium text-balance">
+          {collections.heading}
+        </h2>
+      </div>
+      <div className="mt-[clamp(2rem,4vw,3.5rem)]">
+        <BookIndex items={items} tone="ink" shelf />
+      </div>
+      <p className="mx-auto mt-8 max-w-wide px-4 text-sm text-background/70 sm:px-6 lg:px-8">{collections.notice}</p>
+    </section>
   );
 }

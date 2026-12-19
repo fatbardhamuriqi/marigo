@@ -14,9 +14,9 @@ export default function HomePage() {
       <Hero />
       <FeaturedBooks />
       <ShelfSection />
-      <About />
       <Collections />
       <FeaturedAuthors />
+      <About />
       <Journal />
       <Newsletter />
     </>

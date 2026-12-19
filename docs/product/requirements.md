@@ -23,8 +23,8 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | R-HP-01 | The homepage presents the brand as **Marigo**, with a text-only, uppercase, burgundy wordmark. |
 | R-HP-02 | It includes these sections, in order: header, hero, featured books, about, collections, featured authors, journal, newsletter, footer. It uses the owner-supplied provisional copy. |
 | R-HP-03 | Featured books shows the three supplied sample titles from typed static data, as 3D books with form, title and author as text, labelled as samples. Further sample titles may appear in the shelf and indexes. It shows no prices, availability or purchase controls. *(Amended by RA-3, M003 step 4.)* |
-| R-HP-04 | Collections shows six illustrative categories with English labels. They are not links. |
-| R-HP-05 | Featured authors introduces the authors of the sample books, with no invented biographies or portraits. |
+| R-HP-04 | Explore literature is a typographic index on the page's one ink band. It lists the shelf curations (Classics, Fiction, Poetry, Kosovo, Contemporary, Diaspora) with title counts; each row is a link that opens the matching curation on the shelf. The owner-supplied category list is retained in content but not shown (D17). *(Amended by RA-4, M003 step 6.)* |
+| R-HP-05 | Authors is an index generated from the sample catalogue: each name with its book count and sample titles as visible text. No biographies or portraits. *(Amended by RA-5, M003 step 6.)* |
 | R-HP-06 | The newsletter section says it is coming soon and collects, sends or stores nothing. |
 | R-HP-07 | The footer contains only the tagline, positioning, grouped navigation of implemented links, a visible prototype / not-open-for-orders notice, the copyright and an oversized decorative wordmark (`aria-hidden`; the accessible wordmark is in the header). It has no invented social profiles, addresses, contact or customer-care details. *(Amended by RA-6, M003 step 2.)* |
 | R-HP-08 | Albanian book titles render correctly (ë, ç) and are marked `lang="sq"`. The page language is English. |
@@ -63,6 +63,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | E-01 | `SiteNav` is a Client Component: it frosts the always-visible header on scroll where scroll-driven CSS is unsupported (D16), and opens the small-screen menu as a modal dialog. *(Amended by RA-8, M003 step 2: `SiteNav` replaces `MobileNav`.)* Spec 002 adds E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` as their steps land; everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16; amended D9, 2026-12-18) |
 | E-02 | `Tilt` is a Client Component: on pointer move (mouse and pen only) or focus within, it writes CSS variables that tilt the books. It never sets React state per frame and does nothing under reduced motion. First used by the hero. *(Added by RA-8, M003 step 3.)* | **Accepted** (owner, D9, 2026-12-18) |
 | E-03 | `Shelf` is a Client Component: curation tabs, spine selection with roving focus, mouse drag scrolling, centring the chosen book and the "View as list" toggle need state. It never captures vertical scrolling, and without JavaScript the server HTML still shows the spines and the first book. *(Added by RA-8, M003 step 5.)* | **Accepted** (owner, D9, 2026-12-18) |
+| E-04 | `BookIndex` is a Client Component: on hover-capable screens from 1024px a fan of books follows the pointer (and anchors to keyboard focus); category rows also ask the shelf to open their curation. Touch and narrow screens use CSS only. It never sets React state per frame. *(Added by RA-8, M003 step 6.)* | **Accepted** (owner, D9, 2026-12-18) |
 
 ## Approved amendments (take effect with M003)
 
@@ -73,11 +74,11 @@ The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/00
 | RA-1 | R-HP-02 | The ten sections and order in Spec 002 |
 | RA-2 | R-HP-13 | The Typeset hero replaces the 40/60 split and media panel. **Applied** (step 3) |
 | RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes. **Applied** (step 4) |
-| RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page |
-| RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits |
+| RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page. **Applied** (step 6) |
+| RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits. **Applied** (step 6) |
 | RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged. **Applied** (step 2) |
 | RA-7 | R-HP-19 | `src/content/catalog.ts`, a typed static sample catalogue; still not the final catalog model |
-| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex`. E-01 **applied** (step 2), E-02 **applied** (step 3), E-03 **applied** (step 5) |
+| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex`. E-01 **applied** (step 2), E-02 **applied** (step 3), E-03 **applied** (step 5), E-04 **applied** (step 6) |
 | RA-9 | New R-HP-21 | Motion System v0.1, reduced-motion behaviour, no scroll hijacking, and Spec 002's performance budget |
 
 ## Out of scope
@@ -117,3 +118,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (D16): E-01 wording updated; the header stays visible while scrolling.
 - 2026-12-19 (M003 step 4): RA-3 applied to R-HP-03 (featured books as 3D objects).
 - 2026-12-19 (M003 step 5): exception E-03 (`Shelf`) recorded. D12 is now live: Shop and "Explore the collection" lead to the shelf.
+- 2026-12-19 (M003 step 6): RA-4 and RA-5 applied (category and author indexes); E-04 (`BookIndex`) recorded; D17 recorded under R-HP-04.
