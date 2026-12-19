@@ -35,7 +35,7 @@ const concepts = [
     strengths: "The interaction people remember and share. Makes browsing itself the pleasure.",
     weaknesses: "If everything is Level 3, nothing is. Needs strict restraint to stay a usable shop.",
     cost: "Medium. One client island; native View Transitions.",
-    see: [{ href: "/lab/shelf", label: "The Marigo Shelf" }, { href: "/lab/books/kronike-ne-gur", label: "Book page" }],
+    see: [{ href: "/lab/shelf", label: "The Marigo Shelf" }, { href: "/books/kronike-ne-gur", label: "Book page" }],
   },
 ];
 
@@ -69,7 +69,7 @@ export default function LabOverview() {
           </div>
         </div>
         <Tilt max={14} className="grid h-[28rem] place-items-center [perspective:1400px]" style={{ "--ry": "-24deg", "--rx": "4deg", "--lift-z": "40px" } as CSSProperties}>
-          <Link href={`/lab/books/${hero.slug}`} prefetch aria-label={`Open ${hero.title} by ${hero.author}`}>
+          <Link href={`/books/${hero.slug}`} prefetch aria-label={`Open ${hero.title} by ${hero.author}`}>
             <Book3D book={hero} width="clamp(190px, 20vw, 260px)" />
           </Link>
         </Tilt>

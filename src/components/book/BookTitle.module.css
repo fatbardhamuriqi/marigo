@@ -1,0 +1,45 @@
+/*
+ * The ë drop (Spec 003, D26). Split lines measured for Cormorant Garamond at a
+ * 1em box (exploration E3): the dots sit above 0.38em. Re-measure if the typeface
+ * changes. Level 2: --dur-3, --ease-book, staggered; transform and opacity only.
+ */
+.word {
+  white-space: nowrap;
+}
+.e {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+}
+.body {
+  display: inline-block;
+  height: 1em;
+  clip-path: inset(38% 0 0 0);
+}
+/* The dots: generated, so not page text; empty alternative text hides them from
+   assistive technology (the first declaration is the fallback for old browsers). */
+.e::after {
+  content: "ë";
+  content: "ë" / "";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 62% 0);
+  color: var(--color-accent);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .e::after {
+    animation: book-title-drop var(--dur-3) var(--ease-book) both;
+    animation-delay: calc(var(--dur-1) + var(--i) * var(--stagger-1));
+  }
+}
+
+@keyframes book-title-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}

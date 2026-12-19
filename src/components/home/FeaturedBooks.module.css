@@ -89,10 +89,20 @@
   font-size: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
   line-height: 1.05;
 }
+/* Each book and its label are one link to the book page (Spec 003). */
+.link:focus-visible {
+  outline-offset: 6px;
+}
+.link:hover .bookTitle {
+  color: var(--color-accent);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .wash {
     transition: opacity var(--dur-2) var(--ease-in-out);
+  }
+  .bookTitle {
+    transition: color var(--dur-1) ease;
   }
   @supports (animation-timeline: view()) {
     .reveal {

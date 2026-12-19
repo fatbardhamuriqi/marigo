@@ -560,85 +560,6 @@
 }
 
 /* ───────────── Book detail ───────────── */
-.detail__stage {
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--tint) 16%, var(--color-background)), var(--color-background) 85%);
-}
-.detail__back {
-  display: inline-flex;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-.detail__back:hover {
-  color: var(--color-accent);
-}
-.detail__book {
-  display: grid;
-  place-items: center;
-  height: clamp(22rem, 46vw, 36rem);
-  perspective: 1400px;
-}
-.detail__title {
-  margin-top: 0.75rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 1.8rem + 3.6vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.detail__header > * {
-  animation: fade-up var(--dur-2) var(--ease-out) both;
-}
-.detail__header > :nth-child(2) {
-  animation-delay: 80ms;
-}
-.detail__header > :nth-child(3) {
-  animation-delay: 160ms;
-}
-.detail__buy {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px dashed color-mix(in oklab, var(--color-foreground) 40%, transparent);
-  border-radius: var(--radius-media);
-  max-width: 34rem;
-}
-.detail__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  max-width: 34rem;
-  font-size: 0.9375rem;
-}
-.detail__facts div {
-  border-top: 1px solid var(--color-border);
-  padding-top: 0.75rem;
-}
-.detail__facts dt {
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-}
-.detail__story {
-  display: grid;
-  gap: 1rem;
-  max-width: 36rem;
-  padding-top: 2rem;
-}
-.detail__lines {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: 0.5rem;
-}
-.detail__lines span {
-  height: 0.6rem;
-  border-radius: 99px;
-  background: color-mix(in oklab, var(--color-border) 70%, transparent);
-}
-.detail__lines span[style*="width: 0%"] {
-  height: 0.4rem;
-  background: none;
-}
-
 /* ───────────── View transitions (native, via React <ViewTransition>) ───────────── */
 ::view-transition {
   pointer-events: none;
@@ -689,9 +610,6 @@
   ::view-transition-new(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
-  }
-  .detail__header > * {
-    animation: none;
   }
 }
 

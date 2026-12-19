@@ -1,0 +1,218 @@
+/*
+ * Book page (Spec 003). The book sticks on the left from 1024px while the text
+ * scrolls; one column below. The stage is washed toward the cover colour (cover
+ * colours are catalogue data, like photography). Transform and opacity only.
+ */
+
+.page {
+  display: block;
+}
+/* Only seen during a client navigation that was not prefetched. */
+.fallback {
+  min-height: 100vh;
+  background: var(--color-background);
+}
+.stage {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--tint) 16%, var(--color-background)), var(--color-background) 85%);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: 2rem 1rem 4rem;
+}
+@media (min-width: 640px) {
+  .grid {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4rem;
+    padding: 3rem 2rem 6rem;
+  }
+  .bookColumn {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color var(--dur-1) ease;
+}
+.back:hover {
+  color: var(--color-accent);
+}
+.book {
+  display: grid;
+  place-items: center;
+  height: clamp(20rem, 46vw, 34rem);
+  perspective: 1400px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .text {
+    padding-top: 4rem;
+  }
+}
+.title {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 1.8rem + 3.6vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.author {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+}
+.facts div {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+.facts dt {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.small {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.shelves ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+.chip:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.about {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+  padding-top: 1rem;
+}
+
+/* Beside it on the shelf */
+.beside {
+  background: var(--color-surface-light);
+  padding-block: var(--spacing-section);
+}
+.besideInner {
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .besideInner {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .besideInner {
+    padding-inline: 2rem;
+  }
+}
+.besideList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) {
+  .besideList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.besideLink {
+  display: block;
+}
+.besideBook {
+  display: grid;
+  place-items: end center;
+  height: 15rem;
+  perspective: 1000px;
+}
+.besideTitle {
+  display: block;
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  transition: color var(--dur-1) ease;
+}
+.besideLink:hover .besideTitle {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header > * {
+    animation: book-page-rise var(--dur-2) var(--ease-out) both;
+  }
+  .header > :nth-child(2) {
+    animation-delay: var(--stagger-2);
+  }
+  .header > :nth-child(3) {
+    animation-delay: calc(var(--stagger-2) * 2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .chip,
+  .besideTitle {
+    transition: none;
+  }
+}
+
+@keyframes book-page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}

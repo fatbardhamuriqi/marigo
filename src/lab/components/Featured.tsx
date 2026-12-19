@@ -24,7 +24,7 @@ export function Featured({ slugs, id }: { slugs: string[]; id?: string }) {
         {books.map((b, i) => (
           <li key={b.slug} className="feat__item" style={{ "--c": b.cover.paper } as CSSProperties}>
             <span className="feat__wash" aria-hidden="true" />
-            <Link href={`/lab/books/${b.slug}`} prefetch transitionTypes={["nav-forward"]} className="feat__link reveal-up">
+            <Link href={`/books/${b.slug}`} prefetch transitionTypes={["nav-forward"]} className="feat__link reveal-up">
               <Tilt max={12} className="feat__stage" style={{ "--ry": ["-22deg", "-12deg", "-26deg"][i % 3], "--lift-z": "34px" } as CSSProperties}>
                 <ViewTransition name={`lab-book-${b.slug}`} share="lab-morph" default="none">
                   <div>

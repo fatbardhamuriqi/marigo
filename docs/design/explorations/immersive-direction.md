@@ -20,7 +20,7 @@ npm run build && npx next start -p 3100   # morphs need production (prefetching 
 | `/lab/hero` | Hero B "Typeset" (recommended) vs hero A "Reading table" |
 | `/lab/discover` | Typographic category index: pointer-following fan on desktop, scroll focus on touch |
 | `/lab/editorial` | Ink-reveal story, journal mask reveals, letter newsletter, oversized footer |
-| `/lab/books/[slug]` | Book page; shelf, featured and related books morph into it |
+| ~~`/lab/books/[slug]`~~ | Removed in M004 (Spec 003, D30): the real book pages (`/books/[slug]`) replaced it; lab links now open them |
 
 The lab is isolated in `src/app/lab/`, `src/lab/` and `public/lab/`. It is marked `noindex` and nothing links to it from the site. Deleting those three folders removes it completely.
 
@@ -269,7 +269,7 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 
 ### E1 result: Open the book (`/lab/open`, 2026-12-18)
 
-**Status:** prototyped. Lab only, no commitment to ship.
+**Status:** prototyped; **shipped on the homepage shelf as Look inside**: the chosen book opens on the shelf itself (Spec 003, D35, 2026-12-19). The lab version stays as the reference.
 
 - **What it does:** a book lies on the table, its cover opens as a rigid board, and paper pages curl as they turn. Pages turn by dragging (a flick completes the turn; a short drag springs back), by clicking either side, or with the arrow keys and Home/End. Turn shadows, gutter shading and page-block edges follow the turn.
 - **Pages:** half title, title page and catalogue details come from sample data. Body text is *greeked* (grey lines). No excerpt is invented or copied; a note on the page says excerpts would come from publishers, with permission.
@@ -316,3 +316,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-19: M003 complete; the approved direction is live on the homepage. The lab is kept (D21).
 - 2026-12-19: E3 (two dots and a tail) prototyped at `/lab/letters`; digraphs, browse by letter and Albanian letter counting added; uses ranked; 404 prototype with search at `/lab/lost`.
 - 2026-12-19: E4 (printed matter) prototyped at `/lab/print`, with paint and scroll costs measured. Owner: keep in the lab, ship nothing now.
+- 2026-12-19: E1 shipped as Look inside on the shelf (Spec 003, D34, then D35: opened in place on the shelf).

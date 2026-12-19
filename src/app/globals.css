@@ -130,3 +130,80 @@
     color: var(--color-on-accent);
   }
 }
+
+/*
+ * Page transitions (Spec 003; ADR 003: React <ViewTransition>, no library).
+ * Level 3: the chosen book flies between pages (.book-morph) while the page slides
+ * by direction (.nav-forward, .nav-back). Transform and opacity only. Browser
+ * history navigations never animate (platform behaviour). Reduced motion: instant.
+ */
+::view-transition {
+  pointer-events: none;
+}
+/* The header stays put while the content slides (see SiteNav.module.css). */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* The book: one object in flight, above the pages. Same cover at both ends, so
+   only the destination snapshot flies (no ghosting cross-fade). */
+::view-transition-group(.book-morph) {
+  z-index: 50;
+  animation-duration: var(--dur-2);
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(.book-morph) {
+  display: none;
+}
+::view-transition-new(.book-morph) {
+  height: 100%;
+  object-fit: contain;
+  animation: none;
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    var(--dur-1) ease-in both page-fade reverse,
+    var(--dur-2) var(--ease-in-out) both page-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    var(--dur-1) ease-out var(--dur-1) both page-fade,
+    var(--dur-2) var(--ease-in-out) both page-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    var(--dur-1) ease-in both page-fade reverse,
+    var(--dur-2) var(--ease-in-out) both page-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    var(--dur-1) ease-out var(--dur-1) both page-fade,
+    var(--dur-2) var(--ease-in-out) both page-slide;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

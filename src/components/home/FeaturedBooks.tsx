@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { getBook, type CatalogBook } from "@/content/catalog";
 import { books as suppliedBooks, featuredBooks, sectionIds } from "@/content/home";
+import { BookLink } from "../book/BookLink";
 import { Book3D } from "../books/Book3D";
 import { Tilt } from "../books/Tilt";
 import { Container } from "../Container";
@@ -12,8 +13,9 @@ const poses = ["-22deg", "-12deg", "-26deg"];
 
 /**
  * Featured books (Spec 002, section 3; AC2-02). Exactly the three owner-supplied
- * sample books, as 3D objects with form, title and author as real text. Books are
- * not links in v2 (D13). "Browse the shelf →" leads to the shelf (#shelf).
+ * sample books, as 3D objects with form, title and author as real text. Each book
+ * and its label are one link to the book's page, and the book flies into that
+ * page (Spec 003). "Browse the shelf →" leads to the shelf (#shelf).
  */
 export function FeaturedBooks() {
   const featured = suppliedBooks.map((b) => getBook(b.id)).filter((b): b is CatalogBook => !!b);
@@ -33,18 +35,23 @@ export function FeaturedBooks() {
           {featured.map((book, i) => (
             <li key={book.slug} className={styles.item}>
               <span aria-hidden="true" className={styles.wash} style={{ "--cover": book.cover.paper } as CSSProperties} />
-              <div className={`${styles.body} ${styles.reveal}`}>
-                <Tilt max={12} className={styles.stage} style={{ "--ry": poses[i % poses.length], "--lift-z": "34px" } as CSSProperties}>
-                  <Book3D book={book} width="clamp(112px, 1.5rem + 13vw, 210px)" />
-                </Tilt>
-                <p className={styles.meta}>
+              <BookLink
+                slug={book.slug}
+                className={`${styles.body} ${styles.link} ${styles.reveal}`}
+                book={
+                  <Tilt max={12} className={styles.stage} style={{ "--ry": poses[i % poses.length], "--lift-z": "34px" } as CSSProperties}>
+                    <Book3D book={book} width="clamp(112px, 1.5rem + 13vw, 210px)" />
+                  </Tilt>
+                }
+              >
+                <span className={styles.meta}>
                   <span className="text-eyebrow font-semibold text-accent uppercase">{book.form}</span>
                   <span lang={book.titleLang} className={styles.bookTitle}>
                     {book.title}
                   </span>
                   <span className="text-muted">{book.author}</span>
-                </p>
-              </div>
+                </span>
+              </BookLink>
             </li>
           ))}
         </ul>

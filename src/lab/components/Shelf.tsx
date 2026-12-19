@@ -193,7 +193,7 @@ export function Shelf({ curations, bookWidth = "clamp(132px, 13vw, 184px)" }: { 
               →
             </button>
             {current && (
-              <Link href={`/lab/books/${current.slug}`} prefetch transitionTypes={["nav-forward"]} className="shelf__open">
+              <Link href={`/books/${current.slug}`} prefetch transitionTypes={["nav-forward"]} className="shelf__open">
                 Open the book <span aria-hidden="true">→</span>
               </Link>
             )}

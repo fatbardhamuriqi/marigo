@@ -53,6 +53,11 @@ export type CatalogBook = {
   trim?: { width: number; height: number };
   /** Optional page count; sets the thickness. */
   pages?: number;
+  /**
+   * Optional description for the book page (Spec 003, D24). Only owner- or
+   * publisher-supplied text, always with its source. Never invented or placeholder.
+   */
+  description?: { text: string; source: string };
 };
 
 const c = (paper: string, ink: string, accent: string, motif: CoverMotif): CoverDesign => ({ paper, ink, accent, motif });
@@ -154,4 +159,24 @@ export function stackOffsets(books: CatalogBook[]): number[] {
     return g.scale * g.depth;
   });
   return thick.map((_, i) => -thick.slice(0, i).reduce((a, t) => a + t, 0));
+}
+
+/** The curations a book sits in, in shelf order (Spec 003, book page "On the shelf in"). */
+export const curationsFor = (slug: string) => curations.filter((c) => c.slugs.includes(slug));
+
+/**
+ * Books to show beside a book on its page (Spec 003): the same author first, then
+ * books sharing the most curations with it. Stable order; never the book itself.
+ */
+export function besideOnShelf(book: CatalogBook, limit = 4) {
+  const mine = new Set(curationsFor(book.slug).map((c) => c.id));
+  const shared = (b: CatalogBook) => curationsFor(b.slug).filter((c) => mine.has(c.id)).length;
+  const others = catalog.filter((b) => b.slug !== book.slug);
+  const sameAuthor = others.filter((b) => b.author === book.author);
+  const rest = others
+    .filter((b) => b.author !== book.author && shared(b) > 0)
+    .map((b, i) => ({ b, n: shared(b), i }))
+    .sort((x, y) => y.n - x.n || x.i - y.i)
+    .map((x) => x.b);
+  return [...sameAuthor, ...rest].slice(0, limit);
 }

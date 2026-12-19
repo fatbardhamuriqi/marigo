@@ -7,7 +7,8 @@
  * This module is homepage-local and is not the catalog data model (ADR 001).
  */
 
-export type NavItem = { label: string; href: `#${string}` };
+/** Header and footer links: written `/#…` so they work from every page (Spec 003, RB-2). */
+export type NavItem = { label: string; href: `/#${string}` };
 
 export type SampleBook = {
   id: string;
@@ -24,7 +25,7 @@ export type Collection = {
   description: string;
 };
 
-/** Section anchors — the only navigation destinations in this milestone. */
+/** Homepage section anchors. Header and footer link to them as `/#…` from any page (Spec 003, RB-2). */
 export const sectionIds = {
   featuredBooks: "featured-books",
   shelf: "shelf",
@@ -37,10 +38,10 @@ export const sectionIds = {
 
 export const navigation: NavItem[] = [
   // Shop opens the shelf, where browsing happens (Spec 002, D12).
-  { label: "Shop", href: `#${sectionIds.shelf}` },
-  { label: "Authors", href: `#${sectionIds.authors}` },
-  { label: "Journal", href: `#${sectionIds.journal}` },
-  { label: "About", href: `#${sectionIds.about}` },
+  { label: "Shop", href: `/#${sectionIds.shelf}` },
+  { label: "Authors", href: `/#${sectionIds.authors}` },
+  { label: "Journal", href: `/#${sectionIds.journal}` },
+  { label: "About", href: `/#${sectionIds.about}` },
 ];
 
 export const hero = {
@@ -206,7 +207,7 @@ export const footer = {
    * header items, so both always point at the same anchors.
    */
   groups: [
-    { label: "Explore", hrefs: [`#${sectionIds.shelf}`, `#${sectionIds.authors}`, `#${sectionIds.journal}`] },
-    { label: "Marigo", hrefs: [`#${sectionIds.about}`] },
+    { label: "Explore", hrefs: [`/#${sectionIds.shelf}`, `/#${sectionIds.authors}`, `/#${sectionIds.journal}`] },
+    { label: "Marigo", hrefs: [`/#${sectionIds.about}`] },
   ] as { label: string; hrefs: NavItem["href"][] }[],
 };

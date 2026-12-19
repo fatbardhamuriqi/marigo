@@ -1,0 +1,273 @@
+/*
+ * The 404 page (Spec 003, D27, D28), from exploration E3 (/lab/lost).
+ * Split glyphs: Cormorant Garamond at a 1em box, ë's dots above 0.38em, ç's
+ * cedilla below 0.835em. Re-measure if the typeface changes. Transform and
+ * opacity only; reduced motion leaves the marks still.
+ */
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 5rem) 1rem clamp(2rem, 5vw, 4rem);
+}
+@media (min-width: 640px) {
+  .hero {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    padding-inline: 2rem;
+  }
+}
+
+/* The letters */
+.pair {
+  display: flex;
+  justify-content: center;
+  /* Room on the floor for the fallen dots, between the two letters. */
+  gap: 0.62em;
+  font-size: clamp(9rem, 30vw, 26rem);
+  /* Trim the empty ascender space above lowercase letters, and the space under the cedilla. */
+  margin-block: -0.22em -0.08em;
+}
+.key {
+  /* Hug the 1em glyph box, so the focus outline frames the letter. */
+  display: block;
+  line-height: 1;
+  border-radius: 0.05em;
+  outline-offset: -0.05em;
+  cursor: pointer;
+}
+.letter {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-foreground);
+}
+.body {
+  display: block;
+}
+.mark {
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  transition: transform var(--dur-3) var(--ease-book);
+}
+.dots .body {
+  clip-path: inset(38% 0 0 0);
+}
+.dots .mark {
+  clip-path: inset(0 0 62% 0);
+}
+.tail .body {
+  clip-path: inset(0 0 16.5% 0);
+}
+.tail .mark {
+  clip-path: inset(83.5% 0 0 0);
+  transform-origin: 50% 83.5%;
+}
+/* Fallen: on the floor beside the letters. */
+.dots[data-lost] .mark {
+  --lost: translate(0.5em, 0.47em) rotate(-12deg);
+  transform: var(--lost);
+}
+.tail[data-lost] .mark {
+  --lost: translate(0.34em, -0.06em) rotate(-84deg);
+  transform: var(--lost);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-lost] .mark {
+    animation: lost-fall var(--dur-3) var(--ease-in-out) var(--dur-settle) backwards;
+  }
+  .tail[data-lost] .mark {
+    animation-delay: calc(var(--dur-settle) + 3 * var(--stagger-2));
+  }
+  .dots .mark[data-bump] {
+    animation: lost-jump var(--dur-3) var(--ease-out);
+  }
+  .tail .mark[data-bump] {
+    animation: lost-swing var(--dur-3) var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}
+
+/* From in place to the floor, with one small bounce. */
+@keyframes lost-fall {
+  0%,
+  20% {
+    transform: none;
+  }
+  72% {
+    transform: var(--lost);
+  }
+  84% {
+    transform: var(--lost) translateY(-0.05em);
+  }
+  100% {
+    transform: var(--lost);
+  }
+}
+@keyframes lost-jump {
+  30% {
+    transform: translateY(-0.32em) rotate(-6deg);
+  }
+  60% {
+    transform: translateY(0.02em);
+  }
+  80% {
+    transform: translateY(-0.05em);
+  }
+}
+@keyframes lost-swing {
+  25% {
+    transform: rotate(-28deg);
+  }
+  55% {
+    transform: rotate(16deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+/* Search */
+.searchBand {
+  background: var(--color-background);
+  padding-block: 4rem;
+}
+.searchInner {
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .searchInner {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .searchInner {
+    padding-inline: 2rem;
+  }
+}
+.search {
+  display: grid;
+  gap: 0.75rem;
+}
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.input {
+  flex: 1 1 16rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-light);
+  font-size: 1.0625rem;
+}
+.keys {
+  display: flex;
+  gap: 0.5rem;
+}
+.letterKey {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-foreground);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+.letterKey:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.try {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+.chip {
+  /* A 44px target, even inside the sentence (AC2-32). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+.chip:hover {
+  color: var(--color-accent);
+}
+.none {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+.results {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.results li {
+  border-top: 1px solid var(--color-border);
+}
+.results li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem 1.5rem;
+  padding-block: 1rem;
+}
+.resultTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.result:hover .resultTitle {
+  color: var(--color-accent);
+}
+.resultForm {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+@media (min-width: 768px) {
+  .result {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto;
+    align-items: baseline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letterKey,
+  .chip,
+  .resultTitle {
+    transition:
+      background-color var(--dur-1) ease,
+      color var(--dur-1) ease;
+  }
+}

@@ -9,6 +9,8 @@
   top: 0;
   z-index: 40;
   isolation: isolate;
+  /* Held still during page transitions (Spec 003; globals.css). */
+  view-transition-name: site-header;
 }
 
 .header::before {

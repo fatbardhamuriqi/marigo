@@ -1,5 +1,6 @@
 import { curations } from "@/content/catalog";
 import { sectionIds, shelf } from "@/content/home";
+import { bookPage, lookInside } from "@/content/pages";
 import { Eyebrow } from "../Eyebrow";
 import { Shelf } from "../shelf/Shelf";
 
@@ -12,7 +13,7 @@ export function ShelfSection() {
     <section id={sectionIds.shelf} aria-labelledby="shelf-heading">
       <Shelf
         curations={curations}
-        labels={{ viewAsList: shelf.viewAsList, sampleNotice: shelf.sampleNotice }}
+        labels={{ viewAsList: shelf.viewAsList, sampleNotice: shelf.sampleNotice, open: bookPage.open, lookInside }}
         header={
           <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
             <Eyebrow>{shelf.eyebrow}</Eyebrow>
