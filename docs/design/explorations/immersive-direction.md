@@ -197,9 +197,46 @@ The owner asked to keep exploring in the lab in parallel with Spec 002. These ar
 | E1 | **Open the book:** a book that opens to a two-page spread, with pages you can turn. **Prototyped** (see below) | Can "look inside" feel physical without WebGL, and where does CSS 3D stop? (ADR 003 revisit trigger) | CSS 3D page leaves; compare a WebGL spike only if CSS falls short |
 | E2 | **An author as a horizontal long-read:** one writer's works and context told sideways | Does horizontal storytelling work for authors without hijacking scroll? | Sticky container plus native horizontal scroll, or a scroll-driven translate |
 | E3 | **The ë and ç moment:** a typographic piece about Albanian letters. **Prototyped** (see below) | Can the language itself become a signature visual? | Variable-font axes if the final typeface has them; SVG or CSS letterforms |
-| E4 | **Print grain and halftone:** a printed-paper treatment for imagery | Does a print texture add warmth to generated or stock imagery without hurting performance? | SVG filters or CSS blend; measure the paint cost |
+| E4 | **Print grain and halftone:** a printed-paper treatment for imagery. **Prototyped** (see below) | Does a print texture add warmth to generated or stock imagery without hurting performance? | SVG filters or CSS blend; measure the paint cost |
 
 Content rules still apply: no invented biographies, quotations or cultural claims. E2 uses only verifiable facts supplied or approved by the owner.
+
+### E4 result: Printed matter (`/lab/print`, 2026-12-19)
+
+**Status:** prototyped. **Owner decision (2026-12-19): keep it in the lab as a reference; nothing ships now.** Revisit grain only if the generated covers feel too flat; halftone only once licensed photography exists.
+
+- **What it does:** one switch sets the treatment for every image on the page (Plain, Grain, Halftone); another sets a paper texture for the page (none, printed into the background, or a fixed overlay). Subjects:
+  - a tonal still life drawn for the lab (`public/lab/still-life.svg`), standing in for photography, which the site does not have;
+  - a tone scale from black to white;
+  - a generated cover image and three homepage books;
+  - a large, coarse halftone in the house colour.
+- **Technique** (all CSS, no dependency, nothing animated except a cross-fade when switching):
+  - *grain:* a 180px tile of greyscale `feTurbulence` noise as a data-URI background, rasterised once and repeated, blended with `overlay` at 55% so mid-tones stay put;
+  - *halftone:* a second copy of the subject, greyscale and blurred (`contrast(0.9) brightness(0.53)`), plus a 45° grid of radial dots added with `plus-lighter`, thresholded by `contrast(18)`. Two blend layers colour it: `multiply` with the paper colour, `lighten` with the ink. The tone curve was calibrated by eye on the tone scale;
+  - *paper:* either noise as dark specks on transparency in the section background (no blend mode), or a fixed full-screen layer blended with `multiply`;
+  - forced colours (Windows high contrast) show the plain image only.
+- **Measured** (production build, Node 22.6.0, headless Chrome, CPU slowed 4×; desktop 1440×900 and phone 390×844 at 2×):
+
+  | Setting | Paint when switched on | Scrolling the whole page |
+  |---------|------------------------|--------------------------|
+  | Plain | 0 ms | 60 fps |
+  | Grain | ≈ 10–12 ms | 60 fps |
+  | Halftone | ≈ 39–43 ms (next frame after 32–33 ms) | 60 fps |
+  | Paper in the background | ≈ 5–7 ms | 60 fps |
+  | Paper as a fixed overlay | ≈ 3–4 ms | 60 fps on desktop; 2 frames over 33 ms on the phone |
+
+  Page load on the slow phone profile (4× CPU, slow network): LCP 1.35 s (text), CLS 0.
+- **Bug found on the way:** the turned dot screen did not reach the corners of wide frames, which then printed solid black. The screen is now a square three times the frame's width.
+- **Limits:**
+  - halftone destroys cover colour and small type, so never on product covers or anything a reader must read;
+  - each halftone image is in the DOM twice (the copy is `aria-hidden`), and its first paint costs ≈ 40 ms on a slowed CPU: fine for one image a page, not for a grid;
+  - tone is approximate (CSS filter arithmetic); exact tones would need an SVG filter or rendering at build time, which needs an image library (a new dependency, not done);
+  - not measured: GPU cost on low-end phones (filters run on the GPU, which a slowed CPU does not slow); Safari and Firefox not tested, and the screen relies on `plus-lighter`;
+  - the fixed overlay also lays texture over text; if paper texture is adopted, text contrast must be re-checked.
+- **Where it could go:**
+  1. Grain, lightly, on generated covers and art: the most useful and the cheapest;
+  2. Halftone as an editorial device, one per page: a journal opener, an author page with licensed photography, the About image;
+  3. Paper texture printed into a section background (the ink band, the letter), not as a fixed overlay.
 
 ### E3 result: Two dots and a tail (`/lab/letters`, 2026-12-19)
 
@@ -278,3 +315,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-18: E1 (open the book) prototyped at `/lab/open`, measured, and the findings recorded.
 - 2026-12-19: M003 complete; the approved direction is live on the homepage. The lab is kept (D21).
 - 2026-12-19: E3 (two dots and a tail) prototyped at `/lab/letters`; digraphs, browse by letter and Albanian letter counting added; uses ranked; 404 prototype with search at `/lab/lost`.
+- 2026-12-19: E4 (printed matter) prototyped at `/lab/print`, with paint and scroll costs measured. Owner: keep in the lab, ship nothing now.

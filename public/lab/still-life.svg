@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <!-- Lab test image for E4 (print grain and halftone): an original still life drawn
+       for the prototype, standing in for photography. Smooth tones on purpose, so the
+       print treatments have something to work with. Not a photograph. -->
+  <defs>
+    <radialGradient id="wall" cx="0.22" cy="0.12" r="1.1">
+      <stop offset="0" stop-color="#f6ecdd"/>
+      <stop offset="0.5" stop-color="#cdb79b"/>
+      <stop offset="1" stop-color="#6e5a47"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5f42"/>
+      <stop offset="1" stop-color="#3a2519"/>
+    </linearGradient>
+    <linearGradient id="tableLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spineA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8505b"/>
+      <stop offset="1" stop-color="#4a141b"/>
+    </linearGradient>
+    <linearGradient id="spineB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b5a92"/>
+      <stop offset="1" stop-color="#141b38"/>
+    </linearGradient>
+    <linearGradient id="spineC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2b25e"/>
+      <stop offset="1" stop-color="#7a5418"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf5ea"/>
+      <stop offset="1" stop-color="#cfc2ad"/>
+    </linearGradient>
+    <radialGradient id="fruit" cx="0.34" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f7d58a"/>
+      <stop offset="0.35" stop-color="#d98b3a"/>
+      <stop offset="0.8" stop-color="#7b3416"/>
+      <stop offset="1" stop-color="#3d170a"/>
+    </radialGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf7f0"/>
+      <stop offset="0.45" stop-color="#e3d9ca"/>
+      <stop offset="1" stop-color="#7d7264"/>
+    </linearGradient>
+    <radialGradient id="coffee" cx="0.4" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#5a3420"/>
+      <stop offset="1" stop-color="#1e0f08"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#wall)"/>
+
+  <!-- Table -->
+  <path d="M0 640 H800 V1000 H0 Z" fill="url(#table)"/>
+  <path d="M0 640 H800 V1000 H0 Z" fill="url(#tableLight)"/>
+  <rect y="636" width="800" height="8" fill="#a77a58"/>
+
+  <!-- Shadows -->
+  <ellipse cx="300" cy="700" rx="250" ry="34" fill="#140a05" opacity="0.55" filter="url(#soft)"/>
+  <ellipse cx="640" cy="722" rx="90" ry="20" fill="#140a05" opacity="0.6" filter="url(#soft)"/>
+  <ellipse cx="560" cy="676" rx="70" ry="14" fill="#140a05" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- A stack of three books -->
+  <g>
+    <rect x="80" y="600" width="430" height="70" rx="6" fill="url(#spineA)"/>
+    <rect x="90" y="596" width="410" height="8" fill="url(#pages)"/>
+    <rect x="110" y="530" width="380" height="66" rx="6" fill="url(#spineB)"/>
+    <rect x="118" y="526" width="364" height="8" fill="url(#pages)"/>
+    <rect x="96" y="470" width="400" height="58" rx="6" fill="url(#spineC)"/>
+    <rect x="104" y="466" width="384" height="8" fill="url(#pages)"/>
+    <!-- Bands on the spines -->
+    <rect x="130" y="618" width="6" height="34" fill="#f4e7c8" opacity="0.7"/>
+    <rect x="146" y="618" width="2" height="34" fill="#f4e7c8" opacity="0.7"/>
+    <rect x="440" y="546" width="20" height="34" fill="#c8963e" opacity="0.8"/>
+    <rect x="140" y="484" width="160" height="4" fill="#3d2a0b" opacity="0.6"/>
+    <rect x="140" y="510" width="110" height="4" fill="#3d2a0b" opacity="0.6"/>
+  </g>
+
+  <!-- A cup -->
+  <g>
+    <path d="M500 600 L512 690 Q560 706 608 690 L620 600 Z" fill="url(#cup)"/>
+    <ellipse cx="560" cy="600" rx="60" ry="14" fill="#efe7da"/>
+    <ellipse cx="560" cy="603" rx="50" ry="10" fill="url(#coffee)"/>
+    <path d="M618 618 q40 4 32 36 q-6 22 -36 20" fill="none" stroke="#bfb3a2" stroke-width="10"/>
+  </g>
+
+  <!-- A fruit: a full range of tone, from highlight to core shadow -->
+  <circle cx="660" cy="660" r="72" fill="url(#fruit)"/>
+  <path d="M664 592 q8 -26 26 -34" fill="none" stroke="#3b2414" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Window light falling on the wall -->
+  <path d="M520 80 L760 80 L700 420 L460 420 Z" fill="#fff8ea" opacity="0.18" filter="url(#soft)"/>
+</svg>

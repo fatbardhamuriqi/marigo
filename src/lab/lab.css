@@ -3044,3 +3044,318 @@ body:has(.lab-bar) .site-nav {
   text-transform: uppercase;
   color: var(--color-accent);
 }
+
+/* ───────────── E4 · Printed matter (exploration) ─────────────
+ * Static print treatments for imagery. Switching cross-fades opacity; inactive
+ * layers are also hidden, so they cost nothing to paint. Measured in §11. */
+.pr-page {
+  /* A 180px tile of greyscale fractal noise, rasterised once and repeated. */
+  --pr-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* The same noise as dark specks on transparency, for paper without a blend mode. */
+  --pr-specks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0 0.08 -1.6 0 0 0 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+}
+
+/* Controls: sticky under the site header from tablet width, so the switch is
+   always at hand. On phones the bar would cover a quarter of the screen. */
+.pr-controls {
+  position: relative;
+  z-index: 20;
+  border-block: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-surface-light) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 768px) {
+  .pr-controls {
+    position: sticky;
+    top: 4.5rem;
+  }
+}
+.pr-controls__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+}
+@media (min-width: 640px) {
+  .pr-controls__inner {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .pr-controls__inner {
+    padding-inline: 2rem;
+  }
+}
+.pr-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.pr-switch__label {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.pr-switch__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.pr-switch__btn {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+.pr-switch__btn:hover,
+.pr-switch__btn[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.pr-section {
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: clamp(3rem, 6vw, 5rem) 1rem;
+}
+@media (min-width: 640px) {
+  .pr-section {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .pr-section {
+    padding-inline: 2rem;
+  }
+}
+.pr-section--alt {
+  max-width: none;
+  background: var(--color-background);
+}
+.pr-section--alt > * {
+  max-width: calc(var(--container-page) - 4rem);
+  margin-inline: auto;
+}
+.pr-split {
+  display: grid;
+  gap: 2rem 3rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .pr-split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+.pr-covers {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+  margin-top: 2.5rem;
+}
+@media (min-width: 900px) {
+  .pr-covers {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+.pr-caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* The frame and its layers */
+.pr-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-background);
+}
+.pr-frame--tall {
+  aspect-ratio: 4 / 5;
+}
+.pr-frame--cover {
+  aspect-ratio: 2 / 3;
+  max-width: 22rem;
+}
+.pr-frame--scene {
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface-light);
+}
+.pr-frame--wide {
+  aspect-ratio: 16 / 9;
+}
+.pr-layer {
+  position: absolute;
+  inset: 0;
+}
+.pr-ht__src {
+  position: absolute;
+  inset: 0;
+}
+
+/* A scene of three books standing on the surface */
+.pr-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-bottom: 12%;
+  perspective: 1200px;
+}
+.pr-scene__book {
+  transform-style: preserve-3d;
+}
+
+/* Halftone: s = grey × 0.53 + dot, thresholded by contrast(). Calibrated by eye on the tone scale. Dark
+   tones leave s below the threshold over most of the cell, so their dots are big. */
+.pr-ht {
+  isolation: isolate;
+  overflow: hidden;
+  background: #888; /* paper white, at the source brightness */
+  filter: contrast(18);
+}
+.pr-ht__src {
+  filter: grayscale(1) contrast(0.9) brightness(0.53) blur(calc(var(--pr-cell) * 0.3));
+}
+/* The screen, turned 45° like a print screen. A square three times the frame's
+   width, so the turned square still covers the corners of wide frames. */
+.pr-ht::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #000, #808080) 0 0 / var(--pr-cell) var(--pr-cell);
+  mix-blend-mode: plus-lighter;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* Colour it: white becomes paper (multiply), black becomes the ink (lighten). */
+.pr-ht-paper {
+  background: var(--color-background);
+  mix-blend-mode: multiply;
+}
+.pr-ht-ink {
+  background: var(--pr-ink);
+  mix-blend-mode: lighten;
+}
+
+/* Grain: the noise tile in overlay, which keeps mid-tones where they are. */
+.pr-grain {
+  background: var(--pr-noise) 0 0 / 180px;
+  mix-blend-mode: overlay;
+  opacity: 0;
+}
+
+/* Which layers show, per treatment */
+.pr-ht,
+.pr-ht-paper,
+.pr-ht-ink,
+.pr-grain {
+  opacity: 0;
+  visibility: hidden;
+}
+[data-treatment="halftone"] .pr-ht,
+[data-treatment="halftone"] .pr-ht-paper,
+[data-treatment="halftone"] .pr-ht-ink {
+  opacity: 1;
+  visibility: visible;
+}
+[data-treatment="halftone"] .pr-plain {
+  opacity: 0;
+}
+[data-treatment="grain"] .pr-grain {
+  opacity: 0.55;
+  visibility: visible;
+}
+
+/* Page paper, two ways: printed into the background (no blend), or a fixed overlay
+   blended over everything (the common recipe, and the one to measure). */
+.pr-page[data-paper="tile"] {
+  background-image: var(--pr-specks);
+  background-size: 180px;
+}
+.pr-page[data-paper="tile"] .pr-section--alt {
+  background-image: var(--pr-specks);
+  background-size: 180px;
+}
+.pr-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--pr-noise) 0 0 / 180px;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  visibility: hidden;
+}
+.pr-page[data-paper="overlay"]::after {
+  opacity: 0.16;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr-plain,
+  .pr-ht,
+  .pr-ht-paper,
+  .pr-ht-ink,
+  .pr-grain,
+  .pr-page::after {
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      visibility 0s linear var(--dur-2);
+  }
+  [data-treatment="halftone"] .pr-ht,
+  [data-treatment="halftone"] .pr-ht-paper,
+  [data-treatment="halftone"] .pr-ht-ink,
+  [data-treatment="grain"] .pr-grain,
+  .pr-page[data-paper="overlay"]::after {
+    transition-delay: 0s;
+  }
+}
+
+/* Forced colours (Windows high contrast): show the plain image only. */
+@media (forced-colors: active) {
+  .pr-ht,
+  .pr-ht-paper,
+  .pr-ht-ink,
+  .pr-grain,
+  .pr-page::after {
+    display: none;
+  }
+  .pr-plain {
+    opacity: 1 !important;
+  }
+}
+.pr-frame--ramp {
+  height: 3.5rem;
+}
+.pr-ramp {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #000, #fff);
+}
+
+/* Reduced motion: the lab's button colour fades switch instantly too. */
+@media (prefers-reduced-motion: reduce) {
+  .pr-switch__btn,
+  .e3-tester__key,
+  .e3-index__key,
+  .e3-tile {
+    transition: none;
+  }
+}
