@@ -1,0 +1,112 @@
+/*
+ * Journal (Spec 002, section 8). Entries render from data; a single entry is shown
+ * alone as a feature (AC2-07). Art reveals with scroll (scale and opacity only).
+ */
+.journal {
+  background: var(--color-surface-light);
+}
+.title {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
+  line-height: 1;
+}
+.grid {
+  display: grid;
+  gap: 3.5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+  .feature {
+    grid-column: 1 / -1;
+  }
+  .standard,
+  .note {
+    grid-column: span 4;
+  }
+}
+
+.entry {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  /* A feature: art on the left, text on the right, centred against it. */
+  .feature {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+.note {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  aspect-ratio: 4 / 3;
+  background: var(--art-paper);
+  container-type: inline-size;
+}
+.feature .art {
+  aspect-ratio: 5 / 4;
+}
+.artInner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.artInner svg {
+  width: 62%;
+  height: auto;
+  margin: 0;
+}
+
+.entryTitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.feature .entryTitle {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+}
+.text p + p {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .artInner {
+      animation: journal-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .text {
+      animation: journal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+  }
+}
+@keyframes journal-settle {
+  from {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+@keyframes journal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}

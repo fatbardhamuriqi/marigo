@@ -1,0 +1,120 @@
+/*
+ * Newsletter (Spec 002, section 9): a letter rising from an envelope on the
+ * accent-strong band. Collects nothing (R-HP-06). The stamp and postmark are
+ * decorative. Motion: the letter rises with scroll (translate and rotate only),
+ * and straightens on hover.
+ */
+.band {
+  overflow: hidden;
+  /* The last 2px match the pocket and the footer below, so no sub-pixel seam shows. */
+  background: linear-gradient(to top, var(--color-accent) 2px, var(--color-accent-strong) 2px);
+  padding: var(--spacing-section) 1rem 0;
+}
+.stage {
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.paper {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2rem, 1rem + 4vw, 4rem);
+  padding-bottom: clamp(6rem, 12vw, 9rem);
+  background-color: var(--color-surface-light);
+  color: var(--color-foreground);
+  rotate: -2.5deg;
+  /* Reaches at most 40px below the letter; the pocket runs 48px deeper, so it never meets the band's edge. */
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--book-shade) 50%, transparent);
+}
+.stamp {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 4.5rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  outline: 3px dotted var(--color-surface-light);
+  outline-offset: -3px;
+  box-shadow: 0 0 0 3px var(--color-border);
+  rotate: 4deg;
+  container-type: inline-size;
+}
+.postmark {
+  position: absolute;
+  top: 2.5rem;
+  right: 5.5rem;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 2px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  rotate: -14deg;
+}
+.heading {
+  max-width: 11ch;
+  margin-top: 4.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.75rem, 1.8rem + 3.4vw, 4.5rem);
+  line-height: 0.98;
+}
+.body {
+  margin-top: 1.25rem;
+  max-width: 28rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+.status {
+  display: inline-block;
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-foreground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+/* The envelope's front pocket, in front of the letter. */
+.pocket {
+  position: relative;
+  z-index: 2;
+  /* 3rem deeper than the overlap, so the tilted letter's lower edge and its shadow are always covered. */
+  height: calc(clamp(5rem, 10vw, 7rem) + 3rem);
+  margin-top: calc(clamp(5rem, 10vw, 7rem) * -1);
+  margin-inline: -2rem;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--book-glint) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper {
+    transition: rotate var(--dur-2) var(--ease-out);
+  }
+  .paper:hover {
+    rotate: 0deg;
+  }
+  @supports (animation-timeline: view()) {
+    .paper {
+      animation: letter-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+@keyframes letter-rise {
+  from {
+    translate: 0 42%;
+    rotate: -1deg;
+  }
+  to {
+    translate: 0 0;
+    rotate: -2.5deg;
+  }
+}

@@ -21,7 +21,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | ID | Requirement |
 | -- | ----------- |
 | R-HP-01 | The homepage presents the brand as **Marigo**, with a text-only, uppercase, burgundy wordmark. |
-| R-HP-02 | It includes these sections, in order: header, hero, featured books, about, collections, featured authors, journal, newsletter, footer. It uses the owner-supplied provisional copy. |
+| R-HP-02 | It includes these sections, in order: header, Typeset hero, featured books, the Marigo Shelf, Explore literature (ink band), authors, our story, journal, newsletter (the letter), footer. It uses the owner-supplied provisional copy plus the proposed copy approved under Spec 002 D11. *(Amended by RA-1, M003 step 7.)* |
 | R-HP-03 | Featured books shows the three supplied sample titles from typed static data, as 3D books with form, title and author as text, labelled as samples. Further sample titles may appear in the shelf and indexes. It shows no prices, availability or purchase controls. *(Amended by RA-3, M003 step 4.)* |
 | R-HP-04 | Explore literature is a typographic index on the page's one ink band. It lists the shelf curations (Classics, Fiction, Poetry, Kosovo, Contemporary, Diaspora) with title counts; each row is a link that opens the matching curation on the shelf. The owner-supplied category list is retained in content but not shown (D17). *(Amended by RA-4, M003 step 6.)* |
 | R-HP-05 | Authors is an index generated from the sample catalogue: each name with its book count and sample titles as visible text. No biographies or portraits. *(Amended by RA-5, M003 step 6.)* |
@@ -71,7 +71,7 @@ The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/00
 
 | ID | Amends | Change |
 | -- | ------ | ------ |
-| RA-1 | R-HP-02 | The ten sections and order in Spec 002 |
+| RA-1 | R-HP-02 | The ten sections and order in Spec 002. **Applied** (step 7) |
 | RA-2 | R-HP-13 | The Typeset hero replaces the 40/60 split and media panel. **Applied** (step 3) |
 | RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes. **Applied** (step 4) |
 | RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page. **Applied** (step 6) |
@@ -119,3 +119,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (M003 step 4): RA-3 applied to R-HP-03 (featured books as 3D objects).
 - 2026-12-19 (M003 step 5): exception E-03 (`Shelf`) recorded. D12 is now live: Shop and "Explore the collection" lead to the shelf.
 - 2026-12-19 (M003 step 6): RA-4 and RA-5 applied (category and author indexes); E-04 (`BookIndex`) recorded; D17 recorded under R-HP-04.
+- 2026-12-19 (M003 step 7): RA-1 applied to R-HP-02; all ten Spec 002 sections are in place.

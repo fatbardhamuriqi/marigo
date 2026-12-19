@@ -153,18 +153,38 @@ export const authors = {
   unit: { one: "book", other: "books" },
 };
 
+/** A journal entry. Layout is chosen by data, so editors can add entries without frontend work. */
+export type JournalEntry = {
+  id: string;
+  /** Retained functional label, e.g. "Reading note". */
+  label: string;
+  title: string;
+  paragraphs: string[];
+  layout: "feature" | "standard" | "note";
+  /**
+   * Decorative art: the motif and palette of this sample book's generated cover,
+   * without its title or author, so it reads as an illustration (D14).
+   */
+  art?: string;
+};
+
 export const journal = {
   eyebrow: "The Marigo journal",
   heading: "On books, belonging and everything in between.",
   intro: "Notes on reading, language, culture and the quiet ways literature connects us.",
-  note: {
-    /** Retained functional label. */
-    label: "Reading note",
-    title: "Reading as a way of coming home.",
-    paragraphs: [
-      "Sometimes a familiar word, a sentence or a story can bring us closer to a place we haven't visited in years. Reading in our own language is one way to keep that connection alive.",
-    ],
-  },
+  /** v2 ships one real entry; no placeholder entries in production (AC2-07). */
+  entries: [
+    {
+      id: "reading-as-a-way-of-coming-home",
+      label: "Reading note",
+      title: "Reading as a way of coming home.",
+      paragraphs: [
+        "Sometimes a familiar word, a sentence or a story can bring us closer to a place we haven't visited in years. Reading in our own language is one way to keep that connection alive.",
+      ],
+      layout: "feature",
+      art: "vallja-e-yjeve",
+    },
+  ] satisfies JournalEntry[] as JournalEntry[],
 };
 
 export const newsletter = {

@@ -1,27 +1,40 @@
 import { about, sectionIds } from "@/content/home";
 import { Eyebrow } from "../Eyebrow";
-import { Section } from "../Section";
+import styles from "./About.module.css";
 
+/** Words ink in as they reach the reading line. The text is real and complete without CSS support. */
+function Inked({ text }: { text: string }) {
+  return text.split(" ").map((word, i) => (
+    <span key={i} className={styles.word}>
+      {word}{" "}
+    </span>
+  ));
+}
+
+/**
+ * Our story (Spec 002, section 7). The owner's eyebrow, heading and four paragraphs,
+ * with the decorative "Marigo/na" name moment between heading and text.
+ */
 export function About() {
-  const [lede, ...rest] = about.paragraphs;
   return (
-    <Section id={sectionIds.about} labelledBy="about-heading">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
-          <Eyebrow>{about.eyebrow}</Eyebrow>
-          <h2 id="about-heading" className="mt-4 font-serif text-heading font-medium text-balance">
-            {about.heading}
-          </h2>
-        </div>
-        <div className="max-w-2xl lg:pt-10">
-          <p className="font-serif text-[1.75rem] leading-snug">{lede}</p>
-          {rest.map((paragraph) => (
-            <p key={paragraph} className="mt-6 text-lead text-muted">
-              {paragraph}
+    <section id={sectionIds.about} aria-labelledby="about-heading" className={styles.story}>
+      <div className={styles.inner}>
+        <Eyebrow>{about.eyebrow}</Eyebrow>
+        <h2 id="about-heading" className={styles.heading}>
+          {about.heading}
+        </h2>
+        <p className={styles.name} aria-hidden="true">
+          <span>Marigo</span>
+          <span className={styles.tail}>na</span>
+        </p>
+        <div className={styles.body}>
+          {about.paragraphs.map((p, i) => (
+            <p key={p} className={i === 0 ? styles.lede : undefined}>
+              <Inked text={p} />
             </p>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

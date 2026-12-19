@@ -1,25 +1,62 @@
-import { journal, sectionIds } from "@/content/home";
+import type { CSSProperties } from "react";
+import { getBook } from "@/content/catalog";
+import { journal, sectionIds, type JournalEntry } from "@/content/home";
+import { Motif } from "../books/Book3D";
 import { Eyebrow } from "../Eyebrow";
-import { Section } from "../Section";
-import { SectionHeading } from "../SectionHeading";
+import styles from "./Journal.module.css";
 
-/** Journal teaser with one complete reading note. No journal routes or CMS in v1. */
-export function Journal() {
-  const { note } = journal;
+/** Decorative art: a cover's motif and palette, without its title or author. */
+function Art({ slug }: { slug: string }) {
+  const book = getBook(slug);
+  if (!book) return null;
+  const vars = { "--art-paper": book.cover.paper, "--cover-paper": book.cover.paper, "--cover-ink": book.cover.ink, "--cover-accent": book.cover.accent } as CSSProperties;
   return (
-    <Section id={sectionIds.journal} labelledBy="journal-heading" tone="light">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <SectionHeading id="journal-heading" eyebrow={journal.eyebrow} title={journal.heading} intro={journal.intro} />
-        <article className="rounded-media bg-surface p-8 sm:p-10 lg:p-14">
-          <Eyebrow>{note.label}</Eyebrow>
-          <h3 className="mt-5 font-serif text-[2rem] leading-tight font-medium">{note.title}</h3>
-          {note.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-6 text-lead">
-              {paragraph}
-            </p>
-          ))}
-        </article>
+    <div className={styles.art} style={vars} aria-hidden="true">
+      <div className={styles.artInner}>
+        <Motif motif={book.cover.motif} />
       </div>
-    </Section>
+    </div>
+  );
+}
+
+function Entry({ entry }: { entry: JournalEntry }) {
+  return (
+    <article className={`${styles.entry} ${styles[entry.layout]}`} aria-labelledby={`journal-${entry.id}`}>
+      {entry.art && <Art slug={entry.art} />}
+      <div className={styles.text}>
+        <Eyebrow>{entry.label}</Eyebrow>
+        <h3 id={`journal-${entry.id}`} className={styles.entryTitle}>
+          {entry.title}
+        </h3>
+        <div className="mt-5 max-w-xl text-lead text-muted">
+          {entry.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Journal (Spec 002, section 8). Entries render from data. v2 has one real entry,
+ * which the feature layout shows alone (AC2-07). No journal routes yet (D13).
+ */
+export function Journal() {
+  return (
+    <section id={sectionIds.journal} aria-labelledby="journal-heading" className={`py-section ${styles.journal}`}>
+      <div className="mx-auto max-w-wide px-4 sm:px-6 lg:px-8">
+        <Eyebrow>{journal.eyebrow}</Eyebrow>
+        <h2 id="journal-heading" className={`mt-4 font-serif font-medium text-balance ${styles.title}`}>
+          {journal.heading}
+        </h2>
+        <p className="mt-5 max-w-2xl text-lead text-muted">{journal.intro}</p>
+        <div className={styles.grid}>
+          {journal.entries.map((entry) => (
+            <Entry key={entry.id} entry={entry} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

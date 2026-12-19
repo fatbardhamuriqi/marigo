@@ -144,7 +144,7 @@ export function Motif({ motif }: { motif: CoverMotif }) {
     ),
     moon: (
       <g>
-        <path d="M58 20a30 30 0 1 0 0 60a24 24 0 1 1 0-60z" fill={acc} />
+        <path d="M58 20a30 30 0 1 0 0 60a40 40 0 0 1 0-60z" fill={acc} />
         {[
           [78, 26],
           [84, 52],

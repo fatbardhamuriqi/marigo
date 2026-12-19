@@ -146,7 +146,8 @@ export function Motif({ motif }: { motif: CoverMotif }) {
     ),
     moon: (
       <g>
-        <path d="M58 20a30 30 0 1 0 0 60a24 24 0 1 1 0-60z" fill={acc} />
+        {/* Crescent: the inner arc (r 40) must exceed half the 60-unit chord, or it collapses onto the outer arc. */}
+        <path d="M58 20a30 30 0 1 0 0 60a40 40 0 0 1 0-60z" fill={acc} />
         {[
           [78, 26],
           [84, 52],
