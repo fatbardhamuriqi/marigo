@@ -85,7 +85,7 @@ export function GeneratedCover({ book }: { book: LabBook }) {
 }
 
 /** Original geometric motifs (generated for the prototype, R-HP-20). */
-function Motif({ motif }: { motif: CoverMotif }) {
+export function Motif({ motif }: { motif: CoverMotif }) {
   const ink = "var(--cover-ink)";
   const acc = "var(--cover-accent)";
   const shapes: Record<CoverMotif, ReactNode> = {

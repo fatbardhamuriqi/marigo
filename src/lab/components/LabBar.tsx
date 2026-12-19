@@ -4,6 +4,7 @@ export const labPages = [
   { href: "/lab", label: "Overview" },
   { href: "/lab/journey", label: "Journey" },
   { href: "/lab/book", label: "Book" },
+  { href: "/lab/open", label: "Open book" },
   { href: "/lab/shelf", label: "Shelf" },
   { href: "/lab/hero", label: "Hero" },
   { href: "/lab/discover", label: "Discover" },

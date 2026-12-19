@@ -366,3 +366,4 @@ The owner accepted all recommendations on 2026-12-18, noting that these are deci
 
 - 2026-12-18: Drafted from the approved immersive direction (X1–X6) and the lab evidence. Awaiting D9–D15.
 - 2026-12-18: **Approved** by the owner: D9–D15 accepted as recommended, with D10, D11 and D14 to be revisited (open items O-1 to O-3). ADR 003 accepted.
+- 2026-12-18: M003 step 1 (foundation) done: motion and book-paper tokens in `globals.css`, `Book3D` and `Tilt` in `src/components/books`, `src/content/catalog.ts`, generated covers in `public/covers`, design system v0.2 draft. The live homepage is unchanged. New proposed copy: the "Fiction" curation note (needed because every category must map to a curation), under D11 and O-2.

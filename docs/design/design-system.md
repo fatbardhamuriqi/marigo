@@ -1,7 +1,7 @@
 # Marigo design system: v0.1 (provisional)
 
-- **Status:** Provisional. In use by the prototype homepage (M002).
-- **Date:** 2026-12-16 (reconciled in the M002 review)
+- **Status:** Provisional. v0.1 is in use by the live prototype homepage (M002). **v0.2 is a draft in progress** with milestone M003 ([Spec 002](../specs/002-homepage-v2.md)); its additions are listed in [v0.2 additions](#v02-additions-draft-m003) and apply only to code built under Spec 002.
+- **Date:** 2026-12-16 (reconciled in the M002 review); v0.2 draft started 2026-12-18
 - **Scope:** The visual direction for the prototype. It will be replaced or revised when official designer assets (logo, typefaces, palette, photography) arrive.
 - **Implementation:** colour values are mirrored in `src/app/globals.css` (the code is the source of truth; this table records the owner-approved values). Other sizes, spacing and radii live only in `globals.css`. Fonts are in `src/app/layout.tsx`.
 
@@ -132,6 +132,48 @@ Rules:
 - **Imagery:** placeholders only, labelled where a photo is expected. No stock photos, hotlinked covers or reference assets.
 - **Motion:** colour transitions of at most 200ms, the menu-icon transform, and smooth anchor scrolling, which is off when `prefers-reduced-motion` is set.
 
+## v0.2 additions (draft, M003)
+
+Source: the immersive direction approved by the owner (X1–X6) and [Spec 002](../specs/002-homepage-v2.md). These items are added in M003 step 1. Items marked *later step* are written up as their M003 step lands.
+
+### Motion System v0.1 (approved, X2)
+
+Tokens are plain custom properties in `globals.css` (`:root`), not `@theme`, so Tailwind's own `ease-*` utilities are unchanged.
+
+| Token | Value | Use |
+| ----- | ----- | --- |
+| `--dur-1` | 180ms | Level 1: hover, focus, buttons, links, tilt settle (520ms inside pointer regions) |
+| `--dur-2` | 700ms | Level 2: reveals, masks, entrances |
+| `--dur-3` | 900ms | Level 3: book pull-out and shelf poses |
+| `--stagger-1` / `--stagger-2` | 40 / 90ms | Spines and fans / editorial lines |
+| `--ease-out` | `cubic-bezier(.22,1,.36,1)` | Arrivals |
+| `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` | State-to-state changes |
+| `--ease-book` | `cubic-bezier(.2,.9,.25,1.06)` | Physical objects: a slight settle |
+
+**Rules** (authoritative text in Spec 002):
+- Animate transform and opacity only (ADR 003).
+- Nothing loops or animates off screen.
+- One Level 3 experience per page: the shelf.
+- Scroll-linked effects use CSS scroll-driven animation behind `@supports`, with a static fallback.
+- Under reduced motion, positional animation, tilt, parallax and smooth scrolling are off, and content renders in its final state.
+
+### Book paper
+
+| Token | Value | Use |
+| ----- | ----- | --- |
+| `--paper-edge` | `#f6f1e7` | Page edges of the physical book |
+| `--paper-line` | `#e2d8c6` | Page lines on those edges |
+
+Cover colours are **content**, not tokens: they live with each book in `src/content/catalog.ts`, like photography.
+
+### Components
+
+| Component | Behaviour |
+| --------- | --------- |
+| `Book3D` (`src/components/books`) | A physical book from catalogue data: six faces in CSS 3D, a generated or image cover, a spine with the surname and a fitted title, a hinge crease, a pointer sheen and a soft shadow. Pose is set with CSS variables. It is decorative (`aria-hidden`) and server-safe. Styles are in a CSS Module |
+| `Tilt` (`src/components/books`) | Client island (exception E-02). Pointer and focus write `--tilt-x`, `--tilt-y`, `--tx`, `--ty` and `--lift`. Mouse and pen only, never touch; off under reduced motion |
+| `Shelf`, `BookIndex`, `SiteNav`, Typeset hero, ink band, letter and oversized footer mark | *Later steps* |
+
 ## Updating the system
 
 1. Change token values in `globals.css`, and fonts in `layout.tsx`.
@@ -151,3 +193,4 @@ Rules:
 - 2026-12-16 (brand rename): **Margo → Marigo**. The wordmark is now "MARIGO". Colours, typography, layout and direction are unchanged. The reproduction boundary is clarified (D1), and fluid headline sizing is confirmed (D7). D8 is still pending.
 - 2026-12-18: **D8 resolved.** The owner accepted the section background order, type scale, corner radii, softened book-cover shadow and burgundy newsletter section as part of provisional v0.1. No visual changes; values stay revisable when official brand assets arrive.
 - 2026-12-18 (immersive exploration): the owner approved a B-led direction, Motion System v0.1 and one ink band per page (X1–X3, see [explorations/immersive-direction.md](explorations/immersive-direction.md)). These join this document as v0.2 through Spec 002; no values change yet.
+- 2026-12-18 (M003 step 1): v0.2 draft started. Motion tokens and book-paper tokens added to `globals.css`; `Book3D` and `Tilt` added. The live homepage still uses v0.1 only.

@@ -194,12 +194,45 @@ The owner asked to keep exploring in the lab in parallel with Spec 002. These ar
 
 | # | Exploration | Question it answers | Likely technique |
 |---|-------------|---------------------|------------------|
-| E1 | **Open the book:** a book that opens to a two-page spread, with pages you can turn | Can "look inside" feel physical without WebGL, and where does CSS 3D stop? (ADR 003 revisit trigger) | CSS 3D page leaves; compare a WebGL spike only if CSS falls short |
+| E1 | **Open the book:** a book that opens to a two-page spread, with pages you can turn. **Prototyped** (see below) | Can "look inside" feel physical without WebGL, and where does CSS 3D stop? (ADR 003 revisit trigger) | CSS 3D page leaves; compare a WebGL spike only if CSS falls short |
 | E2 | **An author as a horizontal long-read:** one writer's works and context told sideways | Does horizontal storytelling work for authors without hijacking scroll? | Sticky container plus native horizontal scroll, or a scroll-driven translate |
 | E3 | **The ë and ç moment:** a typographic piece about Albanian letters | Can the language itself become a signature visual? | Variable-font axes if the final typeface has them; SVG or CSS letterforms |
 | E4 | **Print grain and halftone:** a printed-paper treatment for imagery | Does a print texture add warmth to generated or stock imagery without hurting performance? | SVG filters or CSS blend; measure the paint cost |
 
 Content rules still apply: no invented biographies, quotations or cultural claims. E2 uses only verifiable facts supplied or approved by the owner.
+
+### E1 result: Open the book (`/lab/open`, 2026-12-18)
+
+**Status:** prototyped. Lab only, no commitment to ship.
+
+- **What it does:** a book lies on the table, its cover opens as a rigid board, and paper pages curl as they turn. Pages turn by dragging (a flick completes the turn; a short drag springs back), by clicking either side, or with the arrow keys and Home/End. Turn shadows, gutter shading and page-block edges follow the turn.
+- **Pages:** half title, title page and catalogue details come from sample data. Body text is *greeked* (grey lines). No excerpt is invented or copied; a note on the page says excerpts would come from publishers, with permission.
+- **Technique:**
+  - each paper leaf is a chain of seven nested strips hinged on vertical edges; bending each joint a few degrees reads as a curl;
+  - at rest a leaf swaps to one flat plane, so no seams show;
+  - two registered custom properties (`--ob-p` per leaf, `--ob-open` for the book) drive every transform, with no React state per frame.
+- **Measured** (production build, Node 22.6.0, headless Chrome with a 4× CPU throttle):
+
+  | Check | Result |
+  |-------|--------|
+  | Page turn, desktop 1440px and mobile 390px | 60 fps, no frame over 33 ms |
+  | Cover opening | 60 fps after a fix (it was 46 fps); one slow first frame |
+  | CLS | 0 after a fix (it was 0.04) |
+  | INP | ≤ 56 ms |
+  | Client JS for the island | ≈ 5.6 KB gzip |
+  | Reduced motion | turns are instant; no running animations |
+
+  The two fixes:
+  - `--ob-open` no longer inherits, so the cover animation stops restyling every page each frame;
+  - the shadow now unfolds with `scaleX` instead of animating `left`, a layout property that ADR 003 forbids.
+- **Where CSS 3D stops:**
+  1. **Only a cylindrical curl.** A corner-led, diagonal curl needs a twisted surface. Rigid strips can't form one: the tried twist tore the strips apart, so it was removed.
+  2. **Lighting is painted, not computed.** Shading is a gradient per strip.
+  3. **Facets show at strong curl** on large screens. "Show how it works" reveals the strips.
+  4. **Main-thread work.** Registered-property animations restyle on the main thread (not on the compositor), and each page's content is rendered eight times (seven strips plus the flat plane). That is fine for a handful of sample spreads, but not for a full reader.
+  5. **Browser support (not verified here):** `@property` and CSS trigonometric functions need Safari 16.4+ and Firefox 128+. Without them, turns are instant.
+- **Design finding (phones):** at 390px each page of the spread is about 175px wide, so page text is too small to read. A real "look inside" on phones should zoom to one page at a time.
+- **Verdict:** CSS 3D is enough for a "look inside" with a few sample spreads, so ADR 003 holds. A reading experience with many pages, corner curls or real lighting would meet ADR 003's revisit trigger (WebGL).
 
 ## Known limitations
 
@@ -213,3 +246,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-18: Owner approved X1–X6. X6 applied to the root layout. Shelf controls fixed at 360px: they no longer wrap, and the page no longer overflows.
 - 2026-12-18: Spec 002 and ADR 003 drafted. Exploration backlog E1–E4 recorded at the owner's request.
 - 2026-12-18: Spec 002 approved and ADR 003 accepted (D9–D15).
+- 2026-12-18: E1 (open the book) prototyped at `/lab/open`, measured, and the findings recorded.

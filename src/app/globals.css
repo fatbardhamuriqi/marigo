@@ -47,6 +47,29 @@
   --spacing-section: clamp(4rem, 2.5rem + 5vw, 8rem);
 }
 
+/*
+ * Motion System v0.1 (owner decision X2; Spec 002, design system v0.2).
+ * Plain custom properties, not @theme: Tailwind's own ease-* utilities stay untouched.
+ * Rules: animate transform and opacity only; nothing loops; reduced motion turns
+ * positional animation off (each component handles prefers-reduced-motion).
+ */
+:root {
+  /* Durations: Level 1 micro, Level 2 editorial, Level 3 signature (the shelf). */
+  --dur-1: 180ms;
+  --dur-2: 700ms;
+  --dur-3: 900ms;
+  --stagger-1: 40ms; /* spines and fans */
+  --stagger-2: 90ms; /* editorial lines */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* arrivals */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* state-to-state changes */
+  --ease-book: cubic-bezier(0.2, 0.9, 0.25, 1.06); /* physical objects: a little settle */
+
+  /* Book paper: page edges of the physical book. */
+  --paper-edge: #f6f1e7;
+  --paper-line: #e2d8c6;
+}
+
 /* Fonts are loaded with next/font in layout.tsx and exposed as CSS variables. */
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;

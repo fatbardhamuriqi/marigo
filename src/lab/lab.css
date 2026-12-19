@@ -1884,3 +1884,578 @@ body:has(.immersive) .lab-bar {
 [id] {
   scroll-margin-top: 5rem;
 }
+
+/* ───────────── E1 · Open the book (exploration) ─────────────
+ * Two registered properties drive everything: --ob-p per leaf (0 resting
+ * right → 1 turned left) and --ob-open for the book. Registering them lets them
+ * transition, so every transform derived from them (hinge, strip curl, cast
+ * shadow, z-order) animates in lockstep. Trade-off: registered-property
+ * transitions run on the main thread (style recalc per frame), unlike plain
+ * transform transitions. Measured on /lab/open. */
+@property --ob-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+/* Not inherited: only the book and its shadow read it, so animating it does not
+   restyle every page underneath (measured: 46 → 60 fps at 4× CPU when inherited). */
+@property --ob-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.ob-wrap {
+  --pw: min(calc((100vw - 2.5rem) / 2), 20rem, calc(56svh / var(--ratio)));
+  --ph: calc(var(--pw) * var(--ratio));
+  --paper: #f7f2e8;
+  --ob-dur: 1050ms;
+  /* Total bend across a leaf at mid-turn. Negative: the free edge leads, as when a page is lifted by its corner. */
+  --ob-curl: -64deg;
+  overflow-x: clip;
+}
+
+.ob {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: calc(var(--ph) * 1.32 + 2.5rem);
+  padding-bottom: 2.5rem;
+  perspective: calc(var(--pw) * 5);
+  perspective-origin: 50% 15%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 16px;
+  outline-offset: -6px;
+  letter-spacing: normal;
+  line-height: normal;
+  text-transform: none;
+}
+.ob:active {
+  cursor: grabbing;
+}
+
+.ob__book {
+  position: relative;
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  transform-style: preserve-3d;
+  /* Closed: centred, steeper, slightly askew on the table. Open: a centred spread. */
+  transform: translateY(calc((1 - var(--ob-open)) * var(--ph) * -0.03)) translateX(calc((var(--ob-open) - 1) * var(--pw) / 2)) rotateX(calc(34deg - var(--ob-open) * 10deg))
+    rotateZ(calc((1 - var(--ob-open)) * -5deg));
+  transition: --ob-open var(--ob-dur) var(--ease-in-out);
+}
+
+/* Soft contact shadow on the table. The left half unfolds (scaleX, never a layout
+   property) only once the cover has passed upright. */
+.ob__shadow,
+.ob__shadow::before {
+  position: absolute;
+  top: 3%;
+  bottom: -2%;
+  width: 52%;
+  border-radius: 6px;
+  background: rgb(45 28 14 / 0.34);
+  filter: blur(calc(var(--pw) * 0.05));
+}
+.ob__shadow {
+  left: 50%;
+  transform: translateZ(-24px);
+  transition: --ob-open var(--ob-dur) var(--ease-in-out);
+}
+.ob__shadow::before {
+  --ob-open: inherit;
+  content: "";
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 96%;
+  filter: none;
+  transform-origin: 100% 50%;
+  transform: scaleX(max(0, -1 * cos(calc(var(--ob-open) * 180deg))));
+}
+.ob__shadow[data-drag] {
+  transition: none;
+}
+
+/* Page blocks: only their visible edges are drawn. Thickness follows the number of leaves on each side. */
+.ob__stack {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  transform-style: preserve-3d;
+}
+.ob__stack--right {
+  left: 50%;
+  --t: calc((var(--ob-L) - var(--ob-k)) * 0.11 + 0.2);
+}
+.ob__stack--left {
+  left: 0;
+  --t: calc(var(--ob-k) * 0.11 + 0.001);
+}
+/* The left block appears once the cover has landed (visibility switches after the delay), not as it starts to open. */
+.ob__stack--left {
+  transition: visibility 0s linear calc(var(--ob-dur) * 0.7);
+}
+.ob[data-at="start"] .ob__stack--left {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+.ob__edge {
+  position: absolute;
+  display: block;
+  transition: transform var(--ob-dur) var(--ease-in-out);
+}
+.ob__edge--bottom {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 20px;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg) scaleY(var(--t));
+  background:
+    linear-gradient(to bottom, transparent 82%, var(--cover-paper) 82%),
+    repeating-linear-gradient(to bottom, var(--paper-edge) 0 1.5px, var(--paper-line) 1.5px 2.5px);
+}
+.ob__stack--left .ob__edge--bottom {
+  background: repeating-linear-gradient(to bottom, var(--paper-edge) 0 1.5px, var(--paper-line) 1.5px 2.5px);
+}
+.ob__edge--fore {
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: repeating-linear-gradient(to right, var(--paper-edge) 0 1.5px, var(--paper-line) 1.5px 2.5px);
+}
+.ob__stack--right .ob__edge--fore {
+  left: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg) scaleX(var(--t));
+}
+.ob__stack--left .ob__edge--fore {
+  right: 100%;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg) scaleX(var(--t));
+}
+
+/* Rear pastedown: what is left on the right when every leaf is turned. */
+.ob__base {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.ob__leaf {
+  --ob-b: calc(var(--ob-curl) * sin(calc(var(--ob-p) * 180deg)));
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  transform-style: preserve-3d;
+  /* Resting leaves stack by order (later-turned on top on the left), and a turning leaf lifts a little. */
+  transform: translateZ(
+    calc(((1 - var(--ob-p)) * (var(--ob-L) - var(--ob-i)) + var(--ob-p) * (var(--ob-i) + 1)) * 0.6px + sin(calc(var(--ob-p) * 180deg)) * 3px)
+  );
+  transition: --ob-p var(--ob-dur) var(--ease-in-out);
+}
+.ob__leaf[data-rigid] {
+  --ob-b: 0deg;
+}
+.ob__leaf[data-drag],
+.ob__book[data-drag],
+.ob__shadow[data-drag] {
+  transition: none;
+}
+
+.ob__hinge {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--ob-p) * -180deg - var(--ob-b) / 2));
+}
+.ob__strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--pw) / var(--ob-n));
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.ob__strip .ob__strip {
+  left: 100%;
+  transform-origin: 0 50%;
+  /* Bend only around vertical joints. A twist (rotateX per joint) tears the chain apart:
+     rigid strips hinged on vertical edges cannot form a diagonal curl (E1 finding). */
+  transform: rotateY(calc(var(--ob-b) * var(--ob-step)));
+}
+.ob__face {
+  position: absolute;
+  inset: 0 -1px 0 0; /* overlap the next strip to hide antialiasing seams */
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper);
+}
+.ob__strip:not(:has(> .ob__strip)) > .ob__face,
+.ob__flat {
+  right: 0;
+}
+/* Strips show only mid-turn; the flat faces only at rest. sin(p·180°)·1e4 is 0 at
+   rest and clamps to 1 for any other p, a pure-CSS switch. Opacity sits on the
+   faces (leaves of the 3D tree) because opacity on a preserve-3d parent flattens it. */
+.ob__leaf:not([data-rigid]) .ob__strip > .ob__face {
+  opacity: calc(sin(calc(var(--ob-p) * 180deg)) * 10000);
+}
+.ob__flat {
+  opacity: calc(1 - sin(calc(var(--ob-p) * 180deg)) * 10000);
+}
+.ob__face--back {
+  transform: rotateY(180deg);
+}
+.ob__content {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  container-type: inline-size;
+}
+/* Fake lighting: a lifted leaf darkens, more towards its free edge, which reads as curvature. */
+/* Each face carries a gradient from its own shade to the next strip's, so the shading is continuous rather than banded. */
+.ob__face::after {
+  --lit: sin(calc(var(--ob-p) * 180deg));
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(42 28 16 / calc(var(--lit) * (0.03 + var(--ob-s, 0) * 0.035))),
+    rgb(42 28 16 / calc(var(--lit) * (0.03 + (var(--ob-s, 0) + 1) * 0.035)))
+  );
+}
+.ob__face--back::after {
+  background: linear-gradient(
+    90deg,
+    rgb(42 28 16 / calc(var(--lit) * (0.24 - (var(--ob-s, 0) + 1) * 0.025))),
+    rgb(42 28 16 / calc(var(--lit) * (0.24 - var(--ob-s, 0) * 0.025)))
+  );
+}
+
+/* Shadow the turning leaf casts on the page beneath; scaleX(cos) swings it from the right page to the left. */
+.ob__cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: translateZ(-0.3px) scaleX(cos(calc(var(--ob-p) * 180deg)));
+  background: linear-gradient(90deg, rgb(42 28 16 / 0.5), rgb(42 28 16 / 0) 80%);
+  opacity: sin(calc(var(--ob-p) * 180deg));
+}
+
+.ob[data-debug] .ob__face {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -0.5px;
+}
+.ob[data-debug] .ob__face::after {
+  background: var(--color-accent);
+  opacity: calc(0.05 + var(--ob-s, 0) * 0.035);
+}
+.ob[data-debug] .ob__flat {
+  opacity: 0;
+}
+.ob[data-debug] .ob__leaf:not([data-rigid]) .ob__strip > .ob__face {
+  opacity: 1;
+}
+
+/* Pages */
+.ob-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--cover-paper);
+}
+.ob-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.22) 0, rgb(255 255 255 / 0.14) 1.2%, rgb(0 0 0 / 0.14) 3%, rgb(0 0 0 / 0) 6.5%);
+}
+
+.ob-endpaper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  place-items: center;
+  padding: 3cqi;
+  background: color-mix(in oklab, var(--cover-paper) 82%, var(--paper));
+}
+.ob-endpaper .gcover__motif {
+  width: 62%;
+  margin: 0;
+  opacity: 0.42;
+}
+.ob-endpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--gutter-dir, 90deg), rgb(0 0 0 / 0.28), rgb(0 0 0 / 0) 10%);
+}
+.ob-endpaper[data-side="verso"] {
+  --gutter-dir: 270deg;
+}
+
+.ob-pg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14cqi 10cqi 15cqi 13cqi;
+  background: linear-gradient(90deg, rgb(60 40 20 / 0.17), rgb(60 40 20 / 0) 9%), var(--paper);
+  color: var(--color-foreground);
+  font-family: var(--font-serif);
+}
+.ob-pg--verso {
+  padding: 14cqi 13cqi 15cqi 10cqi;
+  background: linear-gradient(270deg, rgb(60 40 20 / 0.17), rgb(60 40 20 / 0) 9%), var(--paper);
+}
+.ob-pg__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ob-pg__halftitle {
+  margin-top: 34%;
+  text-align: center;
+  font-size: 6.4cqi;
+  font-style: italic;
+}
+.ob-pg--title .ob-pg__body {
+  align-items: center;
+  text-align: center;
+  padding-top: 16%;
+}
+.ob-pg__caps {
+  font-family: var(--font-sans);
+  font-size: 3.3cqi;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ob-pg__title {
+  margin-top: 7cqi;
+  font-size: 12.5cqi;
+  font-weight: 500;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.ob-pg__rule {
+  display: block;
+  width: 12cqi;
+  height: 1px;
+  margin: 9cqi auto 6cqi;
+  background: var(--color-accent);
+}
+.ob-pg__form {
+  font-size: 5.2cqi;
+  font-style: italic;
+  color: var(--color-muted);
+}
+.ob-pg__imprint {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 3.3cqi;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--color-accent);
+}
+.ob-pg--end .ob-pg__body {
+  justify-content: flex-end;
+}
+.ob-pg__small {
+  margin-top: 4cqi;
+  font-family: var(--font-sans);
+  font-size: 3.3cqi;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+.ob-pg__dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.4cqi 5cqi;
+  margin-top: 7cqi;
+  font-size: 4.6cqi;
+  line-height: 1.2;
+}
+.ob-pg__dl dt {
+  padding-top: 0.8cqi;
+  font-family: var(--font-sans);
+  font-size: 2.9cqi;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.ob-pg__chapter {
+  margin: 6cqi 0 10cqi;
+  text-align: center;
+  font-size: 15cqi;
+  line-height: 1;
+  color: var(--color-accent);
+}
+.ob-pg__fin {
+  font-size: 7.5cqi;
+  font-style: italic;
+  line-height: 1.1;
+}
+.ob-pg__folio {
+  position: absolute;
+  bottom: 7cqi;
+  font-family: var(--font-sans);
+  font-size: 3cqi;
+  color: var(--color-muted);
+}
+.ob-pg--recto .ob-pg__folio {
+  right: 10cqi;
+}
+.ob-pg--verso .ob-pg__folio {
+  left: 10cqi;
+}
+
+/* Greeked text: grey lines, one element per paragraph (indent and short last line are paper-coloured patches). */
+.ob-greek {
+  --lh: 5.4cqi;
+  display: grid;
+}
+.ob-greek__p {
+  position: relative;
+  display: block;
+  height: calc(var(--lines) * var(--lh));
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--lh) * 0.36),
+    rgb(29 25 23 / 0.2) calc(var(--lh) * 0.36) calc(var(--lh) * 0.66),
+    transparent calc(var(--lh) * 0.66) var(--lh)
+  );
+}
+.ob-greek__p::before,
+.ob-greek__p::after {
+  content: "";
+  position: absolute;
+  height: var(--lh);
+  background: var(--paper);
+}
+.ob-greek__p::before {
+  left: 0;
+  top: 0;
+  width: 7cqi;
+}
+.ob-greek__p::after {
+  right: 0;
+  bottom: 0;
+  width: calc(100% - var(--last));
+}
+
+/* Controls */
+.ob-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ob-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 1.125rem;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.ob-btn:hover:not(:disabled) {
+  border-color: var(--color-foreground);
+}
+.ob-btn:disabled {
+  opacity: 0.35;
+}
+.ob-status {
+  min-width: min(19rem, 58vw);
+  text-align: center;
+  font-size: 0.9375rem;
+}
+.ob-status__n {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+.ob-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.ob-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ob-link:disabled {
+  opacity: 0.4;
+  text-decoration: none;
+}
+.ob-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-wrap {
+    --ob-dur: 1ms;
+  }
+}
+
+.ob-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.ob-pick__opt {
+  position: relative;
+  cursor: pointer;
+}
+.ob-pick__opt input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.ob-pick__opt span {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.ob-pick__opt input:checked + span {
+  background: var(--color-foreground);
+  border-color: var(--color-foreground);
+  color: var(--color-background);
+}
+.ob-pick__opt input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
