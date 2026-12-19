@@ -222,7 +222,7 @@
 
 /* Inside a pointer region the book follows the hand quickly, then settles. */
 :global([data-tilt]) .root {
-  --book-dur: 520ms;
+  --book-dur: var(--dur-settle);
 }
 
 /* Generated cover (decorative, R-HP-20). */
@@ -270,7 +270,7 @@
 @media (prefers-reduced-motion: reduce) {
   .body,
   .shadow {
-    --book-dur: 1ms;
+    transition: none;
   }
   .sheen {
     display: none;

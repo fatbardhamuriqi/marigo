@@ -24,7 +24,7 @@ export function SiteFooter() {
                     <li key={href}>
                       <a
                         href={item.href}
-                        className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-on-accent"
+                        className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline focus-visible:outline-on-accent"
                       >
                         {item.label}
                       </a>

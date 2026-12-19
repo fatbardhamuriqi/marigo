@@ -111,11 +111,12 @@
   }
 }
 
-/* Desktop hover and focus: one row speaks, the rest step back. */
-.list[data-active] .link {
+/* Desktop hover and focus: one row speaks, the rest step back. Only the large label
+   dims (it keeps 3:1 as large text); counts and titles stay at full contrast. */
+.list[data-active] .label {
   opacity: var(--dim);
 }
-.list[data-active] .row[data-on] .link {
+.list[data-active] .row[data-on] .label {
   opacity: 1;
 }
 .row[data-on] .label {
@@ -190,22 +191,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .link {
-    transition: opacity var(--dur-2) var(--ease-out);
-  }
   .label {
-    transition: translate var(--dur-2) var(--ease-out);
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      translate var(--dur-2) var(--ease-out);
   }
   .preview {
-    transition: opacity 260ms var(--ease-out);
+    transition: opacity var(--dur-1) var(--ease-out);
   }
   .fanItem {
-    animation: index-fan-in 520ms var(--ease-book) both;
+    animation: index-fan-in var(--dur-settle) var(--ease-book) both;
     animation-delay: calc(var(--j) * var(--stagger-1));
   }
   @media (hover: none), (max-width: 1023px) {
     @supports (animation-timeline: view()) {
-      .link,
+      .label,
       .inline {
         animation: index-row-focus linear both;
         animation-timeline: view();

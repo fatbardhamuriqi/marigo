@@ -1,12 +1,12 @@
 # Spec 001: Homepage (prototype v1)
 
-- **Status:** Implemented. M002 closed 2026-12-18. Owner decisions D1–D8 are resolved. **Node.js 24 runtime verification is pending.** The scope was authorized by M002. This is not approval of a production architecture or the final brand identity.
+- **Status:** **Superseded** by [Spec 002](002-homepage-v2.md) on 2026-12-19, when M003 replaced this homepage. Kept for history; it no longer describes the live code. (Previously Implemented: M002 closed 2026-12-18, decisions D1–D8.)
 - **Date:** 2026-12-16 (final M002 reconciliation, brand renamed to Marigo)
 - **Implements:** R-HP-01 to R-HP-20 and exception E-01 from [requirements](../product/requirements.md)
 - **Depends on:** [Design system v0.1](../design/design-system.md) · [ADR 001](../architecture/decisions/001-tech-stack.md)
 - **Does not depend on:** ADR 002 (shadcn/ui, Proposed)
 
-This spec is the **single authoritative source** for homepage acceptance criteria and exclusions.
+This spec *was* the authoritative source for homepage v1. For the current homepage, see Spec 002.
 
 ## Objective and scope
 
@@ -247,3 +247,4 @@ The Traces column maps each criterion to its sources:
   - D8 is pending.
 - 2026-12-18: **D8 approved. M002 (brand rename and homepage reconciliation) closed.** No code or visual changes. The verification record above is kept as the evidence (Node 22.6.0). Node 24 runtime verification stays pending (AC-27).
 - 2026-12-18 (owner decision X6, immersive exploration): `data-scroll-behavior="smooth"` added to `<html>` in the root layout. Next.js now skips smooth scrolling during route changes, which removes its console warning on client navigation. Smooth scrolling for same-page anchor links is unchanged. No visual change.
+- 2026-12-19: Superseded by Spec 002 (M003).

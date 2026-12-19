@@ -16,7 +16,7 @@ export function ButtonLink({ href, children, variant = "primary" }: ButtonLinkPr
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center rounded-full px-6 text-[0.9375rem] font-medium transition-colors duration-200 ${variants[variant]}`}
+      className={`inline-flex min-h-12 items-center justify-center rounded-full px-6 text-[0.9375rem] font-medium transition-colors duration-(--dur-1) motion-reduce:transition-none ${variants[variant]}`}
     >
       {children}
     </a>

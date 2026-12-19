@@ -55,11 +55,10 @@ export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: Re
             <ul className="flex items-center gap-8">
               {items.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="relative inline-flex min-h-11 items-center text-[0.9375rem] font-medium after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-(--dur-2) after:ease-(--ease-out) hover:after:origin-left hover:after:scale-x-100 motion-reduce:after:transition-none"
-                  >
-                    {item.label}
+                  <a href={item.href} className="group inline-flex min-h-11 min-w-11 items-center justify-center text-[0.9375rem] font-medium">
+                    <span className="relative after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-(--dur-2) after:ease-(--ease-out) group-hover:after:origin-left group-hover:after:scale-x-100 motion-reduce:after:transition-none">
+                      {item.label}
+                    </span>
                   </a>
                 </li>
               ))}

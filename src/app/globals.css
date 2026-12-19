@@ -75,6 +75,7 @@
   --dur-1: 180ms;
   --dur-2: 700ms;
   --dur-3: 900ms;
+  --dur-settle: 520ms; /* a book following the pointer settles (Level 1, pointer regions) */
   --stagger-1: 40ms; /* spines and fans */
   --stagger-2: 90ms; /* editorial lines */
 

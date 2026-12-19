@@ -36,7 +36,7 @@ export function Hero() {
                 <span aria-hidden="true">
                   <span className={`${styles.line} ${styles.rise}`} style={css({ "--d": "40ms" })}>
                     {words[0]}{" "}
-                    <span className={styles.book} style={css({ "--d": "340ms", "--ry": "-24deg", "--rz": "4deg" })}>
+                    <span className={styles.book} style={css({ "--d": "300ms", "--ry": "-24deg", "--rz": "4deg" })}>
                       <Book3D book={standing} width="0.74em" />
                     </span>
                   </span>
@@ -50,7 +50,7 @@ export function Hero() {
                           key={book.slug}
                           className={styles.stackItem}
                           style={css({
-                            "--d": `${440 + i * 100}ms`,
+                            "--d": `${340 + i * 100}ms`,
                             "--rx": "90deg",
                             "--rz": `${-90 + [2, -3][i]}deg`,
                             "--y": `${(offsets[i] * 0.92).toFixed(4)}em`,

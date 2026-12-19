@@ -105,7 +105,7 @@
   }
 }
 
-/* Entrance: text rises (Level 2), books drop in and settle (physical). Ends by 1.15s. */
+/* Entrance: text rises (Level 2), books drop in and settle (physical). Ends by 1.14s (≤ 1.2s rule). */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: hero-rise var(--dur-2) var(--ease-out) both;
@@ -113,7 +113,7 @@
   }
   .book,
   .stackItem {
-    animation: hero-drop 600ms var(--ease-book) both;
+    animation: hero-drop var(--dur-2) var(--ease-book) both;
     animation-delay: var(--d, 0ms);
   }
 
@@ -121,7 +121,7 @@
   @supports (animation-timeline: scroll()) {
     .book {
       animation-name: hero-drop, hero-drift;
-      animation-duration: 600ms, auto;
+      animation-duration: var(--dur-2), auto;
       animation-timing-function: var(--ease-book), linear;
       animation-fill-mode: both, both;
       animation-delay: var(--d, 0ms), 0ms;

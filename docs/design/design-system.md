@@ -1,6 +1,6 @@
 # Marigo design system: v0.1 (provisional)
 
-- **Status:** Provisional. v0.1 is in use by the live prototype homepage (M002). **v0.2 is a draft in progress** with milestone M003 ([Spec 002](../specs/002-homepage-v2.md)); its additions are listed in [v0.2 additions](#v02-additions-draft-m003) and apply only to code built under Spec 002.
+- **Status:** Provisional. **v0.2** is in use by the live homepage (M003, [Spec 002](../specs/002-homepage-v2.md)): v0.1 plus the [v0.2 additions](#v02-additions-draft-m003).
 - **Date:** 2026-12-16 (reconciled in the M002 review); v0.2 draft started 2026-12-18
 - **Scope:** The visual direction for the prototype. It will be replaced or revised when official designer assets (logo, typefaces, palette, photography) arrive.
 - **Implementation:** colour values are mirrored in `src/app/globals.css` (the code is the source of truth; this table records the owner-approved values). Other sizes, spacing and radii live only in `globals.css`. Fonts are in `src/app/layout.tsx`.
@@ -143,6 +143,7 @@ Tokens are plain custom properties in `globals.css` (`:root`), not `@theme`, so 
 | `--dur-1` | 180ms | Level 1: hover, focus, buttons, links, tilt settle (520ms inside pointer regions) |
 | `--dur-2` | 700ms | Level 2: reveals, masks, entrances |
 | `--dur-3` | 900ms | Level 3: book pull-out and shelf poses |
+| `--dur-settle` | 520ms | A book following the pointer settles (tilt regions, index fan) |
 | `--stagger-1` / `--stagger-2` | 40 / 90ms | Spines and fans / editorial lines |
 | `--ease-out` | `cubic-bezier(.22,1,.36,1)` | Arrivals |
 | `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` | State-to-state changes |
@@ -210,3 +211,4 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 - 2026-12-19 (M003 step 5): `Shelf` added. Spine titles get a 1.15 line height so glyphs never clip.
 - 2026-12-19 (M003 step 6): `BookIndex` (ink and paper tones) added; `Eyebrow` gains an `ink` tone. The old collection tiles and author cards are removed.
 - 2026-12-19 (M003 step 7): Our story, Journal and the letter added; `Section` removed. Fixed the "moon" cover motif, whose crescent rendered with no area.
+- 2026-12-19 (M003 step 8): v0.2 in use by the live homepage. `--dur-settle` token added.

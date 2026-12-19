@@ -8,7 +8,7 @@ export function Wordmark() {
   return (
     <Link
       href="/"
-      className="justify-self-start text-lg font-bold uppercase leading-none tracking-wordmark text-accent"
+      className="inline-flex min-h-11 items-center justify-self-start text-lg font-bold uppercase leading-none tracking-wordmark text-accent"
     >
       Marigo
     </Link>

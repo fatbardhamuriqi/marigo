@@ -1,14 +1,14 @@
 # Marigo — prototype requirements
 
-- **Status:** Approved for prototype implementation (M002). This is not approval of a production architecture or the final brand identity.
+- **Status:** Approved for prototype implementation (M002), amended for homepage v2 (RA-1 to RA-9, all applied in M003). This is not approval of a production architecture or the final brand identity.
 - **Date:** 2026-12-16 (reconciled in the M002 review)
 - **Scope:** **Homepage only**, for the discovery prototype. Requirements for catalog, search and book pages will be added in later revisions.
 - **Related:**
   - [Vision](vision.md)
   - [Design system v0.1](../design/design-system.md), the source of visual values
-  - [Spec 001: Homepage](../specs/001-homepage.md), which holds the authoritative acceptance criteria and exclusions
+  - [Spec 002: Homepage v2](../specs/002-homepage-v2.md), which holds the authoritative acceptance criteria and exclusions ([Spec 001](../specs/001-homepage.md) is superseded)
 
-This document states **what** the homepage must achieve. Spec 001 defines **how**, and how each requirement is verified. Requirement IDs are stable.
+This document states **what** the homepage must achieve. Spec 002 defines **how**, and how each requirement is verified. Requirement IDs are stable.
 
 ## Goal
 
@@ -120,3 +120,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (M003 step 5): exception E-03 (`Shelf`) recorded. D12 is now live: Shop and "Explore the collection" lead to the shelf.
 - 2026-12-19 (M003 step 6): RA-4 and RA-5 applied (category and author indexes); E-04 (`BookIndex`) recorded; D17 recorded under R-HP-04.
 - 2026-12-19 (M003 step 7): RA-1 applied to R-HP-02; all ten Spec 002 sections are in place.
+- 2026-12-19 (M003 step 8): all amendments applied; references point to Spec 002.

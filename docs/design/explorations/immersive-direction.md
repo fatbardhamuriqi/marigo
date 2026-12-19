@@ -186,7 +186,7 @@ The owner accepted every recommendation on 2026-12-18.
 | X5 | Real cover art and photography | **Approved, owner action:** to be commissioned or licensed. Generated covers remain labelled placeholders until then |
 | X6 | `scroll-behavior` warning from the root layout | **Fixed:** `data-scroll-behavior="smooth"` added to `<html>` in `src/app/layout.tsx`, as the Next.js docs specify |
 
-**Next step:** [Spec 002](../../specs/002-homepage-v2.md) and [ADR 003](../../architecture/decisions/003-motion-and-3d.md) drafted and approved 2026-12-18 (D9–D15). Implementation is milestone M003.
+**Next step:** [Spec 002](../../specs/002-homepage-v2.md) and [ADR 003](../../architecture/decisions/003-motion-and-3d.md) drafted and approved 2026-12-18 (D9–D15), and built in milestone M003 (completed 2026-12-19). The lab stays as the reference (D21).
 
 ## 11. Exploration backlog (owner-requested, 2026-12-18)
 
@@ -247,3 +247,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-18: Spec 002 and ADR 003 drafted. Exploration backlog E1–E4 recorded at the owner's request.
 - 2026-12-18: Spec 002 approved and ADR 003 accepted (D9–D15).
 - 2026-12-18: E1 (open the book) prototyped at `/lab/open`, measured, and the findings recorded.
+- 2026-12-19: M003 complete; the approved direction is live on the homepage. The lab is kept (D21).
