@@ -26,7 +26,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | R-HP-04 | Collections shows six illustrative categories with English labels. They are not links. |
 | R-HP-05 | Featured authors introduces the authors of the sample books, with no invented biographies or portraits. |
 | R-HP-06 | The newsletter section says it is coming soon and collects, sends or stores nothing. |
-| R-HP-07 | The footer contains only the wordmark, tagline, positioning, implemented navigation and a visible prototype / not-open-for-orders notice. It has no invented social profiles, addresses or contact details. |
+| R-HP-07 | The footer contains only the tagline, positioning, grouped navigation of implemented links, a visible prototype / not-open-for-orders notice, the copyright and an oversized decorative wordmark (`aria-hidden`; the accessible wordmark is in the header). It has no invented social profiles, addresses, contact or customer-care details. *(Amended by RA-6, M003 step 2.)* |
 | R-HP-08 | Albanian book titles render correctly (ë, ç) and are marked `lang="sq"`. The page language is English. |
 
 ### Navigation
@@ -60,7 +60,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 
 | ID | Exception | Status |
 | -- | --------- | ------ |
-| E-01 | `MobileNav` is a Client Component, because toggling the menu, handling Escape and closing it after link selection need state. It is the only Client Component on the homepage. Everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16) |
+| E-01 | `SiteNav` is a Client Component: it hides and frosts the header on scroll, and opens the small-screen menu as a modal dialog. *(Amended by RA-8, M003 step 2: `SiteNav` replaces `MobileNav`.)* Spec 002 adds E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` as their steps land; everything else stays server-first (R-HP-16). | **Accepted** (owner, D2, 2026-12-16; amended D9, 2026-12-18) |
 
 ## Approved amendments (take effect with M003)
 
@@ -73,9 +73,9 @@ The owner approved amendments RA-1 to RA-9 on 2026-12-18 ([Spec 002](../specs/00
 | RA-3 | R-HP-03 | Books may be shown as 3D objects; further sample titles may appear in the shelf and indexes |
 | RA-4 | R-HP-04 | Categories become links that open the matching shelf curation on the page |
 | RA-5 | R-HP-05 | An author index from sample data, with visible sample titles; still no biographies or portraits |
-| RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged |
+| RA-6 | R-HP-07 | The oversized decorative mark and grouped footer navigation; content rules unchanged. **Applied** (step 2) |
 | RA-7 | R-HP-19 | `src/content/catalog.ts`, a typed static sample catalogue; still not the final catalog model |
-| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex` |
+| RA-8 | R-HP-16, E-01 | E-01 amended (`SiteNav`), plus exceptions E-02 `Tilt`, E-03 `Shelf` and E-04 `BookIndex`. E-01 **applied** (step 2) |
 | RA-9 | New R-HP-21 | Motion System v0.1, reduced-motion behaviour, no scroll hijacking, and Spec 002's performance budget |
 
 ## Out of scope
@@ -110,3 +110,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
   - R-HP-13 now allows fluid headline sizing at intermediate widths
 - 2026-12-18: D8 resolved (visual details accepted into provisional design system v0.1). All homepage owner decisions D1–D8 are now resolved.
 - 2026-12-18: Amendments RA-1 to RA-9 approved for homepage v2 (Spec 002, D9) and recorded above; they take effect with M003. D12 recorded.
+- 2026-12-19 (M003 step 2): RA-6 applied to R-HP-07 (new footer) and RA-8 applied to E-01 (`SiteNav` replaces `MobileNav`).

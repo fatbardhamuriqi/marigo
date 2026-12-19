@@ -6,7 +6,8 @@
  *   pointer  --tilt-x --tilt-y --tx (written by <Tilt>)
  *   lift     --lift (0–1) and --lift-z
  *   timing   --book-dur
- * Colours come from the design tokens or from cover data (content, like photography).
+ * Colours come from the design tokens (including --book-shade and --book-glint for
+ * light) or from cover data (content, like photography). No raw values (AC2-26).
  */
 
 .root {
@@ -67,8 +68,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.22) 0, rgb(255 255 255 / 0.14) 1.2%, rgb(0 0 0 / 0.14) 3%, rgb(0 0 0 / 0) 6.5%),
-    linear-gradient(90deg, rgb(0 0 0 / 0) 96%, rgb(0 0 0 / 0.1) 100%);
+    linear-gradient(90deg, color-mix(in srgb, var(--book-shade) 22%, transparent) 0, color-mix(in srgb, var(--book-glint) 14%, transparent) 1.2%, color-mix(in srgb, var(--book-shade) 14%, transparent) 3%, color-mix(in srgb, var(--book-shade) 0%, transparent) 6.5%),
+    linear-gradient(90deg, color-mix(in srgb, var(--book-shade) 0%, transparent) 96%, color-mix(in srgb, var(--book-shade) 10%, transparent) 100%);
 }
 
 /* Moving sheen, driven by pointer tilt (--tx: -1…1). */
@@ -76,7 +77,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.26) 47%, rgb(255 255 255 / 0) 62%);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--book-glint) 0%, transparent) 30%, color-mix(in srgb, var(--book-glint) 26%, transparent) 47%, color-mix(in srgb, var(--book-glint) 0%, transparent) 62%);
   background-size: 260% 100%;
   background-position: calc(50% - var(--tx, 0) * 45%) 0;
   opacity: calc(0.25 + var(--lift, 0) * 0.6);
@@ -95,7 +96,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 0.18);
+  background: color-mix(in srgb, var(--book-shade) 18%, transparent);
 }
 
 .spine {
@@ -120,7 +121,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.1) 22%, rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0.08) 78%, rgb(0 0 0 / 0.3));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--book-shade) 28%, transparent), color-mix(in srgb, var(--book-glint) 10%, transparent) 22%, color-mix(in srgb, var(--book-glint) 0%, transparent) 50%, color-mix(in srgb, var(--book-shade) 8%, transparent) 78%, color-mix(in srgb, var(--book-shade) 30%, transparent));
 }
 
 .spineTitle {
@@ -161,7 +162,7 @@
 /* Image-only books: spine and back are derived from the front artwork.
    The spine stretches the cover's outer edge, which suits most cover designs. */
 .root[data-image] .spine {
-  background-image: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12)), var(--cover-image);
+  background-image: linear-gradient(color-mix(in srgb, var(--book-shade) 12%, transparent), color-mix(in srgb, var(--book-shade) 12%, transparent)), var(--cover-image);
   background-size: 100% 100%, calc(var(--bd) * 16) 100%;
   background-position: left center;
 }
@@ -206,7 +207,7 @@
     rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg))
     translate3d(calc(var(--bw) * 0.06 + var(--lift, 0) * var(--bw) * 0.08), calc(var(--bw) * 0.08 + var(--lift, 0) * var(--bw) * 0.1), calc(var(--bd) / -2 - 1px));
   border-radius: 6px;
-  background: rgb(29 25 23 / 0.24);
+  background: color-mix(in srgb, var(--color-foreground) 24%, transparent);
   filter: blur(calc(var(--bw) * 0.06));
   opacity: calc(1 - var(--lift, 0) * 0.4);
 }

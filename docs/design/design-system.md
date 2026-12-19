@@ -124,7 +124,7 @@ Rules:
 | `Section` / `Container` | Band (`background`, `surface`, `light` or `accent`) with shared rhythm and gutters |
 | `BookCover` / `BookCard` | 2:3 cover (typographic placeholder, or real artwork with `object-contain`) on a 4:5 `surface` panel, then title, author and form |
 | `HeroMedia` | 4:3 on mobile, 1:1 from `lg`. A photograph, or a labelled bookshelf placeholder |
-| `MobileNav` | Client-side menu toggle below 768px (exception E-01) |
+| `SiteNav` | Replaced `MobileNav` in M003 step 2; see [v0.2 components](#components-1) |
 | Focus | 2px `accent` outline with 3px offset on `:focus-visible` |
 
 ## Imagery and motion
@@ -163,6 +163,9 @@ Tokens are plain custom properties in `globals.css` (`:root`), not `@theme`, so 
 | ----- | ----- | --- |
 | `--paper-edge` | `#f6f1e7` | Page edges of the physical book |
 | `--paper-line` | `#e2d8c6` | Page lines on those edges |
+| `--book-shade` / `--book-glint` | `#000` / `#fff` | Light on physical objects, always used translucent through `color-mix`, so components hold no raw colour values (AC2-26) |
+
+**Anchors:** `html` has `scroll-padding-top: 4.5rem`, so a jump to a section clears the sticky header.
 
 Cover colours are **content**, not tokens: they live with each book in `src/content/catalog.ts`, like photography.
 
@@ -172,7 +175,9 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 | --------- | --------- |
 | `Book3D` (`src/components/books`) | A physical book from catalogue data: six faces in CSS 3D, a generated or image cover, a spine with the surname and a fitted title, a hinge crease, a pointer sheen and a soft shadow. Pose is set with CSS variables. It is decorative (`aria-hidden`) and server-safe. Styles are in a CSS Module |
 | `Tilt` (`src/components/books`) | Client island (exception E-02). Pointer and focus write `--tilt-x`, `--tilt-y`, `--tx`, `--ty` and `--lift`. Mouse and pen only, never touch; off under reduced motion |
-| `Shelf`, `BookIndex`, `SiteNav`, Typeset hero, ink band, letter and oversized footer mark | *Later steps* |
+| `SiteNav` (`src/components`) | Client island (exception E-01, amended). Sticky header with wordmark, links centred from 900px, and a "Menu" button below that. Transparent at the top, frosted `surface-light` with a hairline after 40px, hidden after 400px of downward scroll, back on any upward scroll or focus. The menu is a full-screen `accent-strong` modal `<dialog>` with large serif links; links rise in with `--stagger-2`. Transform and opacity only |
+| `SiteFooter` | The `accent` band: serif tagline, grouped navigation ("Explore", "Marigo"), an oversized decorative "MARIGO" mark (`aria-hidden`, ≈21.5vw, capped at 19.5rem), then positioning, prototype notice and copyright. No customer-care or contact content |
+| `Shelf`, `BookIndex`, Typeset hero, ink band and letter | *Later steps* |
 
 ## Updating the system
 
@@ -194,3 +199,4 @@ Cover colours are **content**, not tokens: they live with each book in `src/cont
 - 2026-12-18: **D8 resolved.** The owner accepted the section background order, type scale, corner radii, softened book-cover shadow and burgundy newsletter section as part of provisional v0.1. No visual changes; values stay revisable when official brand assets arrive.
 - 2026-12-18 (immersive exploration): the owner approved a B-led direction, Motion System v0.1 and one ink band per page (X1–X3, see [explorations/immersive-direction.md](explorations/immersive-direction.md)). These join this document as v0.2 through Spec 002; no values change yet.
 - 2026-12-18 (M003 step 1): v0.2 draft started. Motion tokens and book-paper tokens added to `globals.css`; `Book3D` and `Tilt` added. The live homepage still uses v0.1 only.
+- 2026-12-19 (M003 step 2): `SiteNav` and the accent footer added; `MobileNav` removed. Shade and glint tokens added; the book's styles now use tokens only. Keyframes `menu-in` and `rise` added to `@theme`.

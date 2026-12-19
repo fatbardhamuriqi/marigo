@@ -45,6 +45,8 @@ export const sectionIds = {
 } as const;
 
 export const navigation: NavItem[] = [
+  // Spec 002 (D12) sends Shop to the shelf. Until the shelf lands (M003 step 5) it
+  // keeps its Spec 001 destination, so no link points at a missing section.
   { label: "Shop", href: `#${sectionIds.featuredBooks}` },
   { label: "Authors", href: `#${sectionIds.authors}` },
   { label: "Journal", href: `#${sectionIds.journal}` },
@@ -168,4 +170,13 @@ export const footer = {
   /** Retained functional notice: the site is a prototype. */
   prototypeNotice: "Prototype — not yet open for orders.",
   copyright: "© 2026 Marigo",
+  /**
+   * Grouped footer navigation (Spec 002, RA-6). Group labels are proposed copy,
+   * approved provisionally with the other new copy (D11, O-2). Links reuse the
+   * header items, so both always point at the same anchors.
+   */
+  groups: [
+    { label: "Explore", hrefs: [`#${sectionIds.featuredBooks}`, `#${sectionIds.authors}`, `#${sectionIds.journal}`] },
+    { label: "Marigo", hrefs: [`#${sectionIds.about}`] },
+  ] as { label: string; hrefs: NavItem["href"][] }[],
 };

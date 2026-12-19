@@ -41,6 +41,23 @@
   --radius-media: 6px;
   --radius-cover: 2px;
 
+  /* Motion: keyframes for one-off entrances (transform and opacity only, ADR 003). */
+  --animate-menu-in: menu-in var(--dur-2) var(--ease-out) both;
+  --animate-rise: rise var(--dur-2) var(--ease-out) both;
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+
   /* Layout */
   --container-page: 75rem;
   --container-wide: 90rem;
@@ -68,6 +85,9 @@
   /* Book paper: page edges of the physical book. */
   --paper-edge: #f6f1e7;
   --paper-line: #e2d8c6;
+  /* Light on physical objects: shade and glint, always used translucent via color-mix. */
+  --book-shade: #000;
+  --book-glint: #fff;
 }
 
 /* Fonts are loaded with next/font in layout.tsx and exposed as CSS variables. */
@@ -91,6 +111,11 @@
     html {
       scroll-behavior: smooth;
     }
+  }
+
+  /* Anchor targets clear the sticky header (4.5rem) when it is showing. */
+  html {
+    scroll-padding-top: 4.5rem;
   }
 
   :focus-visible {
