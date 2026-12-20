@@ -1,4 +1,4 @@
-import { catalog, eraLabel, formLabel, langLabel, originLabel, type CatalogBook } from "@/content/catalog";
+import { catalog, eraLabel, formLabel, langLabel, originalLanguage, originLabel, type CatalogBook } from "@/content/catalog";
 import { curationIds, curationsIn, curationWords, type Curation } from "@/content/curations";
 import type { Locale } from "@/i18n/config";
 import { fold, matchesAll, queryWords } from "./core";
@@ -23,6 +23,7 @@ const books = catalog.map((book) => ({
       ...every(originLabel[book.origin]),
       ...every(eraLabel[book.era]),
       ...every(langLabel[book.titleLang]),
+      ...(book.writtenIn ? every(langLabel[originalLanguage(book)]) : []),
       ...curationIds.filter((id) => curationsIn("en").find((c) => c.id === id)?.slugs.includes(book.slug)).flatMap(curationWords),
     ].join(" "),
   ),

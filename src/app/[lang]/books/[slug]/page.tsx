@@ -7,7 +7,7 @@ import { BookTitle } from "@/components/book/BookTitle";
 import { Book3D } from "@/components/books/Book3D";
 import { Tilt } from "@/components/books/Tilt";
 import { pageTransition } from "@/components/book/transitions";
-import { catalog, formLabel, getBook, langLabel, originLabel } from "@/content/catalog";
+import { catalog, formLabel, getBook, langLabel, originalLanguage, originLabel } from "@/content/catalog";
 import { besideOnShelf, curationsFor } from "@/content/curations";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -64,7 +64,8 @@ async function BookContent({ params }: { params: PageProps<"/[lang]/books/[slug]
   const facts: [string, string][] = [
     [bookPage.facts.author, book.author],
     [bookPage.facts.form, formLabel[book.form][lang]],
-    [bookPage.facts.language, langLabel[book.titleLang][lang]],
+    [bookPage.facts.language, langLabel[originalLanguage(book)][lang]],
+    ...(book.translator ? [[bookPage.facts.translator, book.translator] as [string, string]] : []),
     [bookPage.facts.context, originLabel[book.origin][lang]],
   ];
   // A description in the page's language, or else in the other one, marked with its language (Spec 006, D52).

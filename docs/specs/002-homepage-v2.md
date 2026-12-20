@@ -414,7 +414,7 @@ The owner accepted all recommendations on 2026-12-18, noting that these are deci
 
 | ID | Item | When |
 |----|------|------|
-| O-1 | Verify the 17 titles' bibliographic facts and origin tags against reliable sources: in particular the "Kosovo" tag for Rexhep Qosja, and the language and edition of the diaspora titles. Correct `catalog.ts` with the results | Before the homepage is shown beyond the review group (assumption A3) |
+| O-1 | Verify the 17 titles' bibliographic facts and origin tags against reliable sources: in particular the "Kosovo" tag for Rexhep Qosja, and the language and edition of the diaspora titles. Correct `catalog.ts` with the results. **Checked 2026-12-20** ([record](../product/catalog-verification.md)): two corrections applied; D58–D61 accepted and applied. **Closed** | Before the homepage is shown beyond the review group (assumption A3) |
 | O-2 | Owner review of the proposed copy (D11) | Any time; copy lives in data, so changes need no spec amendment beyond a changelog line |
 | O-3 | Replace generated covers with commissioned art (X5) | When the art is delivered |
 | O-4 | Manual verification: Safari, Firefox, a real iPhone and Android phone, VoiceOver and NVDA over the shelf, tabs and menu | Before Spec 002 is marked Implemented |
@@ -436,3 +436,5 @@ The owner accepted all recommendations on 2026-12-18, noting that these are deci
 - 2026-12-19: M003 step 8 done. Full verification recorded: 39 criteria pass (three with the D16/D18/D20 amendments or notes), AC2-23 passes by inspection, AC2-39 is partial (no Node.js 24). Fixed during verification: raw durations → tokens (`--dur-settle`), wordmark and short-link touch targets, index dimming of small text, and book transitions under reduced motion. D18–D21 recorded. Spec 001 superseded. Not marked Implemented until O-4 and O-5 are done.
 - 2026-12-19: Changes from [Spec 003](003-book-pages.md) (approved, D22): header and footer links are written `/#…` (RB-2); featured books, the shelf's "Open the book →" and its list titles link to book pages, superseding D13 (no book links) for those controls (RB-3); the homepage takes part in the page transition. AC2-10 and AC2-37 are read together with Spec 003 (RB-1, RB-2, AC3-25). The homepage was re-verified in M004 ([Spec 003 record](003-book-pages.md#verification-record-2026-12-19-m004)).
 - 2026-12-19: [Spec 004](004-header-search.md) (approved, D36) reverses X4 for Search: a Search button joins the header. AC2-03 now reads "no Bag" for that control; prices, purchase controls and Bag stay excluded.
+- 2026-12-20: O-1 checked ([record](../product/catalog-verification.md)). Kapllani's original language corrected to Greek and *Bagëti e bujqësi* to a long poem; tag and title decisions D58–D61 proposed.
+- 2026-12-20: D58–D61 accepted. "Contemporary" now means first published after 1990 (D58): *Oh*, *Vdekja më vjen prej syve të tillë* and *Lum Lumi* moved to the Classics shelf. O-1 closed.

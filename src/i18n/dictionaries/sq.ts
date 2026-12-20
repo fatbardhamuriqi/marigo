@@ -110,7 +110,7 @@ export const sq: Dictionary = {
 
   book: {
     back: "Kthehu te rafti",
-    facts: { author: "Autori", form: "Lloji", language: "Gjuha origjinale", context: "Konteksti letrar" },
+    facts: { author: "Autori", form: "Lloji", language: "Gjuha origjinale", translator: "Përktheu", context: "Konteksti letrar" },
     onShelfIn: "Në raft te",
     sampleNotice: "Titull shembull për prototipin tonë — ende jo në shitje.",
     about: "Rreth librit",

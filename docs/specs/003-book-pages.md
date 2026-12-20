@@ -49,7 +49,7 @@ Content comes only from `src/content/catalog.ts`. Copy marked *proposed* is new 
 | 2 | Back link | "← Back to the shelf" *(proposed)* → `/#shelf` |
 | 3 | The book | `Book3D`, large, turned a little to show the spine, with `Tilt`. Decorative (`aria-hidden`) |
 | 4 | Heading | Eyebrow: form · literary context (e.g. "Novel · Albania"). `<h1>`: the title, with its `lang`. Below it, the author as text (not a link; author pages are out of scope) |
-| 5 | Facts | A description list: Author, Form, Original language, Literary context *(labels proposed)*. Values from data |
+| 5 | Facts | A description list: Author, Form, Original language, Literary context *(labels proposed)*. Values from data. *For a translation, "Translated by" follows Original language (D61, 2026-12-20)* |
 | 6 | Curations | "On the shelf in" *(proposed)* and the curations that contain the book, each a link that opens that curation on the homepage shelf (D29) |
 | 7 | Sample notice | "A sample title for our prototype — not yet available to order." *(proposed)* |
 | 8 | About the book | **Only when the catalogue has an owner-supplied `description`.** None does today, so the section is absent (D24) |
@@ -358,7 +358,7 @@ The owner approved all recommendations ("approve all").
 
 | ID | Item | Why it matters now |
 |----|------|--------------------|
-| O-1 | Verify the 17 titles and their origin tags (Spec 002) | Book pages show "Literary context" as a fact on its own page. Must be done before book pages are shown beyond the review group |
+| O-1 | Verify the 17 titles and their origin tags (Spec 002). **Closed 2026-12-20** ([record](../product/catalog-verification.md)) | Book pages show "Literary context" as a fact on its own page. Must be done before book pages are shown beyond the review group |
 | O-3 | Commissioned covers (Spec 002) | The book is the page's main image |
 | O-6 | Book descriptions, with their source, from the owner or publishers | Until then "About the book" is absent |
 | O-4, O-5 | Manual cross-browser and assistive-technology checks; Node 24 (Spec 002) | Extend to the new pages |
@@ -380,3 +380,5 @@ The owner approved all recommendations ("approve all").
 - 2026-12-19: D31–D33 **accepted** by the owner: E-07 added to the client components, the book flies forward only (the transition section amended), and 404 links load without a morph (AC3-12 amended). AC3-12 and AC3-25 now pass as amended.
 - 2026-12-20: Spec 006 (M007) moves book pages to `/{lang}/books/[slug]` and the 404 to `src/app/[lang]/not-found.tsx`; unknown addresses now return 200 with `noindex` (Spec 006, D56 proposed).
 - 2026-12-20: Spec 006 D56 **accepted** by the owner: unknown addresses show the 404 in the address's language with status 200 and `noindex` until hosting adds a 404 rule.
+- 2026-12-20: O-1 checked. "Original language" now comes from `writtenIn` when the title is a translation's (Kapllani: Greek); new form "Long poem" for *Bagëti e bujqësi*.
+- 2026-12-20: D61 (O-1 record) accepted: a translated book's page credits its translator after Original language.

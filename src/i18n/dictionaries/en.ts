@@ -116,7 +116,7 @@ export const en = {
 
   book: {
     back: "Back to the shelf",
-    facts: { author: "Author", form: "Form", language: "Original language", context: "Literary context" },
+    facts: { author: "Author", form: "Form", language: "Original language", translator: "Translated by", context: "Literary context" },
     onShelfIn: "On the shelf in",
     sampleNotice: "A sample title for our prototype — not yet available to order.",
     about: "About the book",

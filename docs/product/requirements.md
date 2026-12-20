@@ -60,7 +60,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 
 | ID | Requirement |
 | -- | ----------- |
-| R-BP-01 | Every book in the sample catalogue has a static page at `/{lang}/books/[slug]` (`/books/[slug]` redirects; Spec 006, RE-3) showing only catalogue data: title (with its language), author, form, original language, literary context, the curations it sits in, and up to four related books. A description appears only when supplied by the owner or a publisher, with its source. |
+| R-BP-01 | Every book in the sample catalogue has a static page at `/{lang}/books/[slug]` (`/books/[slug]` redirects; Spec 006, RE-3) showing only catalogue data: title (with its language), author, form, original language, the translator for a translation (D61), literary context, the curations it sits in, and up to four related books. A description appears only when supplied by the owner or a publisher, with its source. |
 | R-BP-02 | Book pages follow the honesty rules of R-HP-03 and R-HP-05: a sample notice; no prices, availability, purchase controls or placeholders for them; no invented descriptions, quotations, years or biographies. |
 | R-BP-03 | Opening a book from the homepage carries the book into its page (the shelf → page transition) within Motion System v0.1; reduced motion makes it instant, and browser history navigation never animates. |
 | R-BP-04 | Unknown addresses show a 404 page in the site's design, inside the site header and footer, with `noindex`. |
@@ -179,3 +179,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-20 (M006): E-09 also covers browse by letter (Spec 005, RD-1).
 - 2026-12-20: RE-1 to RE-5 approved with Spec 006 (owner: Albanian by default).
 - 2026-12-20 (M007): RE-1 to RE-5 applied; E-10 recorded. Scope now includes both languages.
+- 2026-12-20: R-BP-01 also lists the translator for a translated book (O-1, D61).

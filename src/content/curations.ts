@@ -56,7 +56,7 @@ const curationData: CurationData[] = [
       en: { label: "Poetry", short: "Poetry", note: "Words for the things we cannot always say." },
       sq: { label: "Poezi", short: "Poezi", note: "Fjalë për gjërat që nuk mund t'i themi gjithmonë." },
     },
-    slugs: where((b) => b.form === "poetry" || b.form === "epic-poem"),
+    slugs: where((b) => b.form === "poetry" || b.form === "poem" || b.form === "epic-poem"),
   },
   {
     id: "kosovo",
