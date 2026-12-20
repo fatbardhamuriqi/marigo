@@ -191,7 +191,7 @@ Added by [Spec 003](../specs/003-book-pages.md). Tokens are unchanged; everythin
 ### Page transition (Level 3)
 
 - **Forward** (any book link): the chosen book flies into its place on the book page (`.book-morph`, `--dur-2`, `--ease-in-out`; only the destination snapshot flies, so there is no ghosting) while the page slides 48px and cross-fades (`.nav-forward`: out over `--dur-1`, in after `--dur-1`, slide over `--dur-2`).
-- **Back link**: the page slides the other way (`.nav-back`). The book does not fly back to the shelf (see Spec 003, D32).
+- **Back link**: the page slides the other way (`.nav-back`). The book does not fly back to the shelf (Spec 003, D32, accepted).
 - The header holds still (`view-transition-name: site-header`).
 - Browser back and forward, and reduced motion: instant.
 - CSS in `globals.css`; pages wrap their content in `<ViewTransition {...pageTransition}>` (`src/components/book/transitions.ts`).
@@ -204,6 +204,7 @@ Added by [Spec 003](../specs/003-book-pages.md). Tokens are unchanged; everythin
 | `BookTitle` (`src/components/book`) | The `<h1>`. Each lowercase ë drops its dots in `accent` once (Level 2, `--dur-3`, `--ease-book`, staggered `--stagger-1`). The dots are a CSS pseudo-element with empty alternative text, so the title is page text exactly once. Split line 0.38em (Cormorant Garamond); words with an ë never wrap inside |
 | `BookLink`, `MorphBook`, `MorphTarget` (`src/components/book`) | Client code for the morph. Only the clicked book carries its view-transition name; arming one disarms every other; a page kept hidden by Cache Components drops its names |
 | Look inside (`src/components/openbook`, in the shelf) | D35: choosing a spine opens the book on the plank, centred on its place and 2.5rem forward (the standing copy hides). Its page width is the book's own width, so it reads as the same book opening; it stands upright (tilted back 8°, then 4° when open) rather than lying on a table. Neighbours part to clear the spread plus 2.5rem each side (`--dur-3`, `--ease-book`). Under the shelf: 44px round ← → page buttons, the spread in `muted` tabular figures, a "Close the book" pill, then "Open the book →" and the preview note. Paper in `--paper-edge`, page shading `foreground` at low strength; turns over `--dur-3` + `--dur-1`; instant under reduced motion |
+| Search (`SiteNav`, `src/components/search`) | Spec 004. In the header at every width: a CSS magnifier (ring and handle) with "Search" (icon only below 400px), 44px. The panel: a full-screen `surface-light` dialog (the menu's fade) with an `accent` small-caps label, a Close pill, a large serif field on a 2px `foreground` underline, the four round ë/Ë/ç/Ç keys, italic serif suggestions, then results under small-caps group labels (Books, Shelves) in `border`-ruled rows: a flat cover swatch (paper, accent band, ink frame from catalogue data), the serif title, the author in `muted` and the form in `accent` small caps; shelves show their name and count. Results change without animation |
 | 404 page (`src/app/not-found.tsx`) | The lost letters: ë and ç at `clamp(9rem, 30vw, 26rem)`, their dots and tail fallen on the floor in `accent` (they fall after `--dur-settle`); a tap or Enter puts each back (`--dur-3`, `--ease-book`), another makes them jump or swing. Buttons hug the 1em glyph box. Below, on `background`: the search field (pill), four 48px round ë/Ë/ç/Ç keys, italic serif suggestions (44px targets), and text-only results (title in serif, author, form in `accent` small caps) |
 
 ## Updating the system
@@ -237,3 +238,4 @@ Added by [Spec 003](../specs/003-book-pages.md). Tokens are unchanged; everythin
 - 2026-12-19 (M004, Spec 003): v0.3. Book pages, `BookTitle` (the ë drop), the page transition and morph, and the 404 page with the lost letters and search. Featured books and the shelf link to book pages. No new tokens.
 - 2026-12-19 (D34): Look inside added to the shelf; the open book from E1 joins the system with token colours.
 - 2026-12-19 (D35): Look inside moves into the shelf itself; the dialog is removed.
+- 2026-12-19 (M005, Spec 004): Search in the header and its panel; cover swatches for search results.

@@ -1,0 +1,254 @@
+/*
+ * The search panel (Spec 004): a full-screen modal dialog on `surface-light`,
+ * entering with the menu's fade (none under reduced motion). Results appear
+ * without animation: they change on every keystroke.
+ */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface-light);
+  color: var(--color-foreground);
+}
+.dialog::backdrop {
+  background: transparent;
+}
+/* The page behind does not scroll while search is open. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: 1rem 1rem 3rem;
+}
+@media (min-width: 640px) {
+  .inner {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .inner {
+    padding: 1.5rem 2rem 4rem;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+}
+.label {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.close:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.fieldRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.field {
+  flex: 1 1 18rem;
+  min-width: 0;
+  min-height: 4rem;
+  padding: 0 0 0.25rem;
+  border: 0;
+  border-bottom: 2px solid var(--color-foreground);
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.75rem);
+  line-height: 1.1;
+  border-radius: 0;
+}
+.field::placeholder {
+  color: color-mix(in oklab, var(--color-foreground) 45%, var(--color-surface-light));
+}
+.field:focus-visible {
+  outline-offset: 6px;
+}
+.keys {
+  display: flex;
+  gap: 0.5rem;
+}
+.key {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-foreground);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+.key:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.try {
+  color: var(--color-muted);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+.chip:hover {
+  color: var(--color-accent);
+}
+
+.results {
+  display: grid;
+  gap: 2rem;
+}
+.group {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.results ul {
+  display: grid;
+}
+.results li {
+  border-top: 1px solid var(--color-border);
+}
+.results li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+.book {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.1rem 1.25rem;
+  padding-block: 0.75rem;
+}
+/* A flat cover swatch: paper, an accent band and the ink frame of the generated covers. */
+.swatch {
+  grid-row: span 3;
+  width: 2.25rem;
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 50% 45% / 55% 12% no-repeat,
+    var(--paper);
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    inset 0 0 0 3px color-mix(in srgb, var(--ink) 35%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--color-foreground) 35%, transparent);
+}
+.bookTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.bookForm {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+@media (min-width: 768px) {
+  .book {
+    grid-template-columns: 3.5rem minmax(0, 2fr) minmax(0, 1.2fr) auto;
+  }
+  .swatch {
+    grid-row: auto;
+  }
+}
+.book:hover .bookTitle,
+.book:focus-visible .bookTitle,
+.shelf:hover .shelfName,
+.shelf:focus-visible .shelfName {
+  color: var(--color-accent);
+}
+.book:focus-visible,
+.shelf:focus-visible {
+  outline-offset: 2px;
+}
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 2.75rem;
+  padding-block: 0.9rem;
+}
+.shelfName {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.more,
+.none {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+.none {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-foreground);
+}
+.privacy {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .close,
+  .key,
+  .chip,
+  .bookTitle,
+  .shelfName {
+    transition:
+      background-color var(--dur-1) ease,
+      color var(--dur-1) ease;
+  }
+}
+
+/* The browser's own clear button clashes with the palette; Escape and the keyboard clear the field. */
+.field::-webkit-search-cancel-button {
+  appearance: none;
+}

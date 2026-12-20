@@ -271,3 +271,8 @@
       color var(--dur-1) ease;
   }
 }
+
+/* The browser's own clear button clashes with the palette; Escape and the keyboard clear the field. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}

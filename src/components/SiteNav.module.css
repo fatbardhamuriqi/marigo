@@ -55,3 +55,23 @@
     opacity: 1;
   }
 }
+
+/* The magnifier on the Search button, drawn in CSS (no icon set): a ring and a handle. */
+.lens {
+  position: relative;
+  display: inline-block;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.lens::after {
+  content: "";
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.2rem;
+  width: 0.45rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}

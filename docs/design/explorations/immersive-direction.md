@@ -182,7 +182,7 @@ The owner accepted every recommendation on 2026-12-18.
 | X1 | Direction | **Approved: hybrid, B-led.** Typography is the frame, physical books everywhere, the shelf is the single Level 3 experience |
 | X2 | Motion System v0.1 | **Approved** as the motion basis. It enters the design system (v0.2) through Spec 002, not before |
 | X3 | Ink band (foreground background) for the typographic index | **Approved**, at most one per page |
-| X4 | Search and Bag in the navigation | **Kept out** of v2 until commerce exists. R-HP-10 stands |
+| X4 | Search and Bag in the navigation | **Kept out** of v2 until commerce exists. R-HP-10 stands. *Reversed for Search by Spec 004, D36 (2026-12-19); Bag stays out* |
 | X5 | Real cover art and photography | **Approved, owner action:** to be commissioned or licensed. Generated covers remain labelled placeholders until then |
 | X6 | `scroll-behavior` warning from the root layout | **Fixed:** `data-scroll-behavior="smooth"` added to `<html>` in `src/app/layout.tsx`, as the Next.js docs specify |
 

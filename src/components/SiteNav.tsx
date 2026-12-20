@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { NavItem } from "@/content/home";
+import type { SearchCopy } from "./search/SearchPanel";
 import styles from "./SiteNav.module.css";
+
+/** The search panel loads on hover or focus of the Search button, on "/", or when opened (Spec 004). */
+const SearchPanel = lazy(() => import("./search/SearchPanel"));
+const preloadSearch = () => void import("./search/SearchPanel");
 
 /**
  * Site navigation (Spec 002, exception E-01 amended; replaces MobileNav).
@@ -15,14 +20,43 @@ import styles from "./SiteNav.module.css";
  * - Below 900px the links live in a full-screen native modal <dialog>: focus
  *   moves into it, Escape and "Close" close it, choosing a link closes it, and
  *   focus returns to "Menu".
+ * - Search (Spec 004, RC-2): a Search button at every width, and "/" anywhere
+ *   outside a text field, open the lazily loaded search panel (E-09); closing it
+ *   returns focus to whatever opened it.
  * - Motion: transform and opacity only (ADR 003); none under reduced motion.
  *   The menu's entrance animations restart each time the dialog opens, because
  *   a closed dialog is display: none.
  */
-export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: ReactNode; tagline: string }) {
+export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; brand: ReactNode; tagline: string; search: SearchCopy & { button: string } }) {
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const [searching, setSearching] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+
+  const openSearch = () => {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    preloadSearch();
+    setSearching(true);
+  };
+  const closeSearch = (restoreFocus: boolean) => {
+    setSearching(false);
+    if (restoreFocus) requestAnimationFrame(() => opener.current?.focus());
+  };
+
+  // "/" opens search, unless the reader is typing or another dialog is open.
+  const onSlash = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (t?.closest("input, textarea, select, [contenteditable='true']") || document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    openSearch();
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => onSlash(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Fallback only: browsers with scroll-driven animation ignore data-solid (see the CSS module).
   useEffect(() => {
@@ -65,7 +99,18 @@ export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: Re
             </ul>
           </nav>
 
-          <div className="justify-self-end">
+          <div className="flex items-center gap-1 justify-self-end">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={openSearch}
+              onPointerEnter={preloadSearch}
+              onFocus={preloadSearch}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full px-3 text-[0.9375rem] font-medium"
+            >
+              <span aria-hidden="true" className={styles.lens} />
+              <span className="max-[399px]:sr-only">{search.button}</span>
+            </button>
             <button
               ref={menuButton}
               type="button"
@@ -116,6 +161,12 @@ export function SiteNav({ items, brand, tagline }: { items: NavItem[]; brand: Re
           <p className="text-sm text-on-accent/85">{tagline}</p>
         </div>
       </dialog>
+
+      {searching && (
+        <Suspense fallback={null}>
+          <SearchPanel copy={search} onClose={closeSearch} />
+        </Suspense>
+      )}
     </>
   );
 }

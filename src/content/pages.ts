@@ -42,3 +42,21 @@ export const notFoundPage = {
     privacy: "This searches our sample titles in your browser. Nothing you type leaves this page.",
   },
 };
+
+/** Search in the header (Spec 004). Proposed copy, except the privacy line (from the 404). */
+export const searchCopy = {
+  button: "Search",
+  dialog: "Search",
+  label: "Search the shelf",
+  placeholder: "A title, an author, a shelf",
+  close: "Close",
+  suggestions: ["endrrave", "Kadare", "poetry"],
+  hint: "You can leave the dots off: e finds ë, and c finds ç.",
+  books: "Books",
+  shelves: "Shelves",
+  shelfCue: "Open this shelf",
+  more: "and {n} more: add a word to narrow it down",
+  none: "Nothing on our shelf matches",
+  noneEnd: "yet.",
+  privacy: "This searches our sample titles in your browser. Nothing you type leaves this page.",
+};

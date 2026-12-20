@@ -1,6 +1,6 @@
 # Spec 003: Book pages
 
-- **Status:** **Approved; built in M004** (2026-12-19). Automated verification is complete ([record](#verification-record-2026-12-19-m004)). Three findings from the build need the owner's confirmation (D31–D33, [proposed amendments](#proposed-amendments-from-m004)). The owner added Look inside on the shelf (D34, then D35: the book opens on the shelf itself). Not yet marked Implemented: the manual cross-browser and assistive-technology checks (O-4) and the Node.js 24 run (O-5) are still open.
+- **Status:** **Approved; built in M004** (2026-12-19). Automated verification is complete ([record](#verification-record-2026-12-19-m004)). The owner accepted the three findings from the build (D31–D33, [amendments](#amendments-from-m004-accepted)). The owner added Look inside on the shelf (D34, then D35: the book opens on the shelf itself). Not yet marked Implemented: the manual cross-browser and assistive-technology checks (O-4) and the Node.js 24 run (O-5) are still open.
 - **Date:** 2026-12-19
 - **Scope:** A page for every book in the sample catalogue (`/books/[slug]`), the ways in from the homepage, the shelf → book page transition, and a site 404 page. Author pages, search in the header, commerce and "look inside" are **out of scope** (see [Explicitly excluded](#explicitly-excluded)).
 - **Implements:** Spec 002 D13 (book pages deferred to this spec); the immersive direction's shelf → page morph ([immersive direction](../design/explorations/immersive-direction.md), Level 3); ADR 003 decision 3 ("applies from Spec 003").
@@ -86,7 +86,7 @@ Not linked: the books set into the hero headline (decorative), the index fans, t
 The shelf → book page morph is the book page's one Level 3 experience.
 
 - **Forward** (any link above): the chosen book flies from where it was to its place on the book page, as one object; the rest of the page slides in from the right and fades. React `<ViewTransition>` with a shared name, plus Next.js `transitionTypes` (`nav-forward`), per ADR 003. Duration `--dur-2`, `--ease-in-out`.
-- **Back link** ("← Back to the shelf"): the page slides out to the right (`nav-back`); the book flies back to the shelf if the shelf still shows it.
+- **Back link** ("← Back to the shelf"): the page slides out to the right (`nav-back`). The book does not fly back to the shelf (D32).
 - **Browser Back and Forward:** no animation. **Confirmed** (Next.js 16 view-transitions guide): history navigations never run view transitions, by design, to keep scroll restoration.
 - **Returning to the homepage** (Back link or browser Back): the shelf shows the same curation and book, at the same scroll position. **Confirmed** in the Next.js docs: with Cache Components on (as in this project), the last three routes are kept with their state. To be verified in M004 (AC3-16).
 - **Names:** a book can appear twice on one page (Featured and the shelf). A duplicate view-transition name makes the browser skip the morph (lab finding), so the shared name is set only on the element that was clicked.
@@ -130,6 +130,7 @@ The E3 "lost letters" from `/lab/lost`, as the site's real 404:
 |-----------|--------|--------|
 | `SiteNav` (E-01), `Tilt` (E-02), `BookIndex` (E-04) | Accepted | `SiteNav` links become `/#…` (RB-2); otherwise unchanged |
 | `Shelf` (E-03) | Accepted, **amended** (RB-3) | Adds the "Open the book →" link, list-view links, the clicked-element morph name, and reads `?shelf=` on load |
+| `BookLink`, `MorphBook`, `MorphTarget` (E-07, new) | Accepted (D31) | Name only the book being opened, so the transition never sees two books with one name |
 | `LostLetters` (E-05, new) | Accepted (D27) | The 404's tappable letters |
 | `CatalogSearch` (E-06, new) | Accepted (D28) | The 404's search |
 | `OpenBook` (E-08, new) | Accepted (D35) | The open book on the shelf, loaded lazily; the shelf (E-03) owns its page and controls |
@@ -198,7 +199,7 @@ Traces: RB-n (amendments below), D-n (decisions), S2 (carried from Spec 002, wit
 | ID | Criterion | Traces |
 |----|-----------|--------|
 | AC3-11 | The book page uses the same `Book3D` as the homepage, from data alone | S2 AC2-14 |
-| AC3-12 | Forward navigation from the shelf, featured, related books and 404 results morphs the chosen book into its place on the book page, with no ghosting or second copy | ADR 003 |
+| AC3-12 | Forward navigation from the shelf, featured and related books morphs the chosen book into its place on the book page, with no ghosting or second copy. Links from the 404 load the page without a morph (D33) | ADR 003, D33 |
 | AC3-13 | No console warning about duplicate view-transition names on any page, including when a book is both featured and selected on the shelf | Lab finding |
 | AC3-14 | Browser Back and Forward change pages without animation and without errors | Confirmed platform behaviour |
 | AC3-15 | Reduced motion: no morph, slide, drop or fall; `document.getAnimations()` is empty after each page settles | S2 AC2-22 |
@@ -230,7 +231,7 @@ Traces: RB-n (amendments below), D-n (decisions), S2 (carried from Spec 002, wit
 | AC3-22 | No horizontal overflow at 360, 390, 768, 1024 and 1440px on a book page and the 404 | S2 AC2-27 |
 | AC3-23 | Semantic tokens only; no raw colours in components | S2 AC2-26 |
 | AC3-24 | Performance within the budget above | S2 AC2-35/36 |
-| AC3-25 | Client Components are exactly E-01 to E-06, plus E-08 (D35). No new dependencies, backend, API, database, authentication, commerce, CMS or internationalization library | RB-4, S2 AC2-37/38 |
+| AC3-25 | Client Components are exactly E-01 to E-08 (E-07 by D31, E-08 by D35). No new dependencies, backend, API, database, authentication, commerce, CMS or internationalization library | RB-4, S2 AC2-37/38 |
 | AC3-26 | `lint`, `typecheck` and `build` pass; no console errors or warnings under `next start` or `next dev` | S2 AC2-39/40 |
 | AC3-27 | Design system v0.3 documents the book page, the transition, the ë drop and the 404; the requirements document has the RB amendments applied | S2 AC2-41 |
 | AC3-28 | The homepage still meets every Spec 002 criterion after the changes | Spec 002 |
@@ -257,7 +258,7 @@ Production build (`next build` + `next start`) on Node.js **22.6.0** (not the de
 | AC3-07, AC3-08, AC3-09 | Pass | Every link on `/`, three book pages and the 404, at five widths, collected and fetched: all return 200; none leads to a 404. Spines still only select |
 | AC3-10 | Pass, with the documented exception | `/nowhere`: **404** with `noindex`. `/books/nope`: **200** with `noindex` and the 404 page, because the book page streams its shell first (Next.js behaviour with Cache Components) |
 | AC3-11 | Pass | One `Book3D` everywhere |
-| AC3-12 | Partial (D33) | Featured, shelf ("Open the book →") and related books: the book flies into its page; mid-flight frames captured; every transition names exactly one book. **404 search results do not animate**: leaving a not-found page is a full page load in Next.js |
+| AC3-12 | Pass (amended, D33) | Featured, shelf ("Open the book →") and related books: the book flies into its page; mid-flight frames captured; every transition names exactly one book. **404 search results do not animate**: leaving a not-found page is a full page load in Next.js |
 | AC3-13 | Pass | No warnings in dev across an eight-step flow (open, back, reopen the same book from featured and from the shelf, related, back, open). Two clashes found during the build were fixed (see changelog) |
 | AC3-14 | Pass | `history.back()` returns without a transition and without errors |
 | AC3-15 | Pass, one unexplained reading | Reduced motion: `getAnimations()` is empty on `/`, a book page and the 404 after settling and after a full scroll, and during and after a navigation (four runs). One earlier run reported two running animations mid-navigation; it did not recur and could not be identified |
@@ -270,7 +271,7 @@ Production build (`next build` + `next start`) on Node.js **22.6.0** (not the de
 | AC3-22 | Pass | No horizontal overflow at 360, 390, 768, 1024 and 1440px on `/`, three book pages and the 404 |
 | AC3-23 | Pass | No raw colours in the new components; two raw delays in the 404 styles replaced with tokens |
 | AC3-24 | Pass | 390px, budget conditions: LCP 1.31–1.34s (book pages), 1.64s (`/`), 0.50s (404); CLS 0 on all, including shelf selection; INP 72ms on shelf taps. JS (gzip, the page's own scripts): `/` 152.6 KB, +2.7 KB over the M003 build measured the same way (transferred: 155.0 vs 152.3 KB); book page 146.3 KB; 404 139.9 KB. The homepage also prefetches the book page's code (6.6 KB) after load, for instant navigation |
-| AC3-25 | Partial (D31) | Client code: E-01 to E-06, E-08 (Look inside, D35) and the morph module (`BookLink`, proposed E-07). Next.js loads the root 404's client code (E-05, E-06; about 1.8 KB) on every page |
+| AC3-25 | Pass (amended, D31) | Client code: E-01 to E-08: E-07 is the morph module (`BookLink`), E-08 Look inside (D35). Next.js loads the root 404's client code (E-05, E-06; about 1.8 KB) on every page |
 | AC3-26 | Pass | `lint`, `typecheck` and `build` pass on Node 22.6.0; no console errors or warnings under `next start` or `next dev` on `/`, two book pages, an unknown slug, the 404 and two lab pages |
 | AC3-27 | Pass | Design system v0.3; requirements amended (RB-1 to RB-4 applied, E-05 to E-07 recorded) |
 | AC3-28 | Pass (re-run subset) | On `/`: overflow at five widths, headings and landmarks, contrast, language tags, targets, reduced motion, LCP, CLS, INP and JS re-run after the changes. Hero, index, story and letter criteria were not re-run: their code is unchanged |
@@ -281,15 +282,15 @@ Production build (`next build` + `next start`) on Node.js **22.6.0** (not the de
 
 **Not verified (open item O-4):** Safari and Firefox (view transitions and `content: … / ""` alternative text), real phones, VoiceOver and NVDA on a book page, the transition and the 404.
 
-## Proposed amendments from M004
+## Amendments from M004 (accepted)
 
-Found while building and verifying. Each one is already reflected in the code; the owner confirms or asks for a change.
+Found while building and verifying, already reflected in the code. The owner accepted all three on 2026-12-19 ("Accept D31–D33").
 
-| ID | Finding | Proposal | Recommendation |
-|----|---------|----------|----------------|
-| D31 | Naming only the clicked book needs client code where books are server-rendered (featured, related books). The spec's list of client components did not include it | Add **E-07**: the morph module (`BookLink`, `MorphBook`, `MorphTarget`) | **Accept** |
-| D32 | The book cannot fly back to the shelf. Next.js keeps a visited page alive but hidden, and React allows only one element per transition name, hidden ones included; a book named on both pages for the way back breaks that rule | The Back link slides the page; the book only flies forward. Amends [The transition](#the-transition-level-3) ("the book flies back … if the shelf still shows it") | **Accept** |
-| D33 | Links from the 404 page do a full page load (how Next.js leaves a not-found page), so search results cannot morph. Next.js also loads the 404's client code on every page | 404 results are text only, without small 3D books, which keeps that shared code small (it fell from about 10 KB to 1.8 KB). Amends AC3-12 (no morph from 404 results) | **Accept** |
+| ID | Finding | Amendment | Outcome |
+|----|---------|-----------|---------|
+| D31 | Naming only the clicked book needs client code where books are server-rendered (featured, related books). The spec's list of client components did not include it | Add **E-07**: the morph module (`BookLink`, `MorphBook`, `MorphTarget`) | **Accepted** |
+| D32 | The book cannot fly back to the shelf. Next.js keeps a visited page alive but hidden, and React allows only one element per transition name, hidden ones included; a book named on both pages for the way back breaks that rule | The Back link slides the page; the book only flies forward. Amends [The transition](#the-transition-level-3) ("the book flies back … if the shelf still shows it") | **Accepted** |
+| D33 | Links from the 404 page do a full page load (how Next.js leaves a not-found page), so search results cannot morph. Next.js also loads the 404's client code on every page | 404 results are text only, without small 3D books, which keeps that shared code small (it fell from about 10 KB to 1.8 KB). Amends AC3-12 (no morph from 404 results) | **Accepted** |
 
 ## Implementation plan (milestone M004)
 
@@ -376,3 +377,4 @@ The owner approved all recommendations ("approve all").
   Verification recorded. D31–D33 proposed.
 - 2026-12-19: **D34** (owner): Look inside on the homepage shelf, in a full-screen dialog over the shelf, keeping "Open the book →" beside it. Built from exploration E1: the open book moved into `src/components/openbook` (lab-only parts removed, colours and durations mapped to tokens) and loads lazily. AC3-29 to AC3-32 added and verified. Book pages still have no Look inside (D25).
 - 2026-12-19: **D35** (owner) replaces D34: choosing a book on the shelf opens it there, with its neighbours moved further aside; page controls under the shelf; no dialog (`LookInside` removed). AC3-29 to AC3-32 rewritten and verified; AC3-32 is a partial pass (58 fps at 4× CPU on a phone-sized screen).
+- 2026-12-19: D31–D33 **accepted** by the owner: E-07 added to the client components, the book flies forward only (the transition section amended), and 404 links load without a morph (AC3-12 amended). AC3-12 and AC3-25 now pass as amended.
