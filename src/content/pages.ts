@@ -43,7 +43,7 @@ export const notFoundPage = {
   },
 };
 
-/** Search in the header (Spec 004). Proposed copy, except the privacy line (from the 404). */
+/** Search in the header (Spec 004) and browse by letter (Spec 005). Proposed copy, except the privacy line (from the 404). */
 export const searchCopy = {
   button: "Search",
   dialog: "Search",
@@ -59,4 +59,11 @@ export const searchCopy = {
   none: "Nothing on our shelf matches",
   noneEnd: "yet.",
   privacy: "This searches our sample titles in your browser. Nothing you type leaves this page.",
+  // Browse by letter (Spec 005). Proposed copy.
+  browse: "Browse A to Zh",
+  browseNote: "Filed the Albanian way: dh, gj, sh and the other paired letters are letters of their own.",
+  browseBy: "Browse by",
+  byTitle: "Titles",
+  byAuthor: "Authors",
+  chooseLetter: "Choose a letter",
 };

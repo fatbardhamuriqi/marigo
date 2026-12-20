@@ -1,5 +1,6 @@
 import { catalog, curations, originLabel, type CatalogBook, type Curation } from "@/content/catalog";
 import { fold, matchesAll, queryWords } from "./core";
+import { compareSq, fileUnder } from "./letters";
 
 /*
  * The header search's index (Spec 004, D37): titles, authors, forms, literary
@@ -30,3 +31,34 @@ export function search(query: string): SearchResults {
     shelves: shelves.filter((s) => matchesAll(words, s.all)).map((s) => s.curation),
   };
 }
+
+/*
+ * Browse by letter (Spec 005): every title under its first letter, and every
+ * author under the first letter of their surname, filed and sorted the Albanian
+ * way. Authors list their books; there are no author pages (D44).
+ */
+export type AuthorEntry = { name: string; /** "Kadare, Ismail"; a single name as written. */ filed: string; books: CatalogBook[] };
+export type Browse = { titles: Map<string, CatalogBook[]>; authors: Map<string, AuthorEntry[]> };
+
+function group<T>(items: T[], letterOf: (t: T) => string) {
+  const map = new Map<string, T[]>();
+  for (const item of items) {
+    const l = letterOf(item);
+    if (l) map.set(l, [...(map.get(l) ?? []), item]);
+  }
+  return map;
+}
+
+const byTitle = (a: CatalogBook, b: CatalogBook) => compareSq(a.title, b.title);
+const authorEntries = [...group(catalog, (b) => b.author)].map(([name, books]): AuthorEntry => {
+  // The surname is the last word of the name as the catalogue gives it (pending O-1).
+  const parts = name.trim().split(/\s+/);
+  const surname = parts.at(-1)!;
+  return { name, filed: parts.length > 1 ? `${surname}, ${parts.slice(0, -1).join(" ")}` : name, books: books.sort(byTitle) };
+});
+
+export const browse: Browse = {
+  titles: group([...catalog].sort(byTitle), (b) => fileUnder(b.title, b.titleLang)),
+  // Author names are Albanian, so they are read with Albanian digraphs.
+  authors: group(authorEntries.sort((a, b) => compareSq(a.filed, b.filed)), (a) => fileUnder(a.filed, "sq")),
+};

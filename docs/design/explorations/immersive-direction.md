@@ -255,7 +255,7 @@ Content rules still apply: no invented biographies, quotations or cultural claim
   - letters are found greedily (a matching pair is one letter). Right for almost every word; a pair meeting inside a compound would be miscounted. Albanian sorting relies on the browser's collation data; here it runs at build time, so only Node's is tested.
 - **Where to use it, in order of value:**
   1. Search, when it exists: the ë/ç insert buttons, plus matching that treats e as ë and c as ç ("endrrave" still finds *Pallati i ëndrrave*);
-  2. A browse-by-letter index on a future catalogue or authors page, filed the Albanian way;
+  2. A browse-by-letter index on a future catalogue or authors page, filed the Albanian way. **Shipped 2026-12-20 in the search panel** ([Spec 005](../../specs/005-browse-by-letter.md)), titles and authors, sorted by our own alphabet table rather than `Intl.Collator("sq")`;
   3. Book pages (Spec 003): on a title with ë, the dots drop once as the page opens;
   4. A 404 or empty result, with the hero pair as its picture.
 
@@ -317,3 +317,4 @@ Content rules still apply: no invented biographies, quotations or cultural claim
 - 2026-12-19: E3 (two dots and a tail) prototyped at `/lab/letters`; digraphs, browse by letter and Albanian letter counting added; uses ranked; 404 prototype with search at `/lab/lost`.
 - 2026-12-19: E4 (printed matter) prototyped at `/lab/print`, with paint and scroll costs measured. Owner: keep in the lab, ship nothing now.
 - 2026-12-19: E1 shipped as Look inside on the shelf (Spec 003, D34, then D35: opened in place on the shelf).
+- 2026-12-20: E3 browse by letter shipped in the header search panel (Spec 005, M006): titles and authors.

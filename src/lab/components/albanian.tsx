@@ -7,12 +7,12 @@
  * a word boundary inside a compound would be miscounted (to check with real data).
  */
 
-/** The 36 letters in alphabetical order (capital forms). */
-export const ALPHABET = ["A", "B", "C", "Ç", "D", "Dh", "E", "Ë", "F", "G", "Gj", "H", "I", "J", "K", "L", "Ll", "M", "N", "Nj", "O", "P", "Q", "R", "Rr", "S", "Sh", "T", "Th", "U", "V", "X", "Xh", "Y", "Z", "Zh"];
+import { ALPHABET, LETTER } from "@/components/search/letters";
+
+/** The 36 letters (shared with browse by letter in the search panel, Spec 005). */
+export { ALPHABET };
 
 export const DIGRAPHS = ALPHABET.filter((l) => l.length === 2);
-
-const LETTER = /dh|gj|ll|nj|rr|sh|th|xh|zh|./giu;
 
 export type Token = { text: string; kind: "digraph" | "mark" | "plain" };
 

@@ -78,7 +78,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | E-06 | `CatalogSearch` is a Client Component: the 404's search over the sample catalogue, entirely in the browser; nothing typed leaves the page. *(Spec 003, D28, M004.)* | **Accepted** (owner, D28, 2026-12-19) |
 | E-07 | `BookLink`, `MorphBook` and `MorphTarget` (one client module): they set a book's view-transition name only on the book being opened, so the transition never sees two books with one name. Found necessary in M004: featured and related books are server-rendered. *(Spec 003, D31.)* | **Accepted** (owner, D31, 2026-12-19) |
 | E-08 | `OpenBook`, loaded lazily by the shelf, is a Client Component: a book whose pages turn by drag, click and keys, written to CSS variables without React state per frame. The shelf (E-03) owns which book is open and its page. *(Spec 003, D35, M004.)* | **Accepted** (owner, D35, 2026-12-19) |
-| E-09 | `SearchPanel`, loaded lazily by `SiteNav`, is a Client Component: the header search's dialog, field, insert buttons and results, all in the browser. *(Spec 004, D36, M005.)* | **Accepted** (owner, D36, 2026-12-19) |
+| E-09 | `SearchPanel`, loaded lazily by `SiteNav`, is a Client Component: the header search's dialog, field, insert buttons and results, all in the browser; also browse by letter (Spec 005, RD-1). *(Spec 004, D36, M005; Spec 005, M006.)* | **Accepted** (owner, D36, 2026-12-19) |
 
 ## Approved amendments (take effect with M003)
 
@@ -163,3 +163,4 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19 (D35): R-BP-05 and E-08 reworded: the book opens on the shelf itself; the dialog is gone.
 - 2026-12-19: RC-1 and RC-2 approved for header search (Spec 004, D36); they take effect with M005.
 - 2026-12-19 (M005): RC-1 and RC-2 applied; E-09 recorded.
+- 2026-12-20 (M006): E-09 also covers browse by letter (Spec 005, RD-1).

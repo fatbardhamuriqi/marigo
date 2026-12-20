@@ -252,3 +252,129 @@
 .field::-webkit-search-cancel-button {
   appearance: none;
 }
+
+/*
+ * Browse by letter (Spec 005): a Titles/Authors switch, the 36-letter strip
+ * (44px keys; letters that file nothing stay in place, greyed and disabled)
+ * and the chosen letter, large in accent, beside its list.
+ */
+.browse {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-foreground);
+}
+.browseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.browseHead .group {
+  margin: 0;
+}
+.browseNote {
+  max-width: 40rem;
+  color: var(--color-muted);
+}
+.views {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  border-radius: 999px;
+}
+.view {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.view[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+/* Column counts divide 36, so the alphabet always ends on a full row. */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+@media (min-width: 480px) {
+  .strip {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+@media (min-width: 640px) {
+  .strip {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .strip {
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+  }
+}
+.letter {
+  min-height: 2.75rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.letter:hover:not(:disabled, [aria-pressed="true"]),
+.view:hover:not([aria-pressed="true"]) {
+  background: color-mix(in oklab, var(--color-foreground) 8%, transparent);
+}
+.letter[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+/* Disabled controls are exempt from contrast minimums; these stay readable all the same. */
+.letter:disabled {
+  color: color-mix(in oklab, var(--color-foreground) 45%, var(--color-surface-light));
+  cursor: default;
+}
+.letterPanel {
+  display: grid;
+  gap: 1rem 2.5rem;
+  align-items: start;
+  padding-top: 1rem;
+}
+@media (min-width: 768px) {
+  .letterPanel {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+.bigLetter {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 2rem + 5vw, 8rem);
+  line-height: 0.85;
+  color: var(--color-accent);
+}
+.author {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter,
+  .view {
+    transition:
+      background-color var(--dur-1) ease,
+      color var(--dur-1) ease;
+  }
+  /* The chosen letter rises into place; its list appears without animation, like results. */
+  .bigLetter {
+    animation: letter-in var(--dur-2) var(--ease-out) both;
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+}
