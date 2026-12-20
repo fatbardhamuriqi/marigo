@@ -1,20 +1,21 @@
 import { authorIndex, booksFor } from "@/content/catalog";
-import { authors, sectionIds } from "@/content/home";
+import { sectionIds } from "@/content/home";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { plural } from "@/i18n/format";
 import { BookIndex } from "../index/BookIndex";
 import { SectionHeading } from "../SectionHeading";
-
-const plural = (n: number, unit: { one: string; other: string }) => `${n} ${n === 1 ? unit.one : unit.other}`;
 
 /**
  * Authors (Spec 002, section 6; RA-5): an index generated from the sample
  * catalogue. Each name shows its book count and sample titles as visible text.
  * No biographies or portraits (R-HP-05). Rows are not interactive.
  */
-export function FeaturedAuthors() {
+export function FeaturedAuthors({ lang, t: authors }: { lang: Locale; t: Dictionary["home"]["authors"] }) {
   const items = authorIndex.map((a) => ({
     id: a.id,
     label: a.label,
-    count: plural(a.slugs.length, authors.unit),
+    count: plural(lang, a.slugs.length, authors.count),
     slugs: a.slugs,
     titles: booksFor(a.slugs).map((b) => ({ text: b.title, lang: b.titleLang })),
   }));

@@ -1,4 +1,5 @@
-import { about, sectionIds } from "@/content/home";
+import { sectionIds } from "@/content/home";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Eyebrow } from "../Eyebrow";
 import styles from "./About.module.css";
 
@@ -15,7 +16,7 @@ function Inked({ text }: { text: string }) {
  * Our story (Spec 002, section 7). The owner's eyebrow, heading and four paragraphs,
  * with the decorative "Marigo/na" name moment between heading and text.
  */
-export function About() {
+export function About({ t: about }: { t: Dictionary["home"]["about"] }) {
   return (
     <section id={sectionIds.about} aria-labelledby="about-heading" className={styles.story}>
       <div className={styles.inner}>

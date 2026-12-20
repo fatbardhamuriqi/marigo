@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useLayoutEffect, useState, useSyncExternalStore, ViewTransition, type ReactNode } from "react";
+import { paths } from "@/i18n/paths";
+import { useLang } from "@/i18n/useLang";
 import { morphName } from "./transitions";
 
 /*
@@ -75,8 +77,9 @@ export function MorphBook({ slug, armed, children }: { slug: string; armed: bool
  */
 export function BookLink({ slug, book, children, className }: { slug: string; book: ReactNode; children?: ReactNode; className?: string }) {
   const { armed, arm } = useMorph();
+  const lang = useLang();
   return (
-    <Link href={`/books/${slug}`} prefetch transitionTypes={["nav-forward"]} onClick={arm} className={className}>
+    <Link href={paths.book(lang, slug)} prefetch transitionTypes={["nav-forward"]} onClick={arm} className={className}>
       <MorphBook slug={slug} armed={armed}>
         {book}
       </MorphBook>

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { getBook, stackOffsets } from "@/content/catalog";
-import { hero } from "@/content/home";
+import { heroBooks, sectionIds } from "@/content/home";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Book3D } from "../books/Book3D";
 import { Tilt } from "../books/Tilt";
 import { ButtonLink } from "../ButtonLink";
@@ -10,16 +11,16 @@ import styles from "./Hero.module.css";
 const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 /** The books set into the headline (Spec 002, section 2). */
-const standing = getBook("pallati-i-endrrave")!;
-const stacked = [getBook("vargjet-e-lira")!, getBook("kronike-ne-gur")!];
+const standing = getBook(heroBooks.standing)!;
+const stacked = heroBooks.stacked.map((s) => getBook(s)!);
 
 /**
- * Typeset hero (Spec 002, section 2; RA-2). The headline is the owner's copy from
- * src/content/home.ts. Assistive technology gets it as plain text; the visual
+ * Typeset hero (Spec 002, section 2; RA-2). The headline comes from the dictionary
+ * (Spec 006). Assistive technology gets it as plain text; the visual
  * composition, with books set in like glyphs, is aria-hidden. The composition
  * needs the four-word headline; any other copy falls back to plain type.
  */
-export function Hero() {
+export function Hero({ t: hero }: { t: Dictionary["home"]["hero"] }) {
   const words = hero.heading.split(" ");
   const offsets = stackOffsets(stacked);
 
@@ -73,9 +74,9 @@ export function Hero() {
           <div className={`${styles.foot} ${styles.rise}`} style={css({ "--d": "220ms" })}>
             <p className="max-w-[34rem] text-lead text-muted">{hero.body}</p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={hero.primaryAction.href}>{hero.primaryAction.label}</ButtonLink>
-              <ButtonLink href={hero.secondaryAction.href} variant="secondary">
-                {hero.secondaryAction.label}
+              <ButtonLink href={`#${sectionIds.shelf}`}>{hero.primaryAction}</ButtonLink>
+              <ButtonLink href={`#${sectionIds.about}`} variant="secondary">
+                {hero.secondaryAction}
               </ButtonLink>
             </div>
           </div>

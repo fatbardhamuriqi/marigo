@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { geometry, langLabel, originLabel, type CatalogBook } from "@/content/catalog";
+import { eraLabel, formLabel, geometry, langLabel, originLabel, type CatalogBook } from "@/content/catalog";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { fill } from "@/i18n/format";
 import { GeneratedCover, Motif } from "../books/Book3D";
 import "./open-book.css";
 
@@ -30,12 +33,17 @@ const STRIPS = 7;
 
 export default function OpenBook({
   book,
+  lang,
+  labels,
   k,
   onTurn,
   onEscape,
   pageWidth,
 }: {
   book: CatalogBook;
+  lang: Locale;
+  /** Every word in the book, in the page's language (Spec 006). */
+  labels: Dictionary["lookInside"];
   /** Leaves turned: 0 closed … `LEAVES` (spreads.ts) at the back. */
   k: number;
   onTurn: (k: number) => void;
@@ -43,7 +51,7 @@ export default function OpenBook({
   /** Width of one page, any CSS length. */
   pageWidth: string;
 }) {
-  const leaves = makeLeaves(book);
+  const leaves = makeLeaves(book, lang, labels.pages);
   const L = leaves.length; // equals LEAVES in spreads.ts
 
   const bookRef = useRef<HTMLDivElement>(null);
@@ -177,8 +185,8 @@ export default function OpenBook({
       <div
         className="ob"
         role="group"
-        aria-roledescription="book"
-        aria-label={`${book.title} by ${book.author}, open. Arrow keys turn the pages; Escape closes it.`}
+        aria-roledescription={labels.roleBook}
+        aria-label={fill(labels.openBook, { title: book.title, author: book.author })}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -266,7 +274,7 @@ function Strips({ n, front, back }: { n: number; front: ReactNode; back: ReactNo
 
 /* ───────────── Pages ───────────── */
 
-function makeLeaves(book: CatalogBook): Leaf[] {
+function makeLeaves(book: CatalogBook, lang: Locale, t: Dictionary["lookInside"]["pages"]): Leaf[] {
   return [
     {
       rigid: true,
@@ -284,9 +292,9 @@ function makeLeaves(book: CatalogBook): Leaf[] {
       back: (
         <Page side="verso" className="ob-pg--end">
           <p className="ob-pg__small">
-            <span className="ob-pg__caps">Marigo · Look inside</span>
+            <span className="ob-pg__caps">{t.caps}</span>
             <br />
-            These pages are placeholders. Excerpts would come from the publisher, with permission.
+            {t.placeholders}
           </p>
         </Page>
       ),
@@ -299,28 +307,28 @@ function makeLeaves(book: CatalogBook): Leaf[] {
             {book.title}
           </p>
           <span className="ob-pg__rule" />
-          <p className="ob-pg__form">{book.form}</p>
+          <p className="ob-pg__form">{formLabel[book.form][lang]}</p>
           <p className="ob-pg__imprint">MARIGO</p>
         </Page>
       ),
       back: (
         <Page side="verso" className="ob-pg--end">
-          <p className="ob-pg__caps">From the Marigo catalogue</p>
+          <p className="ob-pg__caps">{t.fromCatalogue}</p>
           <dl className="ob-pg__dl">
-            <dt>Title</dt>
+            <dt>{t.title}</dt>
             <dd lang={book.titleLang}>{book.title}</dd>
-            <dt>Language</dt>
-            <dd>{langLabel[book.titleLang]}</dd>
-            <dt>Author</dt>
+            <dt>{t.language}</dt>
+            <dd>{langLabel[book.titleLang][lang]}</dd>
+            <dt>{t.author}</dt>
             <dd>{book.author}</dd>
-            <dt>Form</dt>
-            <dd>{book.form}</dd>
-            <dt>Shelf</dt>
+            <dt>{t.form}</dt>
+            <dd>{formLabel[book.form][lang]}</dd>
+            <dt>{t.shelf}</dt>
             <dd>
-              {originLabel[book.origin]} · {book.era === "classic" ? "Classic" : "Contemporary"}
+              {originLabel[book.origin][lang]} · {eraLabel[book.era][lang]}
             </dd>
           </dl>
-          <p className="ob-pg__small">Sample data, pending verification.</p>
+          <p className="ob-pg__small">{t.sampleData}</p>
         </Page>
       ),
     },
@@ -345,8 +353,8 @@ function makeLeaves(book: CatalogBook): Leaf[] {
       ),
       back: (
         <Page side="verso" className="ob-pg--end">
-          <p className="ob-pg__fin">The sample ends here.</p>
-          <p className="ob-pg__small">Close the book, or turn back.</p>
+          <p className="ob-pg__fin">{t.end}</p>
+          <p className="ob-pg__small">{t.endHint}</p>
         </Page>
       ),
     },

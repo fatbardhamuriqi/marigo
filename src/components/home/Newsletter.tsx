@@ -1,16 +1,17 @@
 import type { CSSProperties } from "react";
 import { getBook } from "@/content/catalog";
-import { newsletter, sectionIds } from "@/content/home";
+import { sectionIds, stampBook as stampSlug } from "@/content/home";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GeneratedCover } from "../books/Book3D";
 import styles from "./Newsletter.module.css";
 
-const stampBook = getBook("vargjet-e-lira")!;
+const stampBook = getBook(stampSlug)!;
 
 /**
  * Newsletter (Spec 002, section 9): the letter. Deliberately has no form; nothing
  * is collected, sent or stored (R-HP-06, AC2-06).
  */
-export function Newsletter() {
+export function Newsletter({ t: newsletter }: { t: Dictionary["home"]["newsletter"] }) {
   const stampVars = { "--cover-paper": stampBook.cover.paper, "--cover-ink": stampBook.cover.ink, "--cover-accent": stampBook.cover.accent } as CSSProperties;
   return (
     <section id={sectionIds.newsletter} aria-labelledby="newsletter-heading" className={styles.band}>
@@ -20,7 +21,7 @@ export function Newsletter() {
             <GeneratedCover book={stampBook} />
           </div>
           <div className={styles.postmark} aria-hidden="true">
-            <span>New York</span>
+            <span>{newsletter.postmark}</span>
           </div>
           <h2 id="newsletter-heading" className={styles.heading}>
             {newsletter.heading}

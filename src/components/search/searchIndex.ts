@@ -1,26 +1,41 @@
-import { catalog, curations, originLabel, type CatalogBook, type Curation } from "@/content/catalog";
+import { catalog, eraLabel, formLabel, langLabel, originLabel, type CatalogBook } from "@/content/catalog";
+import { curationIds, curationsIn, curationWords, type Curation } from "@/content/curations";
+import type { Locale } from "@/i18n/config";
 import { fold, matchesAll, queryWords } from "./core";
 import { compareSq, fileUnder } from "./letters";
 
 /*
  * The header search's index (Spec 004, D37): titles, authors, forms, literary
  * context and curation names. Built once, in the lazily loaded search chunk, so
- * the catalogue never travels with every page.
+ * the catalogue never travels with every page. Labels are indexed in every
+ * language, whichever the page is in: "poetry" and "poezi" both match (Spec 006).
  */
+const every = (l: Record<Locale, string>) => Object.values(l);
 const books = catalog.map((book) => ({
   book,
   title: fold(book.title),
   author: fold(book.author),
-  all: fold([book.title, book.author, book.form, originLabel[book.origin], ...curations.filter((c) => c.slugs.includes(book.slug)).map((c) => `${c.label} ${c.short}`)].join(" ")),
+  all: fold(
+    [
+      book.title,
+      book.author,
+      ...every(formLabel[book.form]),
+      ...every(originLabel[book.origin]),
+      ...every(eraLabel[book.era]),
+      ...every(langLabel[book.titleLang]),
+      ...curationIds.filter((id) => curationsIn("en").find((c) => c.id === id)?.slugs.includes(book.slug)).flatMap(curationWords),
+    ].join(" "),
+  ),
 }));
-const shelves = curations.map((curation) => ({ curation, all: fold(`${curation.label} ${curation.short}`) }));
+const shelves = curationIds.map((id) => ({ id, all: fold(curationWords(id).join(" ")) }));
 
 export type SearchResults = { words: string[]; books: CatalogBook[]; shelves: Curation[] };
 
-/** Books whose title matches come first, then author matches, then the rest, each in catalogue order. */
-export function search(query: string): SearchResults {
+/** Books whose title matches come first, then author matches, then the rest, each in catalogue order. Shelves come in the page's language. */
+export function search(query: string, lang: Locale): SearchResults {
   const words = queryWords(query);
   const rank = (e: (typeof books)[number]) => (matchesAll(words, e.title) ? 0 : matchesAll(words, e.author) ? 1 : 2);
+  const matched = new Set(shelves.filter((s) => matchesAll(words, s.all)).map((s) => s.id));
   return {
     words,
     books: books
@@ -28,7 +43,7 @@ export function search(query: string): SearchResults {
       .map((e, i) => ({ e, i, r: rank(e) }))
       .sort((a, b) => a.r - b.r || a.i - b.i)
       .map(({ e }) => e.book),
-    shelves: shelves.filter((s) => matchesAll(words, s.all)).map((s) => s.curation),
+    shelves: curationsIn(lang).filter((c) => matched.has(c.id)),
   };
 }
 

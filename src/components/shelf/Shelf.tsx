@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { booksFor, catalog, geometry, originLabel, type CatalogBook, type Curation } from "@/content/catalog";
+import { booksFor, catalog, formLabel, geometry, originLabel, type CatalogBook } from "@/content/catalog";
+import type { Curation } from "@/content/curations";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { paths } from "@/i18n/paths";
+import { plural, type PluralForms } from "@/i18n/format";
+import { useLang } from "@/i18n/useLang";
 import { MorphBook, useMorph } from "../book/BookLink";
-import { LEAVES, SPREADS } from "../openbook/spreads";
+import { LEAVES } from "../openbook/spreads";
 import { Book3D } from "../books/Book3D";
 import { SHELF_CURATION_EVENT } from "./events";
 import styles from "./Shelf.module.css";
@@ -73,14 +78,21 @@ export function Shelf({
 }: {
   curations: Curation[];
   header: ReactNode;
+  /** Every word the shelf shows, in the page's language (Spec 006). */
   labels: {
     viewAsList: string;
     sampleNotice: string;
+    curations: string;
+    previousBook: string;
+    nextBook: string;
+    /** The tab's book count, read aloud. */
+    count: PluralForms;
     open: string;
-    lookInside: { group: string; previous: string; next: string; close: string; note: string };
+    lookInside: Dictionary["lookInside"];
   };
   bookWidth?: string;
 }) {
+  const lang = useLang();
   const [curationId, setCurationId] = useState(curations[0].id);
   const [selected, setSelected] = useState(0);
   const [focusIndex, setFocusIndex] = useState(0);
@@ -212,7 +224,7 @@ export function Shelf({
       {header}
 
       <div className={styles.bar}>
-        <div role="tablist" aria-label="Curations" className={styles.tabs}>
+        <div role="tablist" aria-label={labels.curations} className={styles.tabs}>
           {curations.map((c, i) => (
             <button
               key={c.id}
@@ -228,9 +240,8 @@ export function Shelf({
             >
               {c.label}
               <span className={styles.count}>
-                <span className="sr-only">, </span>
-                {c.slugs.length}
-                <span className="sr-only"> books</span>
+                <span className="sr-only">, {plural(lang, c.slugs.length, labels.count)}</span>
+                <span aria-hidden="true">{c.slugs.length}</span>
               </span>
             </button>
           ))}
@@ -245,11 +256,11 @@ export function Shelf({
           <ul className={styles.list}>
             {books.map((b) => (
               <li key={b.slug} className={styles.listItem}>
-                <Link href={`/books/${b.slug}`} prefetch transitionTypes={["nav-forward"]} lang={b.titleLang} className={styles.listTitle}>
+                <Link href={paths.book(lang, b.slug)} prefetch transitionTypes={["nav-forward"]} lang={b.titleLang} className={styles.listTitle}>
                   {b.title}
                 </Link>
                 <span className="text-muted">{b.author}</span>
-                <span className={styles.listForm}>{b.form}</span>
+                <span className={styles.listForm}>{formLabel[b.form][lang]}</span>
               </li>
             ))}
           </ul>
@@ -323,7 +334,7 @@ export function Shelf({
                       {openSlug === b.slug && (
                         <div className={styles.openBook} style={{ "--pw": `calc(${bookWidth} * ${bg.scale.toFixed(3)})` } as CSSProperties}>
                           <Suspense fallback={null}>
-                            <OpenOnShelf store={pages} book={b} onEscape={() => closeBook(true)} pageWidth={`calc(${bookWidth} * ${bg.scale.toFixed(3)})`} />
+                            <OpenOnShelf store={pages} book={b} labels={labels.lookInside} onEscape={() => closeBook(true)} pageWidth={`calc(${bookWidth} * ${bg.scale.toFixed(3)})`} />
                           </Suspense>
                         </div>
                       )}
@@ -338,7 +349,7 @@ export function Shelf({
                 {current && (
                   <>
                     <p className="text-eyebrow font-semibold text-accent uppercase">
-                      {current.form} · {originLabel[current.origin]} · {curation.label}
+                      {formLabel[current.form][lang]} · {originLabel[current.origin][lang]} · {curation.label}
                     </p>
                     <p lang={current.titleLang} className={styles.title}>
                       {current.title}
@@ -353,7 +364,7 @@ export function Shelf({
                     <PageControls store={pages} labels={labels.lookInside} onClose={() => closeBook(true)} />
                   )}
                   <Link
-                    href={`/books/${current.slug}`}
+                    href={paths.book(lang, current.slug)}
                     prefetch
                     transitionTypes={["nav-forward"]}
                     onClick={() => {
@@ -384,7 +395,7 @@ export function Shelf({
                   className={styles.arrow}
                   onClick={() => choose(Math.max(selected - 1, 0), openSlug !== null)}
                   disabled={selected === 0}
-                  aria-label="Previous book"
+                  aria-label={labels.previousBook}
                 >
                   ←
                 </button>
@@ -393,7 +404,7 @@ export function Shelf({
                   className={styles.arrow}
                   onClick={() => choose(Math.min(selected + 1, books.length - 1), openSlug !== null)}
                   disabled={selected === books.length - 1}
-                  aria-label="Next book"
+                  aria-label={labels.nextBook}
                 >
                   →
                 </button>
@@ -412,9 +423,22 @@ export function Shelf({
 }
 
 /** The open book on the shelf; the only part that re-renders when a page turns. */
-function OpenOnShelf({ store, book, onEscape, pageWidth }: { store: PageStore; book: CatalogBook; onEscape: () => void; pageWidth: string }) {
+function OpenOnShelf({
+  store,
+  book,
+  labels,
+  onEscape,
+  pageWidth,
+}: {
+  store: PageStore;
+  book: CatalogBook;
+  labels: Dictionary["lookInside"];
+  onEscape: () => void;
+  pageWidth: string;
+}) {
   const k = usePage(store);
-  return <OpenBook book={book} k={k} onTurn={store.set} onEscape={onEscape} pageWidth={pageWidth} />;
+  const lang = useLang();
+  return <OpenBook book={book} lang={lang} labels={labels} k={k} onTurn={store.set} onEscape={onEscape} pageWidth={pageWidth} />;
 }
 
 /** Previous and next pages, the spread being shown, and "Close the book". */
@@ -424,7 +448,7 @@ function PageControls({
   onClose,
 }: {
   store: PageStore;
-  labels: { group: string; previous: string; next: string; close: string };
+  labels: Dictionary["lookInside"];
   onClose: () => void;
 }) {
   const k = usePage(store);
@@ -437,7 +461,7 @@ function PageControls({
         <span className={styles.pageCount}>
           {k + 1}/{LEAVES + 1}
         </span>{" "}
-        {SPREADS[k]}
+        {labels.spreads[k]}
       </p>
       <button type="button" className={styles.pageBtn} onClick={() => store.set(Math.min(LEAVES, k + 1))} disabled={k === LEAVES} aria-label={labels.next}>
         →

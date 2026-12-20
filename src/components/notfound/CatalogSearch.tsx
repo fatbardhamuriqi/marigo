@@ -3,21 +3,18 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import type { TitleLang } from "@/content/catalog";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { fill, plural } from "@/i18n/format";
+import { paths } from "@/i18n/paths";
+import { useLang } from "@/i18n/useLang";
 import { fold, matchesAll, queryWords } from "../search/core";
 import { INSERT_LETTERS, useLetterInsert } from "../search/useLetterInsert";
 import styles from "./NotFound.module.css";
 
-type Copy = {
-  label: string;
-  placeholder: string;
-  suggestions: string[];
-  hint: string;
-  none: string;
-  noneEnd: string;
-  privacy: string;
-};
+/** The words it shows, in the page's language (Spec 006): the header search's, with the 404's own label and placeholder. */
+type Copy = Pick<Dictionary["search"], "label" | "placeholder" | "suggestions" | "hint" | "none" | "privacy" | "try" | "or" | "insert" | "insertGroup" | "count">;
 
-/** The fields the search needs, passed from the server so the catalogue module stays out of this bundle. */
+/** The fields the search needs, passed from the server (form already in the page's language) so the catalogue module stays out of this bundle. */
 export type SearchBook = { slug: string; title: string; titleLang: TitleLang; author: string; form: string };
 
 const MAX = 60;
@@ -34,6 +31,7 @@ const MAX = 60;
  */
 export function CatalogSearch({ books, copy }: { books: SearchBook[]; copy: Copy }) {
   const [q, setQ] = useState("");
+  const lang = useLang();
   const id = useId();
   const { input, insert, remember } = useLetterInsert(q, setQ, MAX);
 
@@ -61,9 +59,9 @@ export function CatalogSearch({ books, copy }: { books: SearchBook[]; copy: Copy
           onBlur={remember}
           className={styles.input}
         />
-        <div className={styles.keys} role="group" aria-label="Insert a letter">
+        <div className={styles.keys} role="group" aria-label={copy.insertGroup}>
           {INSERT_LETTERS.map((ch) => (
-            <button key={ch} type="button" className={styles.letterKey} onClick={() => insert(ch)} aria-label={`Insert ${ch}`}>
+            <button key={ch} type="button" className={styles.letterKey} onClick={() => insert(ch)} aria-label={fill(copy.insert, { letter: ch })}>
               {ch}
             </button>
           ))}
@@ -72,10 +70,10 @@ export function CatalogSearch({ books, copy }: { books: SearchBook[]; copy: Copy
 
       {words.length === 0 && (
         <p className={styles.try}>
-          Try{" "}
+          {copy.try}{" "}
           {copy.suggestions.map((s, i) => (
             <span key={s}>
-              {i > 0 && (i === copy.suggestions.length - 1 ? " or " : ", ")}
+              {i > 0 && (i === copy.suggestions.length - 1 ? ` ${copy.or} ` : ", ")}
               <button type="button" lang="sq" className={styles.chip} onClick={() => setQ(s)}>
                 {s}
               </button>
@@ -86,18 +84,16 @@ export function CatalogSearch({ books, copy }: { books: SearchBook[]; copy: Copy
       )}
 
       <p className="sr-only" role="status">
-        {words.length ? `${results.length} ${results.length === 1 ? "book" : "books"} found` : ""}
+        {words.length ? plural(lang, results.length, copy.count.books) : ""}
       </p>
 
       {words.length > 0 && results.length === 0 && (
-        <p className={styles.none}>
-          {copy.none} <q lang="sq">{q.trim()}</q> {copy.noneEnd}
-        </p>
+        <p className={styles.none}>{fill(copy.none, { query: q.trim() })}</p>
       )}
       {results.length > 0 && (
         <ul className={styles.results}>
           {results.map((b) => (
-            <Result key={b.slug} book={b} />
+            <Result key={b.slug} book={b} href={paths.book(lang, b.slug)} />
           ))}
         </ul>
       )}
@@ -107,10 +103,10 @@ export function CatalogSearch({ books, copy }: { books: SearchBook[]; copy: Copy
   );
 }
 
-function Result({ book }: { book: SearchBook }) {
+function Result({ book, href }: { book: SearchBook; href: string }) {
   return (
     <li>
-      <Link href={`/books/${book.slug}`} className={styles.result}>
+      <Link href={href} className={styles.result}>
         <span lang={book.titleLang} className={styles.resultTitle}>
           {book.title}
         </span>

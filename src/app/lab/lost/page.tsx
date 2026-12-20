@@ -1,10 +1,10 @@
 import { ButtonLink } from "@/components/ButtonLink";
-import { catalog } from "@/content/catalog";
+import { catalog, formLabel } from "@/content/catalog";
 import { CatalogSearch, LostPair, type SearchBook } from "@/lab/components/Lost";
 
 export const metadata = { title: "Page not found" };
 
-const books: SearchBook[] = catalog.map(({ slug, title, titleLang, author, form }) => ({ slug, title, titleLang, author, form }));
+const books: SearchBook[] = catalog.map(({ slug, title, titleLang, author, form }) => ({ slug, title, titleLang, author, form: formLabel[form].en }));
 
 /**
  * EXPLORATION E3 — a 404 page, shown in the lab so it can be judged before the

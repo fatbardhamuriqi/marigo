@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import styles from "./NotFound.module.css";
 
 type Key = "e" | "c";
@@ -13,7 +14,7 @@ type Key = "e" | "c";
  * The letters are decorative; the buttons carry the names. Reduced motion: the
  * marks lie still and return instantly.
  */
-export function LostLetters() {
+export function LostLetters({ labels }: { labels: Dictionary["notFound"]["letters"] }) {
   const [found, setFound] = useState({ e: false, c: false });
   const [bump, setBump] = useState({ e: 0, c: 0 });
 
@@ -23,8 +24,8 @@ export function LostLetters() {
   };
 
   const letters: { k: Key; char: string; part: "dots" | "tail"; put: string; play: string }[] = [
-    { k: "e", char: "ë", part: "dots", put: "Put the dots back on the ë", play: "Make the dots of ë jump" },
-    { k: "c", char: "ç", part: "tail", put: "Put the tail back on the ç", play: "Make the tail of ç swing" },
+    { k: "e", char: "ë", part: "dots", put: labels.putDots, play: labels.playDots },
+    { k: "c", char: "ç", part: "tail", put: labels.putTail, play: labels.playTail },
   ];
 
   return (

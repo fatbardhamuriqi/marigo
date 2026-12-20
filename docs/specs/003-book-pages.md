@@ -31,7 +31,7 @@ All of it, unless a row below says otherwise:
 |-------|------|-----------|
 | `/` | The homepage (Spec 002), with the entry points below | Static, unchanged |
 | `/books/[slug]` | One page per catalogue book. `slug` is the catalogue's ASCII slug, e.g. `/books/pallati-i-endrrave` (D23) | Static: all 17 prerendered with `generateStaticParams`. An unknown slug calls `notFound()` |
-| Any unknown address | The 404 page (D27) | `src/app/not-found.tsx`, inside the root layout (header and footer), HTTP status 404 |
+| Any unknown address | The 404 page (D27) | `src/app/not-found.tsx`, inside the root layout (header and footer), HTTP status 404. *Since M007 (Spec 006): `src/app/[lang]/not-found.tsx`, in the address's language; status 200 with `noindex` (Spec 006, D56, accepted 2026-12-20; revisit with hosting)* |
 
 **Confirmed** (Next.js 16 docs, `node_modules/next/dist/docs`):
 
@@ -378,3 +378,5 @@ The owner approved all recommendations ("approve all").
 - 2026-12-19: **D34** (owner): Look inside on the homepage shelf, in a full-screen dialog over the shelf, keeping "Open the book →" beside it. Built from exploration E1: the open book moved into `src/components/openbook` (lab-only parts removed, colours and durations mapped to tokens) and loads lazily. AC3-29 to AC3-32 added and verified. Book pages still have no Look inside (D25).
 - 2026-12-19: **D35** (owner) replaces D34: choosing a book on the shelf opens it there, with its neighbours moved further aside; page controls under the shelf; no dialog (`LookInside` removed). AC3-29 to AC3-32 rewritten and verified; AC3-32 is a partial pass (58 fps at 4× CPU on a phone-sized screen).
 - 2026-12-19: D31–D33 **accepted** by the owner: E-07 added to the client components, the book flies forward only (the transition section amended), and 404 links load without a morph (AC3-12 amended). AC3-12 and AC3-25 now pass as amended.
+- 2026-12-20: Spec 006 (M007) moves book pages to `/{lang}/books/[slug]` and the 404 to `src/app/[lang]/not-found.tsx`; unknown addresses now return 200 with `noindex` (Spec 006, D56 proposed).
+- 2026-12-20: Spec 006 D56 **accepted** by the owner: unknown addresses show the 404 in the address's language with status 200 and `noindex` until hosting adds a 404 rule.

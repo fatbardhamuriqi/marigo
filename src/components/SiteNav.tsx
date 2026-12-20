@@ -1,7 +1,8 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import type { NavItem } from "@/content/home";
+import type { Locale } from "@/i18n/config";
+import { LanguageSwitch } from "./LanguageSwitch";
 import type { SearchCopy } from "./search/SearchPanel";
 import styles from "./SiteNav.module.css";
 
@@ -23,11 +24,27 @@ const preloadSearch = () => void import("./search/SearchPanel");
  * - Search (Spec 004, RC-2): a Search button at every width, and "/" anywhere
  *   outside a text field, open the lazily loaded search panel (E-09); closing it
  *   returns focus to whatever opened it.
+ * - Language (Spec 006, D49): the switch sits after Search from 900px and in the
+ *   menu below that. All text arrives as props, in the page's language.
  * - Motion: transform and opacity only (ADR 003); none under reduced motion.
  *   The menu's entrance animations restart each time the dialog opens, because
  *   a closed dialog is display: none.
  */
-export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; brand: ReactNode; tagline: string; search: SearchCopy & { button: string } }) {
+export function SiteNav({
+  lang,
+  items,
+  brand,
+  tagline,
+  labels,
+  search,
+}: {
+  lang: Locale;
+  items: { label: string; href: string }[];
+  brand: ReactNode;
+  tagline: string;
+  labels: { menu: string; close: string; mainNav: string; search: string; language: string };
+  search: SearchCopy;
+}) {
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -85,7 +102,7 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
         <div className="mx-auto grid h-18 w-full max-w-wide grid-cols-[1fr_auto] items-center px-4 sm:px-6 lg:px-8 min-[900px]:grid-cols-[1fr_auto_1fr]">
           {brand}
 
-          <nav aria-label="Main" className="hidden min-[900px]:block">
+          <nav aria-label={labels.mainNav} className="hidden min-[900px]:block">
             <ul className="flex items-center gap-8">
               {items.map((item) => (
                 <li key={item.href}>
@@ -109,8 +126,15 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full px-3 text-[0.9375rem] font-medium"
             >
               <span aria-hidden="true" className={styles.lens} />
-              <span className="max-[399px]:sr-only">{search.button}</span>
+              <span className="max-[399px]:sr-only">{labels.search}</span>
             </button>
+            <LanguageSwitch
+              lang={lang}
+              label={labels.language}
+              show="other"
+              className="hidden min-[900px]:block"
+              linkClassName="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[0.9375rem] font-medium underline-offset-4 hover:underline"
+            />
             <button
               ref={menuButton}
               type="button"
@@ -118,7 +142,7 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
               onClick={() => dialog.current?.showModal()}
               className="inline-flex min-h-11 items-center gap-3 rounded-full px-3 text-[0.9375rem] font-medium min-[900px]:hidden"
             >
-              Menu
+              {labels.menu}
               <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
                 <span className="h-px w-full bg-foreground" />
                 <span className="h-px w-full bg-foreground" />
@@ -130,7 +154,7 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
 
       <dialog
         ref={dialog}
-        aria-label="Menu"
+        aria-label={labels.menu}
         onClose={() => menuButton.current?.focus()}
         className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-accent-strong p-0 text-on-accent animate-menu-in backdrop:bg-transparent motion-reduce:animate-none"
       >
@@ -140,10 +164,10 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
               Marigo
             </span>
             <button type="button" onClick={close} className="inline-flex min-h-11 items-center rounded-full px-3 text-[0.9375rem] font-medium focus-visible:outline-on-accent">
-              Close
+              {labels.close}
             </button>
           </div>
-          <nav aria-label="Main" className="self-center">
+          <nav aria-label={labels.mainNav} className="self-center">
             <ul className="grid gap-1">
               {items.map((item, i) => (
                 <li key={item.href} className="animate-rise motion-reduce:animate-none" style={{ animationDelay: `calc(160ms + ${i} * var(--stagger-2))` } as CSSProperties}>
@@ -158,7 +182,15 @@ export function SiteNav({ items, brand, tagline, search }: { items: NavItem[]; b
               ))}
             </ul>
           </nav>
-          <p className="text-sm text-on-accent/85">{tagline}</p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <p className="text-sm text-on-accent/85">{tagline}</p>
+            <LanguageSwitch
+              lang={lang}
+              label={labels.language}
+              show="other"
+              linkClassName="inline-flex min-h-11 items-center rounded-full border border-on-accent/40 px-4 text-[0.9375rem] font-medium focus-visible:outline-on-accent"
+            />
+          </div>
         </div>
       </dialog>
 

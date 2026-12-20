@@ -2,7 +2,7 @@
 
 - **Status:** Approved for prototype implementation (M002), amended for homepage v2 (RA-1 to RA-9, applied in M003) and for book pages (RB-1 to RB-4, applied in M004). This is not approval of a production architecture or the final brand identity.
 - **Date:** 2026-12-16 (reconciled in the M002 review)
-- **Scope:** The homepage, the sample book pages and the 404 page, for the discovery prototype. Requirements for a catalog, site search and author pages will be added in later revisions.
+- **Scope:** The homepage, the sample book pages and the 404 page, in Albanian and English (Spec 006), for the discovery prototype. Requirements for a catalog, site search and author pages will be added in later revisions.
 - **Related:**
   - [Vision](vision.md)
   - [Design system v0.1](../design/design-system.md), the source of visual values
@@ -27,14 +27,14 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | R-HP-05 | Authors is an index generated from the sample catalogue: each name with its book count and sample titles as visible text. No biographies or portraits. *(Amended by RA-5, M003 step 6.)* |
 | R-HP-06 | The newsletter section says it is coming soon and collects, sends or stores nothing. |
 | R-HP-07 | The footer contains only the tagline, positioning, grouped navigation of implemented links, a visible prototype / not-open-for-orders notice, the copyright and an oversized decorative wordmark (`aria-hidden`; the accessible wordmark is in the header). It has no invented social profiles, addresses, contact or customer-care details. *(Amended by RA-6, M003 step 2.)* |
-| R-HP-08 | Albanian book titles render correctly (ë, ç) and are marked `lang="sq"`. The page language is English. |
+| R-HP-08 | Albanian book titles render correctly (ë, ç). Every title is marked with its own language. The page language is the language of the address (`sq` or `en`). *(Amended by RE-2, M007.)* |
 
 ### Navigation
 
 | ID | Requirement |
 | -- | ----------- |
 | R-HP-09 | The header navigation is Shop, Authors, Journal and About. Every navigation link and call to action leads to a section on the homepage or to a book page. Section links are written `/#…` so they work from every page. *(Amended by RB-2, M004.)* |
-| R-HP-10 | There is no cart, account or language-selector control, working or otherwise. A search control appears in the header (Spec 004). *(Amended by RC-1, M005.)* |
+| R-HP-10 | There is no cart or account control, working or otherwise. A search control appears in the header (Spec 004), and a language switch in the header, menu and footer (Spec 006). *(Amended by RC-1, M005, and RE-1, M007.)* |
 
 ### Experience
 
@@ -60,7 +60,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 
 | ID | Requirement |
 | -- | ----------- |
-| R-BP-01 | Every book in the sample catalogue has a static page at `/books/[slug]` showing only catalogue data: title (with its language), author, form, original language, literary context, the curations it sits in, and up to four related books. A description appears only when supplied by the owner or a publisher, with its source. |
+| R-BP-01 | Every book in the sample catalogue has a static page at `/{lang}/books/[slug]` (`/books/[slug]` redirects; Spec 006, RE-3) showing only catalogue data: title (with its language), author, form, original language, literary context, the curations it sits in, and up to four related books. A description appears only when supplied by the owner or a publisher, with its source. |
 | R-BP-02 | Book pages follow the honesty rules of R-HP-03 and R-HP-05: a sample notice; no prices, availability, purchase controls or placeholders for them; no invented descriptions, quotations, years or biographies. |
 | R-BP-03 | Opening a book from the homepage carries the book into its page (the shelf → page transition) within Motion System v0.1; reduced motion makes it instant, and browser history navigation never animates. |
 | R-BP-04 | Unknown addresses show a 404 page in the site's design, inside the site header and footer, with `noindex`. |
@@ -79,6 +79,7 @@ Replace the default scaffold with a polished, responsive, editorial homepage. In
 | E-07 | `BookLink`, `MorphBook` and `MorphTarget` (one client module): they set a book's view-transition name only on the book being opened, so the transition never sees two books with one name. Found necessary in M004: featured and related books are server-rendered. *(Spec 003, D31.)* | **Accepted** (owner, D31, 2026-12-19) |
 | E-08 | `OpenBook`, loaded lazily by the shelf, is a Client Component: a book whose pages turn by drag, click and keys, written to CSS variables without React state per frame. The shelf (E-03) owns which book is open and its page. *(Spec 003, D35, M004.)* | **Accepted** (owner, D35, 2026-12-19) |
 | E-09 | `SearchPanel`, loaded lazily by `SiteNav`, is a Client Component: the header search's dialog, field, insert buttons and results, all in the browser; also browse by letter (Spec 005, RD-1). *(Spec 004, D36, M005; Spec 005, M006.)* | **Accepted** (owner, D36, 2026-12-19) |
+| E-10 | `LanguageSwitch` is a Client Component: it links to the same page in the other language, keeps the query and hash, and saves the choice in the `lang` cookie (Spec 006, D49, D50). Used by `SiteNav` and the footer. *(Spec 006, M007.)* | **Accepted** (owner, Spec 006, 2026-12-20) |
 
 ## Approved amendments (take effect with M003)
 
@@ -116,13 +117,25 @@ Approved on 2026-12-19 ([Spec 004](../specs/004-header-search.md), D36).
 | RC-1 | R-HP-10 | A search control may appear in the header; still no cart, account or language selector. **Applied** (M005) |
 | RC-2 | E-01 | `SiteNav` also shows the Search button, handles `/`, and lazily loads the search panel (E-09). **Applied** (M005) |
 
+## Approved amendments for language support (take effect with M007)
+
+Approved on 2026-12-20 ([Spec 006](../specs/006-language-support.md)).
+
+| ID | Requirement | Change |
+|----|-------------|--------|
+| RE-1 | R-HP-10 | A language switch appears in the header, menu and footer; still no cart or account. **Applied** (M007) |
+| RE-2 | R-HP-08 | The page language is the address's language; every title keeps its own. **Applied** (M007) |
+| RE-3 | R-BP-01 | Book pages at `/{lang}/books/[slug]`; old addresses redirect. **Applied** (M007) |
+| RE-4 | A1; open question 1 | Resolved: bilingual by address, Albanian by default. **Applied** (M007) |
+| RE-5 | E-01 | `SiteNav` also shows the language switch (E-10). **Applied** (M007) |
+
 ## Out of scope
 
 See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-excluded). In short: commerce, accounts, search, other routes, data collection, a language selector, real artwork or photography, dark mode, analytics.
 
 ## Assumptions (unresolved)
 
-- **A1:** The interface is English, with Albanian book titles in their original form. The language-support decision is open (ADR 001).
+- ~~**A1:** The interface is English, with Albanian book titles in their original form.~~ Resolved by Spec 006 (RE-4): Albanian and English, by address; Albanian by default.
 - **A3:** The prototype is reviewed locally or by a small group, not promoted publicly.
 
 ## Resolved (owner decisions, 2026-12-16)
@@ -133,7 +146,7 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 
 ## Open questions
 
-1. Interface language: English-first, Albanian-first or bilingual?
+1. ~~Interface language: English-first, Albanian-first or bilingual?~~ Resolved (Spec 006): bilingual, Albanian by default.
 2. When does the newsletter get a backend? This needs an ADR (data collection, privacy).
 3. Node.js 24 runtime verification is pending. Checks so far ran on Node 22.6.0 (see [Spec 001 › Verification record](../specs/001-homepage.md#verification-record-2026-12-16-after-the-brand-rename)).
 
@@ -164,3 +177,5 @@ See [Spec 001 › Explicitly excluded](../specs/001-homepage.md#explicitly-exclu
 - 2026-12-19: RC-1 and RC-2 approved for header search (Spec 004, D36); they take effect with M005.
 - 2026-12-19 (M005): RC-1 and RC-2 applied; E-09 recorded.
 - 2026-12-20 (M006): E-09 also covers browse by letter (Spec 005, RD-1).
+- 2026-12-20: RE-1 to RE-5 approved with Spec 006 (owner: Albanian by default).
+- 2026-12-20 (M007): RE-1 to RE-5 applied; E-10 recorded. Scope now includes both languages.

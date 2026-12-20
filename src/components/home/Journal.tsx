@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { getBook } from "@/content/catalog";
-import { journal, sectionIds, type JournalEntry } from "@/content/home";
+import { journalEntries, sectionIds, type JournalEntry } from "@/content/home";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Motif } from "../books/Book3D";
 import { Eyebrow } from "../Eyebrow";
 import styles from "./Journal.module.css";
@@ -19,17 +20,17 @@ function Art({ slug }: { slug: string }) {
   );
 }
 
-function Entry({ entry }: { entry: JournalEntry }) {
+function Entry({ entry, text }: { entry: JournalEntry; text: Dictionary["home"]["journal"]["entries"][JournalEntry["id"]] }) {
   return (
     <article className={`${styles.entry} ${styles[entry.layout]}`} aria-labelledby={`journal-${entry.id}`}>
       {entry.art && <Art slug={entry.art} />}
       <div className={styles.text}>
-        <Eyebrow>{entry.label}</Eyebrow>
+        <Eyebrow>{text.label}</Eyebrow>
         <h3 id={`journal-${entry.id}`} className={styles.entryTitle}>
-          {entry.title}
+          {text.title}
         </h3>
         <div className="mt-5 max-w-xl text-lead text-muted">
-          {entry.paragraphs.map((p) => (
+          {text.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
@@ -42,7 +43,7 @@ function Entry({ entry }: { entry: JournalEntry }) {
  * Journal (Spec 002, section 8). Entries render from data. v2 has one real entry,
  * which the feature layout shows alone (AC2-07). No journal routes yet (D13).
  */
-export function Journal() {
+export function Journal({ t: journal }: { t: Dictionary["home"]["journal"] }) {
   return (
     <section id={sectionIds.journal} aria-labelledby="journal-heading" className={`py-section ${styles.journal}`}>
       <div className="mx-auto max-w-wide px-4 sm:px-6 lg:px-8">
@@ -52,8 +53,8 @@ export function Journal() {
         </h2>
         <p className="mt-5 max-w-2xl text-lead text-muted">{journal.intro}</p>
         <div className={styles.grid}>
-          {journal.entries.map((entry) => (
-            <Entry key={entry.id} entry={entry} />
+          {journalEntries.map((entry) => (
+            <Entry key={entry.id} entry={entry} text={journal.entries[entry.id]} />
           ))}
         </div>
       </div>

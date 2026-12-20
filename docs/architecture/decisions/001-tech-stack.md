@@ -74,7 +74,7 @@ These are deliberately out of scope for now. Each needs an accepted ADR before a
 
 These are not yet decided. Each needs an ADR or spec before the work that depends on it.
 
-1. **Language support:** Albanian, English or both? Route-based or not? Which is the default?
+1. ~~**Language support:** Albanian, English or both? Route-based or not? Which is the default?~~ Answered by [ADR 004](004-language-support.md) (2026-12-20): both, by address (`/sq`, `/en`), Albanian by default, with built-in primitives and no library.
 2. **Prototype catalog data source:** static typed data in the repo, Markdown/MDX, or a CMS?
 3. **Search:** client-side filtering over sample data, or a service?
 4. **Typography:** a brand typeface with full Albanian character coverage (ë, ç), self-hosted or loaded from Google Fonts?

@@ -3,40 +3,25 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useDeferredValue, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import type { CatalogBook } from "@/content/catalog";
+import { formLabel, type CatalogBook } from "@/content/catalog";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { fill, plural } from "@/i18n/format";
+import { paths } from "@/i18n/paths";
+import { useLang } from "@/i18n/useLang";
 import { requestShelfCuration } from "../shelf/events";
 import { ALPHABET } from "./letters";
 import { browse, search } from "./searchIndex";
 import { INSERT_LETTERS, useLetterInsert } from "./useLetterInsert";
 import styles from "./SearchPanel.module.css";
 
-export type SearchCopy = {
-  dialog: string;
-  label: string;
-  placeholder: string;
-  close: string;
-  suggestions: string[];
-  hint: string;
-  books: string;
-  shelves: string;
-  shelfCue: string;
-  more: string;
-  none: string;
-  noneEnd: string;
-  privacy: string;
-  browse: string;
-  browseNote: string;
-  browseBy: string;
-  byTitle: string;
-  byAuthor: string;
-  chooseLetter: string;
-};
+/** The panel's words, in the page's language (Spec 006): passed from the server by SiteHeader. */
+export type SearchCopy = Dictionary["search"] & { browse: Dictionary["browse"]; close: string };
 
 type View = "titles" | "authors";
 
 const MAX = 60;
 const SHOWN = 8;
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
  * The header's search panel (Spec 004; exception E-09), loaded lazily by SiteNav.
@@ -70,11 +55,12 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
   const { input, insert, remember } = useLetterInsert(q, setQ, MAX);
   const router = useRouter();
   const pathname = usePathname();
+  const lang = useLang();
   const [, startTransition] = useTransition();
   const fieldId = useId();
   // Results follow the field a beat behind, so typing stays responsive (INP).
   const deferred = useDeferredValue(q);
-  const results = useMemo(() => search(deferred), [deferred]);
+  const results = useMemo(() => search(deferred, lang), [deferred, lang]);
   const books = results.books.slice(0, SHOWN);
   const [view, setView] = useState<View>("titles");
   const [letter, setLetter] = useState<string | null>(null);
@@ -95,12 +81,12 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
     });
 
   const openShelf = (id: string) => {
-    if (pathname === "/") {
+    if (pathname === paths.home(lang)) {
       // Already on the homepage: ask the shelf directly and scroll to it.
       requestShelfCuration(id);
       onClose(false);
       requestAnimationFrame(() => document.getElementById("shelf")?.scrollIntoView());
-    } else go(`/?shelf=${id}#shelf`);
+    } else go(paths.shelf(lang, id));
   };
 
   const links = () => [...(resultsRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? [])];
@@ -135,11 +121,11 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
   const shelf = view === "titles" ? browse.titles : browse.authors;
   const status = browsing
     ? letter
-      ? `${letter}: ${plural(shelf.get(letter)?.length ?? 0, view === "titles" ? "title" : "author", view === "titles" ? "titles" : "authors")}`
+      ? `${letter}: ${plural(lang, shelf.get(letter)?.length ?? 0, copy.browse.count[view])}`
       : ""
     : results.books.length + results.shelves.length === 0
-      ? `${copy.none} ${q.trim()} ${copy.noneEnd}`
-      : [results.books.length ? plural(results.books.length, "book", "books") : "", results.shelves.length ? plural(results.shelves.length, "shelf", "shelves") : ""]
+      ? fill(copy.none, { query: q.trim() })
+      : [results.books.length ? plural(lang, results.books.length, copy.count.books) : "", results.shelves.length ? plural(lang, results.shelves.length, copy.count.shelves) : ""]
           .filter(Boolean)
           .join(", ");
 
@@ -188,9 +174,9 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
             onKeyDown={onFieldKey}
             className={styles.field}
           />
-          <div className={styles.keys} role="group" aria-label="Insert a letter">
+          <div className={styles.keys} role="group" aria-label={copy.insertGroup}>
             {INSERT_LETTERS.map((ch) => (
-              <button key={ch} type="button" className={styles.key} onClick={() => insert(ch)} aria-label={`Insert ${ch}`}>
+              <button key={ch} type="button" className={styles.key} onClick={() => insert(ch)} aria-label={fill(copy.insert, { letter: ch })}>
                 {ch}
               </button>
             ))}
@@ -204,10 +190,10 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
         {browsing ? (
           <>
             <p className={styles.try}>
-              Try{" "}
+              {copy.try}{" "}
               {copy.suggestions.map((s, i) => (
                 <span key={s}>
-                  {i > 0 && (i === copy.suggestions.length - 1 ? " or " : ", ")}
+                  {i > 0 && (i === copy.suggestions.length - 1 ? ` ${copy.or} ` : ", ")}
                   <button type="button" lang="sq" className={styles.chip} onClick={() => setQ(s)}>
                     {s}
                   </button>
@@ -231,7 +217,7 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
                   {view === "titles" ? (
                     <ul>
                       {browse.titles.get(letter)?.map((b) => (
-                        <BookResult key={b.slug} book={b} go={go} />
+                        <BookResult key={b.slug} book={b} go={go} lang={lang} />
                       ))}
                     </ul>
                   ) : (
@@ -240,7 +226,7 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
                         <h3 className={styles.author}>{a.filed}</h3>
                         <ul>
                           {a.books.map((b) => (
-                            <BookResult key={b.slug} book={b} go={go} />
+                            <BookResult key={b.slug} book={b} go={go} lang={lang} />
                           ))}
                         </ul>
                       </section>
@@ -253,19 +239,17 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
         ) : (
           <div ref={resultsRef} className={styles.results} onKeyDown={onResultKey}>
             {results.books.length + results.shelves.length === 0 && (
-              <p className={styles.none}>
-                {copy.none} <q lang="sq">{q.trim()}</q> {copy.noneEnd}
-              </p>
+              <p className={styles.none}>{fill(copy.none, { query: q.trim() })}</p>
             )}
             {books.length > 0 && (
               <section aria-label={copy.books}>
                 <h2 className={styles.group}>{copy.books}</h2>
                 <ul>
                   {books.map((b) => (
-                    <BookResult key={b.slug} book={b} go={go} />
+                    <BookResult key={b.slug} book={b} go={go} lang={lang} />
                   ))}
                 </ul>
-                {results.books.length > SHOWN && <p className={styles.more}>{copy.more.replace("{n}", String(results.books.length - SHOWN))}</p>}
+                {results.books.length > SHOWN && <p className={styles.more}>{fill(copy.more, { n: results.books.length - SHOWN })}</p>}
               </section>
             )}
             {results.shelves.length > 0 && (
@@ -275,7 +259,7 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
                   {results.shelves.map((c) => (
                     <li key={c.id}>
                       <a
-                        href={`/?shelf=${c.id}#shelf`}
+                        href={paths.shelf(lang, c.id)}
                         data-result=""
                         className={styles.shelf}
                         onClick={(e) => {
@@ -286,7 +270,7 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
                       >
                         <span className={styles.shelfName}>{c.label}</span>
                         <span className="text-muted">
-                          {plural(c.slugs.length, "book", "books")} · {copy.shelfCue}
+                          {plural(lang, c.slugs.length, copy.count.books)} · {copy.shelfCue}
                         </span>
                       </a>
                     </li>
@@ -305,9 +289,9 @@ export default function SearchPanel({ copy, onClose }: { copy: SearchCopy; onClo
 
 const modified = (e: MouseEvent) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
-function BookResult({ book, go }: { book: CatalogBook; go: (href: string) => void }) {
+function BookResult({ book, go, lang }: { book: CatalogBook; go: (href: string) => void; lang: Locale }) {
   const router = useRouter();
-  const href = `/books/${book.slug}`;
+  const href = paths.book(lang, book.slug);
   // Prefetch on intent (hover or focus), never while typing (AC4-07); the morph
   // needs the page ready, and intent comes before the click.
   const prefetch = () => router.prefetch(href);
@@ -336,7 +320,7 @@ function BookResult({ book, go }: { book: CatalogBook; go: (href: string) => voi
           {book.title}
         </span>
         <span className="text-muted">{book.author}</span>
-        <span className={styles.bookForm}>{book.form}</span>
+        <span className={styles.bookForm}>{formLabel[book.form][lang]}</span>
       </Link>
     </li>
   );
@@ -363,24 +347,25 @@ function Browse({
   children: ReactNode;
 }) {
   const headingId = useId();
+  const lang = useLang();
+  const t = copy.browse;
   const shelf = view === "titles" ? browse.titles : browse.authors;
-  const noun = view === "titles" ? ["title", "titles"] : ["author", "authors"];
   return (
     <section aria-labelledby={headingId} className={styles.browse}>
       <div className={styles.browseHead}>
         <h2 id={headingId} className={styles.group}>
-          {copy.browse}
+          {t.heading}
         </h2>
-        <div role="group" aria-label={copy.browseBy} className={styles.views}>
+        <div role="group" aria-label={t.by} className={styles.views}>
           {(["titles", "authors"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} className={styles.view} onClick={() => onView(v)}>
-              {v === "titles" ? copy.byTitle : copy.byAuthor}
+              {v === "titles" ? t.titles : t.authors}
             </button>
           ))}
         </div>
       </div>
-      <p className={styles.browseNote}>{copy.browseNote}</p>
-      <div role="group" aria-label={copy.chooseLetter} lang="sq" className={styles.strip}>
+      <p className={styles.browseNote}>{t.note}</p>
+      <div role="group" aria-label={t.chooseLetter} lang="sq" className={styles.strip}>
         {ALPHABET.map((l) => {
           const n = shelf.get(l)?.length ?? 0;
           return (
@@ -390,7 +375,7 @@ function Browse({
               className={styles.letter}
               aria-pressed={l === letter}
               disabled={n === 0}
-              aria-label={`${l}, ${n ? plural(n, noun[0], noun[1]) : `no ${noun[1]}`}`}
+              aria-label={`${l}, ${n ? plural(lang, n, t.count[view]) : view === "titles" ? t.noTitles : t.noAuthors}`}
               onClick={() => onLetter(l)}
             >
               {l}

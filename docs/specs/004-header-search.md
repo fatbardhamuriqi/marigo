@@ -141,3 +141,4 @@ The owner approved all recommendations, and accepted D42 after M005 (2026-12-20)
 - 2026-12-19: M005 built and verified. Beyond the draft: Escape closes even from a field with text; results render a beat behind the field (`useDeferredValue`); results prefetch on hover or focus only; the browser's blue clear button is hidden (here and on the 404); the 404 and the header share `src/components/search` (core, insert hook). D39 implemented as focus through real links. D42 proposed.
 - 2026-12-20: **D42 accepted** by the owner. "The search panel" step 3, Motion and AC4-04 amended to match; AC4-04 now passes.
 - 2026-12-20: Step 2 extended by [Spec 005](005-browse-by-letter.md) (RD-1): browse by letter below the suggestions. The search chunk grows to 5.6 KB, within the 6 KB budget.
+- 2026-12-20: Spec 006 (M007): the panel's words come from the dictionaries in the page's language; search matches catalogue labels in both languages ("poetry" and "poezi").

@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
-import { getBook, type CatalogBook } from "@/content/catalog";
-import { books as suppliedBooks, featuredBooks, sectionIds } from "@/content/home";
+import { formLabel, getBook, type CatalogBook } from "@/content/catalog";
+import { featuredSlugs, sectionIds } from "@/content/home";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { BookLink } from "../book/BookLink";
 import { Book3D } from "../books/Book3D";
 import { Tilt } from "../books/Tilt";
@@ -17,8 +19,8 @@ const poses = ["-22deg", "-12deg", "-26deg"];
  * and its label are one link to the book's page, and the book flies into that
  * page (Spec 003). "Browse the shelf →" leads to the shelf (#shelf).
  */
-export function FeaturedBooks() {
-  const featured = suppliedBooks.map((b) => getBook(b.id)).filter((b): b is CatalogBook => !!b);
+export function FeaturedBooks({ lang, t: featuredBooks }: { lang: Locale; t: Dictionary["home"]["featured"] }) {
+  const featured = featuredSlugs.map((s) => getBook(s)).filter((b): b is CatalogBook => !!b);
 
   return (
     <section id={sectionIds.featuredBooks} aria-labelledby="featured-books-heading" className={`py-section ${styles.section}`}>
@@ -45,7 +47,7 @@ export function FeaturedBooks() {
                 }
               >
                 <span className={styles.meta}>
-                  <span className="text-eyebrow font-semibold text-accent uppercase">{book.form}</span>
+                  <span className="text-eyebrow font-semibold text-accent uppercase">{formLabel[book.form][lang]}</span>
                   <span lang={book.titleLang} className={styles.bookTitle}>
                     {book.title}
                   </span>
@@ -59,10 +61,10 @@ export function FeaturedBooks() {
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <p className="text-sm text-muted">{featuredBooks.sampleNotice}</p>
           <a
-            href={featuredBooks.browseShelf.href}
+            href={`#${sectionIds.shelf}`}
             className="group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-1 underline-offset-[6px] hover:text-accent"
           >
-            {featuredBooks.browseShelf.label}
+            {featuredBooks.browseShelf}
             <span aria-hidden="true" className="transition-transform duration-(--dur-1) group-hover:translate-x-1 motion-reduce:transition-none">
               →
             </span>

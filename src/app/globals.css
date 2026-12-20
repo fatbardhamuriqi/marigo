@@ -190,6 +190,13 @@
     var(--dur-1) ease-out var(--dur-1) both page-fade,
     var(--dur-2) var(--ease-in-out) both page-slide;
 }
+/* A language switch (Spec 006): the same page in the other language, cross-faded. */
+::view-transition-old(.nav-lang) {
+  animation: var(--dur-1) ease-in both page-fade reverse;
+}
+::view-transition-new(.nav-lang) {
+  animation: var(--dur-1) ease-out var(--dur-1) both page-fade;
+}
 @keyframes page-fade {
   from {
     opacity: 0;

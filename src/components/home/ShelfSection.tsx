@@ -1,6 +1,7 @@
-import { curations } from "@/content/catalog";
-import { sectionIds, shelf } from "@/content/home";
-import { bookPage, lookInside } from "@/content/pages";
+import { curationsIn } from "@/content/curations";
+import { sectionIds } from "@/content/home";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Eyebrow } from "../Eyebrow";
 import { Shelf } from "../shelf/Shelf";
 
@@ -8,12 +9,22 @@ import { Shelf } from "../shelf/Shelf";
  * The Marigo Shelf section (Spec 002, section 4). The heading is rendered on the
  * server and handed to the Shelf island, which owns the tinted band around it.
  */
-export function ShelfSection() {
+export function ShelfSection({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const shelf = t.home.shelf;
   return (
     <section id={sectionIds.shelf} aria-labelledby="shelf-heading">
       <Shelf
-        curations={curations}
-        labels={{ viewAsList: shelf.viewAsList, sampleNotice: shelf.sampleNotice, open: bookPage.open, lookInside }}
+        curations={curationsIn(lang)}
+        labels={{
+          viewAsList: shelf.viewAsList,
+          sampleNotice: shelf.sampleNotice,
+          curations: shelf.curations,
+          previousBook: shelf.previousBook,
+          nextBook: shelf.nextBook,
+          count: shelf.count,
+          open: t.book.open,
+          lookInside: t.lookInside,
+        }}
         header={
           <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
             <Eyebrow>{shelf.eyebrow}</Eyebrow>
